@@ -22,6 +22,10 @@ project:
     - prompts/index.qmd
     - prompts/linkedin-carousel.qmd
     - prompts/mathematical-researcher.qmd
+    - reproducibility/index.qmd
+    - reproducibility/kubernetes.qmd
+    - reproducibility/github-actions.qmd
+    - reproducibility/nextflow-snakemake.qmd
 
 # =========================
 # Website metadata and nav
@@ -36,8 +40,8 @@ website:
     A short course: how large language models work, how RAG, MCP and
     agents differ, then practical implementation in R (`ellmer`) and
     Python.
-  site-url: https://bastienchassagnol.github.io/Rag-llm-playground/
-  repo-url: https://github.com/bastienchassagnol/Rag-llm-playground
+  site-url: https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/
+  repo-url: https://github.com/bastienchassagnol/industrialise-bioinformatic-applications
   repo-branch: main
   repo-actions: [edit, issue, source]
   llms-txt: true
@@ -45,7 +49,7 @@ website:
   # https://quarto.org/docs/websites/website-tools.html#social-metadata
   open-graph:
     locale: en_GB
-    site-name: "LLMs, tools, and agents"
+    site-name: "Industrialise bioinformatic applications"
   twitter-card: true
   # Privacy-friendly, cookie-free counts. Register the hostname at
   # https://plausible.io or visits are requested but not stored.
@@ -90,12 +94,18 @@ website:
           - R/r-vs-python.qmd
       - text: "Prompts"
         href: prompts/index.qmd
+      - text: "Reproducibility"
+        menu:
+          - reproducibility/index.qmd
+          - reproducibility/kubernetes.qmd
+          - reproducibility/github-actions.qmd
+          - reproducibility/nextflow-snakemake.qmd
     tools:
       - icon: linkedin
         href: https://www.linkedin.com/in/bastien-chassagnol-677b67140/
         aria-label: LinkedIn
       - icon: github
-        href: https://github.com/bastienchassagnol/Rag-llm-playground
+        href: https://github.com/bastienchassagnol/industrialise-bioinformatic-applications
         aria-label: GitHub
   page-footer:
     left: |
@@ -162,7 +172,7 @@ execute:
   message: false
   warning: false
   error: false
-  freeze: false
+  freeze: true
 
 knitr:
   opts_chunk:

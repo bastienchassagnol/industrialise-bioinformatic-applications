@@ -17,6 +17,7 @@ on:
       - "R/**"
       - "config/**"
       - "prompts/**"
+      - "reproducibility/**"
       - "styles/**"
       - "figures/**"
       - "_extensions/**"

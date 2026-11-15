@@ -40,6 +40,37 @@ objective** through planning, tool use, and feedback. An
 **orchestration** layer schedules agents and workflows; they read and
 write **shared state** and call tools in the environment.
 
+::: {.callout-note}
+## Single agent or several
+
+**Single-agent system.** One reasoning LLM that plans, picks a
+tool, and loops on its own until the task is done. Use a single
+agent when:
+
+- the task is a clear, linear sequence
+- one agent can hold the whole problem in its head
+- you want something simple to build and easy to debug
+
+**Multi-agent system.** An orchestrator that splits a task into
+subtasks and routes each one to a specialised agent. Use
+multi-agent when:
+
+- subtasks can run in parallel
+- one agent writes and another independently verifies the work
+- the problem is too big for one agent to coordinate alone
+
+Single agents are cheaper and easier to build, but they hit a
+ceiling on complex work. Multi-agent systems are more capable and
+more reliable, but they add coordination cost. Start with a single
+agent. Move to multi-agent only when context or reliability become
+the bottleneck.
+:::
+
+@fig-single-multi (ByteByteGo) draws the same split: one control
+loop above, an orchestrator and specialist agents below.
+
+[![Single-agent architecture (one reasoning loop and one tool) versus multi-agent architecture (orchestrator, research agents, writer, and verifier) (ByteByteGo).](../figures/single-vs-multi-agent.jpg){#fig-single-multi}](https://blog.bytebytego.com/)
+
 ## Tool access: function calling versus MCP {#sec-mcp-vs-fc}
 
 Both patterns let an LLM **choose a tool** and let the **runtime**
@@ -214,7 +245,7 @@ flowchart LR
   R -->|yes| X["Result"]
 ```
 
-## How to choose {#sec-choose}
+### How to choose {#sec-choose}
 
 | Need | Pattern |
 |------|---------|
@@ -230,3 +261,53 @@ request–response.
 
 The Python chapters implement a **tool** and an **MCP server**. The
 R chapter implements the same ideas inside `ellmer`.
+
+
+# Perspectives {.appendix .unnumbered}
+
+## Deep literature review research with agents {.appendix .unnumbered}
+
+@fig-deep-research (ByteByteGo) is the same path as the list: plan
+the question, hand pieces to sub-agents, then synthesise and cite.
+
+[![How an LLM uses sub-agents for deep research: plan, tool calls in a sandbox, then a synthesiser and a citation agent (ByteByteGo).](../figures/deep-research-agents.jpg){#fig-deep-research}](https://blog.bytebytego.com/)
+
+1. **Understand the question and make a plan.** It starts with the
+   query, for example "Analyse the competitive landscape of AI
+   agents in 2026." The system does not dive in blindly. It may
+   ask clarifying questions, then generate a plan and break the
+   question into smaller tasks.
+2. **Sub-agents do the work.** Each task goes to a sub-agent with
+   one job. One of them might be asked for the latest Nvidia
+   earnings. It chooses tools: search the web, open a page, or
+   run code on the data. The calls go through a secure layer of
+   APIs and services.
+3. **Put it together.** A synthesiser agent aggregates the
+   results, names the themes, plans an outline, and drops
+   duplicate material. A citation agent links each claim to its
+   source and formats the reference. The result is a cited final
+   output.
+
+## Guardrails for agents {.appendix .unnumbered}
+
+@fig-guardrails (ByteByteGo) is the production path those five
+checks sit on: reject at the gateway, fall back on unsafe input,
+block an unauthorised tool, and send a high-risk action to a
+person.
+
+[![Twelve production guardrails around an agent loop, from authentication to output checks, with audit logs (ByteByteGo).](../figures/guardrail-agent.jpg){#fig-guardrails}](https://blog.bytebytego.com/)
+
+- **Input screening.** Every user request is scanned for prompt
+  injection, sensitive data, and off-scope topics before the model
+  sees it. Unsafe inputs return a fallback message.
+- **Context verification.** Retrieved passages are checked for
+  relevance, and the text passed into the prompt is sanitised, so
+  a retrieved page cannot rewrite the instructions.
+- **Response generation.** The LLM reasons only over verified
+  context.
+- **Output validation.** Every response is checked for
+  groundedness, format, and safety before it leaves the system.
+  Failures trigger up to two retries, then a safe fallback.
+- **Operational controls.** A final layer enforces limits, logs
+  every call, and routes low-confidence or high-risk actions to
+  humans.
