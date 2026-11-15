@@ -19,6 +19,10 @@ HTML page also has a `.llms.md` twin for agents.
 | R (`ellmer`) | `R/llm-integration.qmd` |
 | R versus Python | `R/r-vs-python.qmd` |
 | Prompt library | `prompts/index.qmd` |
+| Testing pyramid | `reproducibility/index.qmd` |
+| Kubernetes | `reproducibility/kubernetes.qmd` |
+| GitHub Actions | `reproducibility/github-actions.qmd` |
+| Nextflow and Snakemake | `reproducibility/nextflow-snakemake.qmd` |
 
 Labs (runnable, not rendered as API calls):
 

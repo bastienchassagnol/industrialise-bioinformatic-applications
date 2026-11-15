@@ -1,0 +1,20 @@
+---
+title: "Reproducibility: Nextflow and Snakemake"
+---
+
+This page is a placeholder. Two workflow managers will be written
+up here, side by side, for the same kind of bioinformatics job
+(several steps, files in, files out, rerun only what changed).
+
+**Nextflow.** A dataflow language. Processes declare inputs and
+outputs. The engine schedules them, including on a container or a
+cluster.
+
+**Snakemake.** A Python-like rule language. Each rule names its
+inputs, outputs, and the command that joins them. The engine builds
+the graph and runs what is missing.
+
+The tutorial itself is not written yet. Containers for either tool
+belong with [Kubernetes](kubernetes.qmd). The checks that a
+workflow still does what it claims belong with the
+[testing pyramid](index.qmd).
