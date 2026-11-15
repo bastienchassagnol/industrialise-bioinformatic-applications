@@ -1,0 +1,23 @@
+# LLMs, tools, and agents
+
+> A short course: how large language models work, how RAG, MCP and agents differ, then practical implementation in R (ellmer) and Python.
+
+## Pages
+
+- [Reproducibility: Nextflow and Snakemake](https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/reproducibility/nextflow-snakemake.llms.md)
+- [Reproducibility: Kubernetes](https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/reproducibility/kubernetes.llms.md)
+- [Mathematical researcher](https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/prompts/mathematical-researcher.llms.md)
+- [Prompt library](https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/prompts/index.llms.md)
+- [R: LLM integration with ellmer](https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/R/llm-integration.llms.md)
+- [Python: Claude Code](https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/python/claude-code.llms.md)
+- [Python: LLM tool calling](https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/python/llm-tool-calling.llms.md)
+- [MCP, RAG, and AI agents](https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/theory/tools-vs-agents.llms.md)
+- [Welcome](https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/index.llms.md)
+- [LLM basics](https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/theory/llm-basics.llms.md)
+- [Pre-existing AI tools](https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/tools/chatgpt-companions.llms.md)
+- [Python: a minimal MCP server](https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/python/basic-mcp-server.llms.md)
+- [Tabular foundation models](https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/python/tabular-foundation-models.llms.md)
+- [R versus Python](https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/R/r-vs-python.llms.md)
+- [LinkedIn educational carousel](https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/prompts/linkedin-carousel.llms.md)
+- [Reproducibility: the testing pyramid](https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/reproducibility/index.llms.md)
+- [Reproducibility: GitHub Actions](https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/reproducibility/github-actions.llms.md)

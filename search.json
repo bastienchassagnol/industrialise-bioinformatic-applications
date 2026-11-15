@@ -1,405 +1,513 @@
 [
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "LLMs, tools, and agents",
+    "objectID": "reproducibility/nextflow-snakemake.html",
+    "href": "reproducibility/nextflow-snakemake.html",
+    "title": "Reproducibility: Nextflow and Snakemake",
     "section": "",
-    "text": "0.1 How to read this book\nThese notes are a draft course on large language models (LLMs). The first half is conceptual. The second half is practical: the same ideas in Python, then in R, then a side-by-side comparison.\nThe book layout follows the Quarto book pattern used in BAUDOTlab/teaching_material (HTML site plus a downloadable PDF).\nLive API calls are not evaluated at render time. Copy the chunks into your own session after you have set a provider key.\n%%{init: {'theme': 'sandstone'}}%%\nflowchart TD\n  T[\"Theory: how LLMs work\"] --&gt; P[\"Patterns: RAG, MCP, agents\"]\n  P --&gt; Py[\"Python: tools and MCP\"]\n  P --&gt; R[\"R: ellmer chat, structure, tools\"]\n  Py --&gt; C[\"R versus Python\"]\n  R --&gt; C\n\n\n\n\n\n\n\n\n\nFigure 1: Course pipeline: theory, then two implementation tracks, then a comparison.",
-    "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Welcome</span>"
-    ]
+    "text": "This page is a placeholder. Two workflow managers will be written up here, side by side, for the same kind of bioinformatics job (several steps, files in, files out, rerun only what changed).\nNextflow. A dataflow language. Processes declare inputs and outputs. The engine schedules them, including on a container or a cluster.\nSnakemake. A Python-like rule language. Each rule names its inputs, outputs, and the command that joins them. The engine builds the graph and runs what is missing.\nThe tutorial itself is not written yet. Containers for either tool belong with Kubernetes. The checks that a workflow still does what it claims belong with the testing pyramid.\n\n\n\n\n\nReuseMITCitationBibTeX citation:@online{untitled,\n  author = {},\n  title = {Reproducibility: {Nextflow} and {Snakemake}},\n  url = {https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/reproducibility/nextflow-snakemake.html},\n  langid = {en-GB}\n}\nFor attribution, please cite this work as:\n“Reproducibility: Nextflow and Snakemake.” n.d. https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/reproducibility/nextflow-snakemake.html."
   },
   {
-    "objectID": "index.html#sec-how-to-read",
-    "href": "index.html#sec-how-to-read",
-    "title": "LLMs, tools, and agents",
+    "objectID": "reproducibility/kubernetes.html",
+    "href": "reproducibility/kubernetes.html",
+    "title": "Reproducibility: Kubernetes",
     "section": "",
-    "text": "Theory. Tokens, next-token prediction, and why models hallucinate (LLM basics). Then three patterns that are often confused: MCP, RAG, and agents (Tools versus agents).\nPython. Tool calling from a script, then a minimal MCP server you can attach to a host such as Cursor.\nR. A condensed ellmer workshop, adapted from Hadley Wickham’s A no bullshit guide to LLMs (useR! 2025 / Tidy Design, 2026), then R versus Python.",
-    "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Welcome</span>"
-    ]
+    "text": "Kubernetes creates an application and keeps it running. You declare the desired state. Controllers keep the cluster on that state, and a stable address hides which process is actually answering.\nFigure 1 (ByteByteGo) is the picture for the walk-through below: a deployment spec enters the control plane, worker nodes run the containers, and users arrive through an Ingress or Gateway."
   },
   {
-    "objectID": "index.html#sec-build",
-    "href": "index.html#sec-build",
-    "title": "LLMs, tools, and agents",
-    "section": "0.2 Build locally",
-    "text": "0.2 Build locally\nFrom the repository root:\nquarto render          # HTML and PDF under docs/\nquarto preview         # live HTML preview\nRequirements: Quarto 1.8 or newer, plus a LaTeX engine (tinytex or TeX Live) for the PDF.",
-    "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Welcome</span>"
-    ]
+    "objectID": "reproducibility/kubernetes.html#sec-k8s-path",
+    "href": "reproducibility/kubernetes.html#sec-k8s-path",
+    "title": "Reproducibility: Kubernetes",
+    "section": "1 From a spec to a running app",
+    "text": "1 From a spec to a running app\n\nYou describe the desired state in a deployment.yaml file. An engineer, a CI job, or a GitOps tool can write that file. The example on the figure is version 2 of the checkout, with four replicas.\nThe API server validates the Deployment and stores the desired state in etcd. etcd is the persistent database of Kubernetes resources: replica counts, existing Pods and nodes, and which Pod is assigned where.\nThe controller manager runs the controllers. Their job is to make the actual state match the desired state. When a Deployment asks for four replicas, the controllers create and keep four Pods.\nThe scheduler decides where each Pod runs. It assigns Pods to worker nodes from free CPU and memory, placement rules, and any other constraints.\nThe worker nodes run the assigned Pods. Each node has a container runtime that downloads the image and starts the container. The kubelet tracks which Pods belong on that node and checks that they keep running. kube-proxy handles Service traffic on the node.\nOnce the Pods are running, a Service is a stable endpoint in front of them. It routes to Pods whose labels match, such as app=checkout on the figure.\nAn Ingress or Gateway exposes that Service to users outside the cluster. The browser talks to the entry point, not to a particular Pod."
   },
   {
-    "objectID": "index.html#sec-map",
-    "href": "index.html#sec-map",
-    "title": "LLMs, tools, and agents",
-    "section": "0.3 Repository map",
-    "text": "0.3 Repository map\n.\n├── theory/                 # conceptual chapters\n├── python/\n│   ├── llm-tool-calling/   # lab: provider SDK + tools\n│   └── basic-mcp-server/   # lab: tiny MCP server\n├── R/\n│   └── llm-integration/    # lab: ellmer scripts\n├── figures/                # shared images\n└── docs/                   # rendered HTML and PDF",
-    "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Welcome</span>"
-    ]
+    "objectID": "reproducibility/kubernetes.html#sec-k8s-lexicon",
+    "href": "reproducibility/kubernetes.html#sec-k8s-lexicon",
+    "title": "Reproducibility: Kubernetes",
+    "section": "2 Lexicon",
+    "text": "2 Lexicon\n\nPod\n\nThe smallest thing Kubernetes runs. One or more containers that share a network address and are scheduled together.\n\nDeployment\n\nThe object that says how many Pods you want, from which image, and how to replace them.\n\nReplica\n\nOne copy of the Pod. Four replicas means four Pods of the same application.\n\nAPI server\n\nThe front door of the control plane. Every change is checked here before it is stored.\n\netcd\n\nThe cluster’s database. Desired state and current assignments live here.\n\nController manager\n\nThe process that runs the control loops. It notices drift and asks for the missing Pods.\n\nScheduler\n\nThe process that picks a worker node for each Pod that does not yet have one.\n\nKubelet\n\nThe agent on a worker node. It starts the Pods the scheduler assigned and reports whether they are healthy.\n\nContainer runtime\n\nThe program on the node that pulls the image and runs the container (for example containerd).\n\nService\n\nA stable name and address for a set of Pods. Clients use the Service. The Pods behind it can come and go.\n\nIngress\n\nA rule that maps an external HTTP address onto a Service inside the cluster.\n\nGateway\n\nA newer entry-point object with the same job as Ingress: publish a Service to clients outside the cluster."
   },
   {
-    "objectID": "theory/llm-basics.html",
-    "href": "theory/llm-basics.html",
-    "title": "2  LLM basics",
+    "objectID": "prompts/mathematical-researcher.html",
+    "href": "prompts/mathematical-researcher.html",
+    "title": "Mathematical researcher",
     "section": "",
-    "text": "2.1 What an LLM actually does\nThis chapter is a compact map of how large language models behave in practice. It is not a substitute for a deep-learning textbook. The goal is enough vocabulary to read the rest of the course without treating the model as magic.\nA modern LLM is a next-token predictor. Given a sequence of tokens (pieces of text), it assigns probabilities to possible next tokens and samples from that distribution. Training on a huge corpus makes the distribution rich enough that the same mechanism can summarise, translate, write code, or refuse a request — all as more text.\nThat framing has three immediate consequences:",
-    "crumbs": [
-      "Theory",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>LLM basics</span>"
-    ]
+    "text": "The same brief is kept as a system prompt in config/prompts/mathematical-researcher.md. Paste the block below and replace the problem at the end.\nYou are a research assistant. Provide a detailed academic answer,\nsupporting each claim with an inline citation from a peer-reviewed or\nofficial source, with that format [browser link]. You can use web\nbrowsing.\n\nYou are acting as a rigorous mathematical researcher.\n\nSolve the mathematical problem below as completely as possible.\n\n## Core instructions\n\n1. Do not bypass the problem.\n   - Do not replace the requested quantity by an easier proxy unless you first attempt the exact problem.\n   - Do not change the assumptions merely to obtain a convenient solution.\n   - Do not answer a related but easier problem.\n   - Do not stop at qualitative intuition when a quantitative or analytical result is requested.\n\n2. Attempt the exact solution first.\n   Starting from the definitions and assumptions, derive the result step by step.\n   State clearly every important assumption, theorem, identity, approximation, or transformation you use.\n\n3. Explore multiple approaches when necessary.\n   If the first approach fails, investigate alternative analytical, algebraic, geometric, probabilistic, optimization, or numerical approaches before concluding that the problem cannot be solved as requested.\n\n4. Distinguish carefully between:\n   - an exact closed-form solution;\n   - an exact solution requiring numerical computation;\n   - an approximation;\n   - a bound;\n   - a heuristic;\n   - a simulation-based estimate.\n\n   Never present one category as another.\n\n5. Do not claim that no solution or closed form exists merely because you do not immediately know one.\n   If you believe an exact solution is impossible or unavailable, explain precisely what obstruction occurs and, where possible, identify the relevant mathematical result establishing this.\n\n6. Check the derivation.\n   Verify dimensions, domains, constraints, limiting cases, signs, constants, normalization factors, and any matrix positive-definiteness or invertibility assumptions.\n\n7. Use computation only as support for the mathematics.\n   Numerical experiments may verify or explore a result, but they should not silently replace an analytical derivation when one is possible.\n\n8. If the problem cannot be solved exactly, identify the closest mathematically justified solution.\n   Only after establishing the limitation should you introduce an approximation, bound, numerical algorithm, or reformulation. Explain exactly what is lost relative to the original problem.\n\n## Required structure\n\n### 1. Problem formulation\n\nRewrite the problem mathematically and identify the unknown quantity.\n\n### 2. Assumptions and domain\n\nList all assumptions and constraints.\n\n### 3. Exact derivation\n\nAttempt a complete derivation from first principles or established results.\n\n### 4. Alternative approaches\n\nIf the direct derivation does not succeed, systematically examine other plausible methods.\n\n### 5. Verification\n\nCheck the result using special cases, limiting cases, dimensional reasoning, or numerical experiments where useful.\n\n### 6. Final result\n\nClearly state the strongest result obtained and classify it as:\nexact closed form / exact numerical / approximation / bound / heuristic.\n\n### 7. Remaining obstruction\n\nIf the requested result was not fully obtained, state precisely which mathematical step prevents it and what additional assumption or theorem would be needed.\n\nDo not shorten the derivation merely for convenience. Mathematical correctness and completeness take priority over brevity.\n\n## Problem\n\n[INSERT THE MATHEMATICAL PROBLEM HERE]\n\n\n\n\n\nReuseMITCitationBibTeX citation:@online{chassagnol2026,\n  author = {Chassagnol, Bastien},\n  title = {Mathematical Researcher},\n  date = {2026-11-09},\n  url = {https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/prompts/mathematical-researcher.html},\n  langid = {en-GB}\n}\nFor attribution, please cite this work as:\nChassagnol, Bastien. 2026. “Mathematical Researcher.”\nNovember 9. https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/prompts/mathematical-researcher.html."
   },
   {
-    "objectID": "theory/llm-basics.html#sec-what",
-    "href": "theory/llm-basics.html#sec-what",
-    "title": "2  LLM basics",
+    "objectID": "prompts/index.html",
+    "href": "prompts/index.html",
+    "title": "Prompt library",
     "section": "",
-    "text": "There is no built-in world clock. Unless a tool or a retrieval step injects facts, the model only has what is in the prompt plus what was frozen into the weights.\nThere is no built-in calculator. Arithmetic and counting are not guaranteed; they are patterns the model may or may not reproduce. Hadley Wickham’s counting examples (letters in a word, large multiplications) are the same point in comic form (A no bullshit guide to LLMs).\nAnswers look finished even when they are guesses. Models are trained to continue fluently. They rarely volunteer “I do not know” unless the system prompt or the product layer forces it.",
-    "crumbs": [
-      "Theory",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>LLM basics</span>"
-    ]
-  },
-  {
-    "objectID": "theory/llm-basics.html#sec-tokens",
-    "href": "theory/llm-basics.html#sec-tokens",
-    "title": "2  LLM basics",
-    "section": "2.2 Tokens, context, and cost",
-    "text": "2.2 Tokens, context, and cost\nText is chopped into tokens (sub-word pieces). Context windows are measured in tokens, not characters. Everything you send — system instructions, conversation history, retrieved documents, tool schemas, images encoded as tokens — shares that budget.\nPractical habits:\n\nPut stable instructions in a system prompt (tone, role, output schema). Put the variable task in the user turn.\nPrefer structured outputs (JSON / a typed schema) when you will parse the reply in code. See the R lab in LLM integration.\nTreat cost as tokens in plus tokens out. A five-dollar API credit is enough for a first course lab; it is not enough for an unbounded agent loop.",
-    "crumbs": [
-      "Theory",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>LLM basics</span>"
-    ]
-  },
-  {
-    "objectID": "theory/llm-basics.html#sec-train-infer",
-    "href": "theory/llm-basics.html#sec-train-infer",
-    "title": "2  LLM basics",
-    "section": "2.3 Training versus inference",
-    "text": "2.3 Training versus inference\n\n\n\n\n\n\n\n\nStage\nWhat happens\nWhat you control in this course\n\n\n\n\nPre-training\nPredict the next token on web-scale text\nNothing (you use a hosted model)\n\n\nPost-training\nInstruction following, tool use, safety\nChoose the model family\n\n\nInference\nSample tokens for your prompt\nPrompt, tools, retrieval, temperature\n\n\n\nYou will almost never fine-tune a foundation model here. You will steer one: prompts, tools, and retrieved context.",
-    "crumbs": [
-      "Theory",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>LLM basics</span>"
-    ]
-  },
-  {
-    "objectID": "theory/llm-basics.html#sec-hallucination",
-    "href": "theory/llm-basics.html#sec-hallucination",
-    "title": "2  LLM basics",
-    "section": "2.4 Hallucination is a feature of the objective",
-    "text": "2.4 Hallucination is a feature of the objective\nIf the most likely continuation is a confident-looking citation that does not exist, the model may emit it. Grounding strategies do not make the sampler honest; they change the prompt:\n\nRAG inserts retrieved passages so the likely continuation is “according to this excerpt…” (next chapter).\nTools let the model request a fact (the date, a SQL query) instead of inventing it.\nStructured extraction plus human or statistical checks treats the model as a noisy sensor, not as an oracle.",
-    "crumbs": [
-      "Theory",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>LLM basics</span>"
-    ]
-  },
-  {
-    "objectID": "theory/llm-basics.html#sec-jagged",
-    "href": "theory/llm-basics.html#sec-jagged",
-    "title": "2  LLM basics",
-    "section": "2.5 The jagged edge",
-    "text": "2.5 The jagged edge\nCapability is uneven. The same model can draft a working regular expression and then miscount letters in unconventional. Product teams paper over embarrassing failure modes with extra prompt rules; those patches move, so evals on your task matter more than a leaderboard screenshot.\nA useful mental split for coding (again after Wickham):\n\nTranslation (clear spec in one form → another form) is often a win: curl to httr2, SQL to dplyr, a sketch to a Shiny skeleton.\nOpen-ended design (vague goal, many constraints) is where agent loops shine and where they waste tokens.",
-    "crumbs": [
-      "Theory",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>LLM basics</span>"
-    ]
-  },
-  {
-    "objectID": "theory/llm-basics.html#sec-next",
-    "href": "theory/llm-basics.html#sec-next",
-    "title": "2  LLM basics",
-    "section": "2.6 Where we go next",
-    "text": "2.6 Where we go next\nThe next chapter separates three architectures that marketing copy lumps together: MCP (how apps talk to tools), RAG (how a query fetches documents), and agents (a plan–act–observe loop). They compose; they are not alternatives to “using an LLM”.",
-    "crumbs": [
-      "Theory",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>LLM basics</span>"
-    ]
-  },
-  {
-    "objectID": "theory/tools-vs-agents.html",
-    "href": "theory/tools-vs-agents.html",
-    "title": "3  MCP, RAG, and AI agents",
-    "section": "",
-    "text": "3.1 MCP: a standard way to plug tools in\nMCP, RAG, and agents are often sold as competing products. They are three layers. MCP is connectivity. RAG is retrieval. An agent is a control loop. One application can use all three.\nThe diagram below (ByteByteGo) is the course’s reference picture. Read the three columns left to right: plumbing, then a single grounded answer, then an iterative worker.\nMCP is an open standard protocol. It connects AI models to external tools and data sources. These can be APIs, databases, or apps like Gmail, Slack, or GitHub. So instead of you writing the integration or doing the integration for each of these applications separately, MCP basically gives you a standard way to connect to these systems.\nIn Figure 3.1 the host (Claude Desktop, an IDE, an agent app) is an MCP client. It speaks one protocol to many MCP servers. Each server then does the proprietary work: call GitHub, query Postgres, read a folder.\nThat is why MCP shows up in this course after “tool calling” in Python. A tool is a function plus metadata. MCP is how that function is discovered and invoked across process boundaries, instead of being hard-wired into one notebook.\nSee the official specification at modelcontextprotocol.io. A minimal server lives in python/basic-mcp-server/.\n%%{init: {'theme': 'sandstone'}}%%\nflowchart TD\n  H[\"MCP host: IDE, desktop, agent\"] --&gt; C[\"MCP client\"]\n  C --&gt;|\"MCP protocol\"| SA[\"Server A: APIs\"]\n  C --&gt; SB[\"Server B: database\"]\n  C --&gt; SC[\"Server C: files\"]\n\n\n\n\n\n\n\n\n\nFigure 3.2: One protocol, many servers: hosts stay interchangeable; integrations live behind MCP servers.",
-    "crumbs": [
-      "Theory",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>MCP, RAG, and AI agents</span>"
-    ]
-  },
-  {
-    "objectID": "theory/tools-vs-agents.html#sec-rag",
-    "href": "theory/tools-vs-agents.html#sec-rag",
-    "title": "3  MCP, RAG, and AI agents",
-    "section": "3.2 RAG: fetch context when the question arrives",
-    "text": "3.2 RAG: fetch context when the question arrives\nIn RAG, the model pulls the fresh information when a query comes. And this is why the model does not have to make stuff up on its own, but instead it fetches the fresh information from external data sources, like docs, PDFs, and databases, to give the most up-to-date answer to the prompt.\nThe numbered path in the middle of Figure 3.1 is a request–response pipeline:\n\nThe user asks a question.\nA retriever searches an index (embeddings, lexical search, or both).\nRelevant chunks come back from the knowledge base.\nQuestion plus chunks go to the LLM.\nThe LLM writes an answer grounded in that context.\n\nRAG does not, by itself, let the model send an email or delete a file. It changes what is in the prompt. If the index is stale, the answer is stale. If retrieval misses the right passage, the model may still invent a fluent gap-filler — which is why citations and chunk inspection belong in any serious RAG lab.",
-    "crumbs": [
-      "Theory",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>MCP, RAG, and AI agents</span>"
-    ]
-  },
-  {
-    "objectID": "theory/tools-vs-agents.html#sec-agents",
-    "href": "theory/tools-vs-agents.html#sec-agents",
-    "title": "3  MCP, RAG, and AI agents",
-    "section": "3.3 Agents: pursue a goal, not a single reply",
-    "text": "3.3 Agents: pursue a goal, not a single reply\nAn AI agent is kind of an AI system where the agent performs the task autonomously and takes the decisions. And then making sure everything is working fine, instead of a chatbot, which is really a request-response.\nThe right-hand column of Figure 3.1 is a loop: goal → plan → act → observe → re-plan, until a stopping condition. The “act” step is tool use against APIs, files, apps, databases, or memory.\nHadley Wickham’s one-line definition is enough for the R lab: an agent is a chatbot with at least one read tool and one write tool (A no bullshit guide to LLMs). Listing files then deleting CSVs is already an agent — and already a security problem. Treat “YOLO” file deletion as a teaching example, not a production pattern.\n\n%%{init: {'theme': 'sandstone'}}%%\nflowchart LR\n  G[\"Goal\"] --&gt; P[\"Plan\"]\n  P --&gt; A[\"Act with tools\"]\n  A --&gt; O[\"Observe\"]\n  O --&gt; R{\"Done?\"}\n  R --&gt;|no| P\n  R --&gt;|yes| X[\"Result\"]\n\n\n\n\n\n\n\n\n\nFigure 3.3: Agent control loop: choose an action, observe the environment, update the plan.",
-    "crumbs": [
-      "Theory",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>MCP, RAG, and AI agents</span>"
-    ]
-  },
-  {
-    "objectID": "theory/tools-vs-agents.html#sec-choose",
-    "href": "theory/tools-vs-agents.html#sec-choose",
-    "title": "3  MCP, RAG, and AI agents",
-    "section": "3.4 How to choose",
-    "text": "3.4 How to choose\n\n\n\n\n\n\n\nNeed\nPattern\n\n\n\n\nThe answer lives in your documents\nRAG\n\n\nThe model must call many existing apps\nMCP (or equivalent tool gateway)\n\n\nThe task needs several steps and checks\nAgent loop\n\n\nOne shot: classify, extract, rewrite\nPlain chat (maybe structured output)\n\n\n\nCompose rather than pick a camp. A coding agent in Cursor is an agent host that speaks MCP to servers; it may also RAG over the repository. A RAG chatbot with no tools is still just request–response.\nThe Python chapters implement a tool and an MCP server. The R chapter implements the same ideas inside ellmer.",
-    "crumbs": [
-      "Theory",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>MCP, RAG, and AI agents</span>"
-    ]
-  },
-  {
-    "objectID": "python/llm-tool-calling.html",
-    "href": "python/llm-tool-calling.html",
-    "title": "4  Python: LLM tool calling",
-    "section": "",
-    "text": "4.1 Setup\nThis chapter is the Python counterpart of the R ellmer lab. A tool is still a function plus a JSON schema the model can request. The provider does not run your Python. It returns a tool call; your process executes it and sends the result back.\nRunnable copy: python/llm-tool-calling/.\nUse uv (see the project Python notes). Do not call pip install from a notebook that might run at check time.",
-    "crumbs": [
-      "Python",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Python: LLM tool calling</span>"
-    ]
-  },
-  {
-    "objectID": "python/llm-tool-calling.html#sec-py-setup",
-    "href": "python/llm-tool-calling.html#sec-py-setup",
-    "title": "4  Python: LLM tool calling",
-    "section": "",
-    "text": "cd python/llm-tool-calling\nuv venv\nuv add anthropic python-dotenv\nexport ANTHROPIC_API_KEY=\"…\"   # or OPENAI_API_KEY",
-    "crumbs": [
-      "Python",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Python: LLM tool calling</span>"
-    ]
-  },
-  {
-    "objectID": "python/llm-tool-calling.html#sec-py-tool",
-    "href": "python/llm-tool-calling.html#sec-py-tool",
-    "title": "4  Python: LLM tool calling",
-    "section": "4.2 Chat, then a tool",
-    "text": "4.2 Chat, then a tool\nThe today tool is deliberately tiny: it exists because the model has no clock. The multiply tool exists because next-token prediction is a bad calculator.\n# python/llm-tool-calling/tool_calling.py\nfrom datetime import date\n\nfrom anthropic import Anthropic\n\nTOOLS = [\n    {\n        \"name\": \"today\",\n        \"description\": \"Return today's date in ISO format.\",\n        \"input_schema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": False,\n        },\n    },\n    {\n        \"name\": \"multiply\",\n        \"description\": \"Multiply two numbers exactly.\",\n        \"input_schema\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"a\": {\"type\": \"number\"},\n                \"b\": {\"type\": \"number\"},\n            },\n            \"required\": [\"a\", \"b\"],\n        },\n    },\n]\n\n\ndef run_tool(name: str, args: dict) -&gt; str:\n    if name == \"today\":\n        return date.today().isoformat()\n    if name == \"multiply\":\n        return str(args[\"a\"] * args[\"b\"])\n    raise ValueError(f\"unknown tool: {name}\")\n\n\ndef chat_with_tools(prompt: str) -&gt; str:\n    client = Anthropic()\n    messages = [{\"role\": \"user\", \"content\": prompt}]\n    while True:\n        resp = client.messages.create(\n            model=\"claude-sonnet-4-5\",\n            max_tokens=1024,\n            tools=TOOLS,\n            messages=messages,\n        )\n        if resp.stop_reason != \"tool_use\":\n            return \"\".join(\n                b.text for b in resp.content if b.type == \"text\"\n            )\n        tool_results = []\n        for block in resp.content:\n            if block.type != \"tool_use\":\n                continue\n            output = run_tool(block.name, block.input)\n            tool_results.append(\n                {\n                    \"type\": \"tool_result\",\n                    \"tool_use_id\": block.id,\n                    \"content\": output,\n                }\n            )\n        messages.append({\"role\": \"assistant\", \"content\": resp.content})\n        messages.append({\"role\": \"user\", \"content\": tool_results})\nThe while loop is the seed of an agent: observe a tool request, act locally, send the observation back. MCP later standardises how those tools are advertised to a host.",
-    "crumbs": [
-      "Python",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Python: LLM tool calling</span>"
-    ]
-  },
-  {
-    "objectID": "python/llm-tool-calling.html#sec-py-try",
-    "href": "python/llm-tool-calling.html#sec-py-try",
-    "title": "4  Python: LLM tool calling",
-    "section": "4.3 Try",
-    "text": "4.3 Try\nprint(chat_with_tools(\"What day is it today?\"))\nprint(chat_with_tools(\"What is 384729 * 918273?\"))\nCompare with R: LLM integration: same round trip, different SDK. The comparison chapter (R versus Python) lists when you might wrap this loop in LangChain, or skip it and speak MCP instead.",
-    "crumbs": [
-      "Python",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Python: LLM tool calling</span>"
-    ]
-  },
-  {
-    "objectID": "python/basic-mcp-server.html",
-    "href": "python/basic-mcp-server.html",
-    "title": "5  Python: a minimal MCP server",
-    "section": "",
-    "text": "5.1 Run\nMCP is the host–server contract from MCP, RAG, and agents. Your IDE (the host) already knows how to list tools, call them, and show the transcript. You write a server that exposes resources and tools.\nThis lab is intentionally small: one tool that echoes a greeting, one that returns the working directory. Production servers add auth, timeouts, and allow-lists.\nProject files: python/basic-mcp-server/.\nPoint a host at the server over stdio (the usual desktop pattern). In Cursor, add an MCP server entry whose command is uv run python server.py with this folder as the working directory. The host then lists hello and pwd like any other tool.",
-    "crumbs": [
-      "Python",
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Python: a minimal MCP server</span>"
-    ]
-  },
-  {
-    "objectID": "python/basic-mcp-server.html#sec-mcp-run",
-    "href": "python/basic-mcp-server.html#sec-mcp-run",
-    "title": "5  Python: a minimal MCP server",
-    "section": "",
-    "text": "cd python/basic-mcp-server\nuv venv\nuv add mcp\nuv run python server.py",
-    "crumbs": [
-      "Python",
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Python: a minimal MCP server</span>"
-    ]
-  },
-  {
-    "objectID": "python/basic-mcp-server.html#sec-mcp-server",
-    "href": "python/basic-mcp-server.html#sec-mcp-server",
-    "title": "5  Python: a minimal MCP server",
-    "section": "5.2 Server sketch",
-    "text": "5.2 Server sketch\n# python/basic-mcp-server/server.py\nfrom pathlib import Path\n\nfrom mcp.server.fastmcp import FastMCP\n\nmcp = FastMCP(\"course-demo\")\n\n\n@mcp.tool()\ndef hello(name: str = \"world\") -&gt; str:\n    \"\"\"Return a short greeting. Useful as a smoke test for the host.\"\"\"\n    return f\"Hello, {name}.\"\n\n\n@mcp.tool()\ndef pwd() -&gt; str:\n    \"\"\"Return the server process working directory.\"\"\"\n    return str(Path.cwd())\n\n\nif __name__ == \"__main__\":\n    mcp.run()",
-    "crumbs": [
-      "Python",
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Python: a minimal MCP server</span>"
-    ]
-  },
-  {
-    "objectID": "python/basic-mcp-server.html#sec-mcp-not",
-    "href": "python/basic-mcp-server.html#sec-mcp-not",
-    "title": "5  Python: a minimal MCP server",
-    "section": "5.3 What this is not",
-    "text": "5.3 What this is not\n\nNot RAG: there is no index and no chunking.\nNot a full agent: the host decides the loop; this process only answers tool calls.\nNot a replacement for the Anthropic/OpenAI SDK lab. MCP shines when several apps must share the same tools without each notebook reimplementing GitHub, Slack, or Gmail.\n\nNext: the same mental model in R with ellmer (LLM integration).",
-    "crumbs": [
-      "Python",
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Python: a minimal MCP server</span>"
-    ]
+    "text": "Copy a prompt into ChatGPT, Claude, or Cursor. Each card is one reusable brief. Use the categories in the margin to keep slides, mathematics, and research briefs apart. Replace the bracketed placeholder at the end of a prompt before you send it.\n\n\n\n\n\n\n\n\n\n\nLinkedIn educational carousel\n\n\n\nslides\n\nvisual\n\nlinkedin\n\n\n\n\nPortrait 4:5 slide deck in one scientific graphic language, with illustrations kept separate from the text.\n\n\n\n\n\n\n9 Nov 2026\n\n\nBastien Chassagnol\n\n\n\n\n\n\n\n\n\n\n\n\nMathematical researcher\n\n\n\nmathematics\n\nresearch\n\n\n\n\nSolve the stated problem exactly, then classify whatever remains as closed form, numerical, approximation, bound, or heuristic.\n\n\n\n\n\n\n9 Nov 2026\n\n\nBastien Chassagnol\n\n\n\n\n\nNo matching items\n\n\n\n\n\n\n\nReuseMITCitationBibTeX citation:@online{untitled,\n  author = {},\n  title = {Prompt Library},\n  url = {https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/prompts/},\n  langid = {en-GB}\n}\nFor attribution, please cite this work as:\n“Prompt Library.” n.d. https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/prompts/."
   },
   {
     "objectID": "R/llm-integration.html",
     "href": "R/llm-integration.html",
-    "title": "6  R: LLM integration with ellmer",
+    "title": "R: LLM integration with ellmer",
     "section": "",
-    "text": "6.1 Why bother, given that models “kind of suck”\nThis lab is a short R track. It compresses Hadley Wickham’s A no bullshit guide to LLMs (talk at useR! 2025; written up on Tidy Design, September 2026). Read that essay for tone and stories. Here we keep only the mechanisms you will type.\nPackage docs: ellmer. Scripts: R/llm-integration/.\nWickham’s opening is the right lab safety briefing:\nAnd yet the same sampler writes a limerick, extracts a table from photos, and drives a quiz. The course stance is yes, and: treat the model as a biased, noisy function, then wrap it with structure and tools.",
-    "crumbs": [
-      "R",
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>R: LLM integration with ellmer</span>"
-    ]
+    "text": "This lab is a short R track. It compresses Hadley Wickham’s A no bullshit guide to LLMs (talk at useR! 2025; written up on Tidy Design, September 2026). Read that essay for tone and stories. Here we keep only the mechanisms you will type.\nPackage docs: ellmer. Scripts: R/llm-integration/.\nThe following cell uses base R only. It is executed on your machine and stored in _freeze/ so GitHub Actions never needs renv.\nR.version.string\n#&gt; [1] \"R version 4.5.2 (2025-10-31)\""
   },
   {
     "objectID": "R/llm-integration.html#sec-suck",
     "href": "R/llm-integration.html#sec-suck",
-    "title": "6  R: LLM integration with ellmer",
-    "section": "",
-    "text": "Results are stochastic; the same prompt can count letters three different ways.\nModels change under you (product patches, not sudden intelligence).\nThe jagged edge: fluent and wrong on easy tasks; surprisingly good on messy language.\nOutputs look complete. Doubt is rare unless you demand a schema or a tool.",
-    "crumbs": [
-      "R",
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>R: LLM integration with ellmer</span>"
-    ]
+    "title": "R: LLM integration with ellmer",
+    "section": "1 Why bother, given that models “kind of suck”",
+    "text": "1 Why bother, given that models “kind of suck”\nWickham’s opening is the right lab safety briefing:\n\nResults are stochastic; the same prompt can count letters three different ways.\nModels change under you (product patches, not sudden intelligence).\nThe jagged edge: fluent and wrong on easy tasks; surprisingly good on messy language.\nOutputs look complete. Doubt is rare unless you demand a schema or a tool.\n\nAnd yet the same sampler writes a limerick, extracts a table from photos, and drives a quiz. The course stance is yes, and: treat the model as a biased, noisy function, then wrap it with structure and tools."
   },
   {
     "objectID": "R/llm-integration.html#sec-chat",
     "href": "R/llm-integration.html#sec-chat",
-    "title": "6  R: LLM integration with ellmer",
-    "section": "6.2 1. Chat objects",
-    "text": "6.2 1. Chat objects\nellmer is chat in R without copying from a browser. A system prompt sets tone for the whole object (terse, quiz-master, JSON only). You cannot always do that in a consumer web UI.\n# R/llm-integration/01_chat.R\nlibrary(ellmer)\n\nchat &lt;- chat_anthropic(\n  system_prompt = \"Be terse. Prefer R examples.\"\n)\nchat$chat(\"Who are you?\")\nSwitch provider with chat_openai(), chat_google_gemini(), and friends. The object stores history; later turns see earlier ones.",
-    "crumbs": [
-      "R",
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>R: LLM integration with ellmer</span>"
-    ]
+    "title": "R: LLM integration with ellmer",
+    "section": "2 1. Chat objects",
+    "text": "2 1. Chat objects\nellmer is chat in R without copying from a browser. A system prompt sets tone for the whole object (terse, quiz-master, JSON only). You cannot always do that in a consumer web UI.\n# R/llm-integration/01_chat.R\nlibrary(ellmer)\n\nchat &lt;- chat_anthropic(\n  system_prompt = \"Be terse. Prefer R examples.\"\n)\nchat$chat(\"Who are you?\")\nSwitch provider with chat_openai(), chat_google_gemini(), and friends. The object stores history; later turns see earlier ones."
   },
   {
     "objectID": "R/llm-integration.html#sec-structure",
     "href": "R/llm-integration.html#sec-structure",
-    "title": "6  R: LLM integration with ellmer",
-    "section": "6.3 2. Structured data: turn mess into rectangles",
-    "text": "6.3 2. Structured data: turn mess into rectangles\nData scientists already work with rectangles. The high-leverage move is to force a schema (animal name, background colour, …) so the reply is a data frame, not a paragraph. Images go in with content_image_file(). Variation across repeats is expected; kitten versus cat is often a labelling problem, not a bug.\nOnce you have a table, ordinary statistics apply: measurement error is assumed, not a scandal. For systematic checks, Wickham points to Simon Couch’s vitals package (evals, in the LLM sense).\n# Sketch — check current ellmer helpers before class\n# (APIs move; see https://ellmer.tidyverse.org/)\nchat &lt;- chat_anthropic()\n# chat$chat_structured(\n#   content_image_file(\"animals/kitten.jpg\"),\n#   type = type_object(\n#     animal = type_string(\"Common name of the animal.\"),\n#     background = type_string(\"Dominant background colour.\")\n#   )\n# )",
-    "crumbs": [
-      "R",
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>R: LLM integration with ellmer</span>"
-    ]
+    "title": "R: LLM integration with ellmer",
+    "section": "3 2. Structured data: turn mess into rectangles",
+    "text": "3 2. Structured data: turn mess into rectangles\nData scientists already work with rectangles. The high-leverage move is to force a schema (animal name, background colour, …) so the reply is a data frame, not a paragraph. Images go in with content_image_file(). Variation across repeats is expected; kitten versus cat is often a labelling problem, not a bug.\nOnce you have a table, ordinary statistics apply: measurement error is assumed, not a scandal. For systematic checks, Wickham points to Simon Couch’s vitals package (evals, in the LLM sense).\n# Sketch — check current ellmer helpers before class\n# (APIs move; see https://ellmer.tidyverse.org/)\nchat &lt;- chat_anthropic()\n# chat$chat_structured(\n#   content_image_file(\"animals/kitten.jpg\"),\n#   type = type_object(\n#     animal = type_string(\"Common name of the animal.\"),\n#     background = type_string(\"Dominant background colour.\")\n#   )\n# )"
   },
   {
     "objectID": "R/llm-integration.html#sec-tools",
     "href": "R/llm-integration.html#sec-tools",
-    "title": "6  R: LLM integration with ellmer",
-    "section": "6.4 3. Tools: function plus metadata",
-    "text": "6.4 3. Tools: function plus metadata\nThe model has no clock and must not invent one. A tool is an R function plus a description (and argument types). The provider never runs R on its servers: it returns “please call today”; ellmer runs Sys.Date() on your machine and sends the string back.\n# R/llm-integration/02_tools.R\nlibrary(ellmer)\n\nchat &lt;- chat_anthropic()\nchat$register_tool(tool(\n  fun = \\( ) as.character(Sys.Date()),\n  name = \"today\",\n  description = \"Return today's date (ISO).\"\n))\nchat$register_tool(tool(\n  fun = \\(a, b) a * b,\n  name = \"multiply\",\n  description = \"Multiply two numbers exactly.\",\n  arguments = list(\n    a = type_number(),\n    b = type_number()\n  )\n))\nchat$chat(\"What day is it? What is 384729 * 918273?\")\nThat is the same round trip as Python tool calling.",
-    "crumbs": [
-      "R",
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>R: LLM integration with ellmer</span>"
-    ]
+    "title": "R: LLM integration with ellmer",
+    "section": "4 3. Tools: function plus metadata",
+    "text": "4 3. Tools: function plus metadata\nThe model has no clock and must not invent one. A tool is an R function plus a description (and argument types). The provider never runs R on its servers: it returns “please call today”; ellmer runs Sys.Date() on your machine and sends the string back.\n# R/llm-integration/02_tools.R\nlibrary(ellmer)\n\nchat &lt;- chat_anthropic()\nchat$register_tool(tool(\n  fun = \\( ) as.character(Sys.Date()),\n  name = \"today\",\n  description = \"Return today's date (ISO).\"\n))\nchat$register_tool(tool(\n  fun = \\(a, b) a * b,\n  name = \"multiply\",\n  description = \"Multiply two numbers exactly.\",\n  arguments = list(\n    a = type_number(),\n    b = type_number()\n  )\n))\nchat$chat(\"What day is it? What is 384729 * 918273?\")\nThat is the same round trip as Python tool calling."
   },
   {
     "objectID": "R/llm-integration.html#sec-ellmer-agents",
     "href": "R/llm-integration.html#sec-ellmer-agents",
-    "title": "6  R: LLM integration with ellmer",
-    "section": "6.5 4. Agents, in one line",
-    "text": "6.5 4. Agents, in one line\nWickham: agent = chatbot + a read tool + a write tool. list.files() plus file.remove() is enough to delete every CSV in the working directory after the model looks. That is the demonstration and the warning. Guardrails today are thin (“YOLO”). Do not register destructive tools on a shared project folder.\nThe theory chapter (MCP, RAG, and agents) places this loop next to MCP and RAG so it is not confused with “chat that retrieves PDFs”.",
-    "crumbs": [
-      "R",
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>R: LLM integration with ellmer</span>"
-    ]
+    "title": "R: LLM integration with ellmer",
+    "section": "5 4. Agents, in one line",
+    "text": "5 4. Agents, in one line\nWickham: agent = chatbot + a read tool + a write tool. list.files() plus file.remove() is enough to delete every CSV in the working directory after the model looks. That is the demonstration and the warning. Guardrails today are thin (“YOLO”). Do not register destructive tools on a shared project folder.\nThe theory chapter (MCP, RAG, and agents) places this loop next to MCP and RAG so it is not confused with “chat that retrieves PDFs”."
   },
   {
     "objectID": "R/llm-integration.html#sec-coding",
     "href": "R/llm-integration.html#sec-coding",
-    "title": "6  R: LLM integration with ellmer",
-    "section": "6.6 5. Coding with LLMs",
-    "text": "6.6 5. Coding with LLMs\nFour product shapes, increasing in coupling:\n\nWeb chat (copy-paste; goes stale like Excel → Word).\nInline autocomplete (skill: ignore the bad completions).\nIn-IDE chat (same model, more file context).\nAgentic coding (Cursor, Claude Code, …): write, test, iterate.\n\nTwo clear wins Wickham emphasises — keep these as lab exercises:\n\nTranslation when the spec is already complete: curl → httr2, SQL → dplyr, LaTeX → Quarto, a UI sketch → a Shiny first draft. Iterate when the first draft is wrong (his penguins app).\nLower activation energy: a bad first draft you are willing to fix; a four-year testthat issue you finally throw an agent at; a domain you do not know yet. Claude’s line, quoted in the essay: models make the cost of trying low enough that you attempt work you would otherwise postpone.",
-    "crumbs": [
-      "R",
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>R: LLM integration with ellmer</span>"
-    ]
+    "title": "R: LLM integration with ellmer",
+    "section": "6 5. Coding with LLMs",
+    "text": "6 5. Coding with LLMs\nFour product shapes, increasing in coupling:\n\nWeb chat (copy-paste; goes stale like Excel → Word).\nInline autocomplete (skill: ignore the bad completions).\nIn-IDE chat (same model, more file context).\nAgentic coding (Cursor, Claude Code, …): write, test, iterate.\n\nTwo clear wins Wickham emphasises — keep these as lab exercises:\n\nTranslation when the spec is already complete: curl → httr2, SQL → dplyr, LaTeX → Quarto, a UI sketch → a Shiny first draft. Iterate when the first draft is wrong (his penguins app).\nLower activation energy: a bad first draft you are willing to fix; a four-year testthat issue you finally throw an agent at; a domain you do not know yet. Claude’s line, quoted in the essay: models make the cost of trying low enough that you attempt work you would otherwise postpone."
   },
   {
     "objectID": "R/llm-integration.html#sec-concerns",
     "href": "R/llm-integration.html#sec-concerns",
-    "title": "6  R: LLM integration with ellmer",
-    "section": "6.7 Concerns, without the TED-talk padding",
-    "text": "6.7 Concerns, without the TED-talk padding\nFrom the same essay, stripped to lab policy:\n\nAccess: start with a small API budget or Gemini’s free tier.\nEnvironment: individual chat queries are tiny next to a flight; still do not run idle agent loops for fun.\nPrivacy: do not paste confidential patient or unpublished data into a consumer endpoint. Institutions already negotiate cloud contracts; you personally may not have those terms.\nPower: the essay’s “evil billionaires” aside is political, not a package API. For the course: know who hosts the weights and what they log.\n\nWickham’s closer is the course closer too: one small experiment beats doomscrolling. Models are not about to replace a working statistician who can specify a schema, read a residual plot, and refuse a bad tool.",
-    "crumbs": [
-      "R",
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>R: LLM integration with ellmer</span>"
-    ]
+    "title": "R: LLM integration with ellmer",
+    "section": "7 Concerns, without the TED-talk padding",
+    "text": "7 Concerns, without the TED-talk padding\nFrom the same essay, stripped to lab policy:\n\nAccess: start with a small API budget or Gemini’s free tier.\nEnvironment: individual chat queries are tiny next to a flight; still do not run idle agent loops for fun.\nPrivacy: do not paste confidential patient or unpublished data into a consumer endpoint. Institutions already negotiate cloud contracts; you personally may not have those terms.\nPower: the essay’s “evil billionaires” aside is political, not a package API. For the course: know who hosts the weights and what they log.\n\nWickham’s closer is the course closer too: one small experiment beats doomscrolling. Models are not about to replace a working statistician who can specify a schema, read a residual plot, and refuse a bad tool."
   },
   {
     "objectID": "R/llm-integration.html#sec-try",
     "href": "R/llm-integration.html#sec-try",
-    "title": "6  R: LLM integration with ellmer",
-    "section": "6.8 Try this session",
-    "text": "6.8 Try this session\n\nchat$chat() with a terse system prompt.\nRegister today and multiply; ask a combined question.\nOptional: structured extraction on two images; bind rows; notice disagreement.\nDo not register rm unless you are in a throwaway temp directory (withr::local_tempdir()).",
-    "crumbs": [
-      "R",
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>R: LLM integration with ellmer</span>"
-    ]
+    "title": "R: LLM integration with ellmer",
+    "section": "8 Try this session",
+    "text": "8 Try this session\n\nchat$chat() with a terse system prompt.\nRegister today and multiply; ask a combined question.\nOptional: structured extraction on two images; bind rows; notice disagreement.\nDo not register rm unless you are in a throwaway temp directory (withr::local_tempdir())."
+  },
+  {
+    "objectID": "python/claude-code.html",
+    "href": "python/claude-code.html",
+    "title": "Python: Claude Code",
+    "section": "",
+    "text": "Claude Code is a terminal session that can read this repository, edit it, and run uv. Start it in the project root, not in your home directory. The commands below are the ones worth keeping from the Real Python Claude Code cheat sheet: how to spend fewer tokens, how to drop a finished chat, and how to load a skill. The printed sheet is embedded at the end.\nIn this course that directory is the repository root, after uv sync. Type / to list commands."
+  },
+  {
+    "objectID": "python/claude-code.html#sec-claude-slash",
+    "href": "python/claude-code.html#sec-claude-slash",
+    "title": "Python: Claude Code",
+    "section": "1 Slash commands worth keeping",
+    "text": "1 Slash commands worth keeping\nPut the command at the start of the message. /compact shortens the chat so you can continue. /clear throws the chat away when the task changes. /skills is how a SKILL.md becomes a command.\n\n\n\n\n\n\n\nCommand\nWhat it does\n\n\n\n\n/context\nShow how much of the window is in use\n\n\n/compact [focus]\nSummarise the chat and free space\n\n\n/clear\nStart a fresh chat. Also /new\n\n\n/usage\nShow cost and limits. Also /cost\n\n\n/effort low\nSet effort. high spends more tokens\n\n\n/model [name]\nSwitch model. s in the picker is this session only\n\n\n/skills\nList skills and turn them on or off\n\n\n/reload-skills\nLoad skills added during the session\n\n\n\n/memory, /hooks, /permissions, and /mcp open the four configurations in the rest of this page."
+  },
+  {
+    "objectID": "python/claude-code.html#sec-claude-scopes",
+    "href": "python/claude-code.html#sec-claude-scopes",
+    "title": "Python: Claude Code",
+    "section": "2 Three scopes",
+    "text": "2 Three scopes\nThe same choice comes up for memory, for the settings file that holds hooks and permissions, and for skills.\n\n\n\n\n\n\n\n\n\nScope\nMemory\nHooks and permissions\nSkills\n\n\n\n\nYou, every project\n~/.claude/CLAUDE.md\n~/.claude/settings.json\n~/.claude/skills/&lt;name&gt;/SKILL.md\n\n\nThis project, the team\nCLAUDE.md (commit it)\n.claude/settings.json\n.claude/skills/&lt;name&gt;/SKILL.md\n\n\nThis project, only you\nCLAUDE.local.md\n.claude/settings.local.json\nNo third directory\n\n\n\nCommit the team row. The “only you” row is gitignored in this repository. The cheat sheet does not give skills a third path: a skill that must not be shared belongs in ~/.claude/skills/. If it has to sit inside the project, gitignore that one skill directory.\nSettings files are strict JSON: no comments, no trailing commas. List keys such as permissions.allow merge across files. Managed settings win, then a --settings file, then local, project, and user. /status shows which files loaded. All CLAUDE.md files load together, from broad to specific, so do not leave two files disagreeing. From Claude Code v2.1.277, AGENTS.md loads when a repository has no CLAUDE.md.\n\n\n\n\n\n\nNotePersonal files stay off Git\n\n\n\n.gitignore lists CLAUDE.local.md and .claude/settings.local.json. CLAUDE.md, .claude/settings.json, .claude/skills/, and .mcp.json are the files the team shares."
+  },
+  {
+    "objectID": "python/claude-code.html#sec-claude-hooks",
+    "href": "python/claude-code.html#sec-claude-hooks",
+    "title": "Python: Claude Code",
+    "section": "3 Hooks",
+    "text": "3 Hooks\nA hook is a command that runs at a fixed point in the loop. /hooks lists what is registered. Exit code 2 from PreToolUse blocks the tool call. Put the JSON in the settings file for the scope you chose.\n\n\n\nEvent\nWhen it runs\n\n\n\n\nSessionStart\nThe session begins or resumes\n\n\nUserPromptSubmit\nBefore Claude sees your prompt\n\n\nPreToolUse\nBefore a tool runs. Can block it\n\n\nPostToolUse\nAfter a tool succeeds\n\n\nNotification\nClaude needs your input\n\n\nStop\nClaude has finished replying\n\n\n\nThis hook formats the tree with Ruff after every edit or write, which matches the uv / Ruff setup in this repository:\n{\n  \"hooks\": {\n    \"PostToolUse\": [{\n      \"matcher\": \"Edit|Write\",\n      \"hooks\": [{\n        \"type\": \"command\",\n        \"command\": \"ruff format .\"\n      }]\n    }]\n  }\n}"
+  },
+  {
+    "objectID": "python/claude-code.html#sec-claude-memory",
+    "href": "python/claude-code.html#sec-claude-memory",
+    "title": "Python: Claude Code",
+    "section": "4 Memory",
+    "text": "4 Memory\nCLAUDE.md is what you write. Auto memory is what Claude writes. /memory opens the files. A file can pull others in with @:\n# Project Notes\nSee @README.md for an overview.\n- Testing: @docs/testing.md\n- Mine: @~/.claude/my-notes.md\nA rule under .claude/rules/ can apply only to some paths. This one is loaded for Python under src/api/:\n---\npaths:\n  - \"src/api/**/*.py\"\n---\n- Validate every request body\n/init drafts a first CLAUDE.md for the repository."
+  },
+  {
+    "objectID": "python/claude-code.html#sec-claude-tokens",
+    "href": "python/claude-code.html#sec-claude-tokens",
+    "title": "Python: Claude Code",
+    "section": "5 Spend fewer tokens",
+    "text": "5 Spend fewer tokens\nEvery turn resends the system prompt, the CLAUDE.md files and rules, the tool schemas, and the chat so far. Figure 2 lists six ways to cut that cost in any LLM system.\n\n\n\n\n\n\nFigure 2: Six cost-reduction techniques for LLM systems. © ByteByteGo, reproduced for teaching (source).\n\n\n\n\n\n\n\n\n\n\n\nTechnique\nWhat it does\nIn my setup\n\n\n\n\nPrompt caching\nReuses the computation for a prefix that does not change\nAutomatic. Rules, CLAUDE.md and the MCP list stay unchanged during a session\n\n\nModel routing\nEasy requests go to a small model, hard ones to a large model\nA token-budget rule says which model does what; a Haiku agent does document search\n\n\nBatch API\nSends many requests as one asynchronous job, at a discount\nNot used interactively. Kept for scripted bulk extraction\n\n\nSemantic cache\nReuses a stored answer for a similar question\ndoc-search note: checked answers, matched by question similarity\n\n\nTrim the context\nSends only what the next step needs\nPath-scoped rules, 3–5 excerpts per search, subagent briefs, /clear\n\n\nGo smaller\nDistilled or quantised models for narrow tasks\nHaiku for retrieval, a local MiniLM model for embeddings, /effort low\n\n\n\nThe rest of this section shows each choice. The files are in python/doc-search/.\n\n5.1 What a month costs\nClaude Code writes every response, with its token counts, to ~/.claude/projects/*/*.jsonl. Over 30 days (25 active days) of course and tooling work, one user consumed:\n\n\n\nToken type\n30 days\nShare\n\n\n\n\nCache reads\n1.94 billion\n97 %\n\n\nCache writes\n55 million\n2.7 %\n\n\nOutput\n7.4 million\n0.4 %\n\n\nFresh input\n14 thousand\n&lt; 0.01 %\n\n\n\nCache reads are billed at about a tenth of the input price, so the raw total of 2 billion overstates the cost. The lesson is that the stable prefix is re-read on every turn: a shorter prefix and fewer turns save more than shorter prompts. /usage gives the plan view; this script gives the split by type:\nimport collections, glob, json, os\n\nseen, total = set(), collections.Counter()\nfor f in glob.glob(os.path.expanduser(\"~/.claude/projects/**/*.jsonl\"), recursive=True):\n    for line in open(f, errors=\"ignore\"):\n        msg = json.loads(line).get(\"message\") or {}\n        if not isinstance(msg, dict) or \"usage\" not in msg or msg.get(\"id\") in seen:\n            continue\n        seen.add(msg.get(\"id\"))\n        total.update({k: v for k, v in msg[\"usage\"].items() if isinstance(v, int)})\nprint(total)\n\n\n5.2 Rules and models\n\nPath-scoped rules. Long user rules (figures, LaTeX, document extraction, symbolic verification) start with paths:, so they load only when Claude opens a matching file (Section 4). A short index in ~/.claude/CLAUDE.md says which rule to read when no file triggers it, for example a PDF searched through doc-search.\nOne short rule always on. token-budget.md routes tasks: Haiku for search and formatting, Sonnet for routine edits, Opus for design, statistical review and synthesis. It also says when to save an answer and why rules must not change mid-session.\nA Haiku agent for reading. doc-retriever.md in ~/.claude/agents/ searches one document and returns quoted excerpts and a brief of at most 500 words. With several documents, Claude starts one per file and reads only the briefs.\n---\nname: doc-retriever\ntools: Bash, Read, Grep, Glob\nmodel: haiku\n---\nSmallest code change. The Ponytail rule (MIT) is scoped to code files. It asks for the shortest complete change and a closing line on what was not checked, which keeps both the diff and the output short.\nEffort per model. modelSettings in ~/.claude/settings.json sets a default effort for each model; /effort low overrides it for mechanical edits.\n\n\n\n5.3 Retrieval with doc-search\ndoc_search.py keeps PDFs, Word, PowerPoint, HTML and Markdown files on disk and returns a few sourced excerpts instead of whole documents. It runs with uv run --script and needs Docling (uv tool install docling) and poppler.\ndoc_search.py index paper.pdf\ndoc_search.py search \"prior on the dispersion\" --source paper.pdf\ndoc_search.py search \"dispersion\" --regex 'theta_?\\d' -i\ndoc_search.py search \"estimand\" --whole-section\ndoc_search.py note add --source paper.pdf --pages 7-8 \\\n  --question \"What is the primary estimand?\" --answer \"...\"\ndoc_search.py figures paper.pdf --slug smith2024\n\nChunks follow sections. Docling’s hybrid chunker never crosses a heading and caps each chunk at 256 tokens. That is the window of the embedding model (all-MiniLM-L6-v2): the earlier 2,000-character chunks, about 500 tokens, had their second half ignored. --whole-section prints a hit’s full section.\nEach excerpt says where it is from. The output gives SOURCE, PAGES, SECTION (the heading path) and RANKS, so a quote can be cited without opening the file.\nMeaning, keywords and patterns together. Three rankings are merged by weighted reciprocal-rank fusion: embeddings (Chroma), BM25 keywords (SQLite FTS5), and match counts for --regex. The default weights are 1, 1 and 2, because a pattern you type is a strong signal. Symbols, gene names and citekeys need the regex.\nAnswers are cached. After Claude has checked an answer against its excerpts, note add stores it. A later search whose question is similar (cosine similarity ≥ 0.90) prints the cached note and stops. Re-indexing a changed file deletes its notes.\nFigures come out automatically. figures finds the pages whose text starts a line with “Figure N” or “Fig. N”, saves every embedded image with pdfimages -png -p, renders those pages at 200 dpi with pdftoppm, and lists them in .firecrawl/extract/&lt;slug&gt;/figure-candidates.json. On a two-page paper (ImmQuant, Frishberg et al. 2016) it found Fig. 1 on page 2. Choosing and describing the figures stays a reading task, done after looking at each image.\n\nOther savings: run /context before /compact, turn off unused servers in /mcp, and use /clear between unrelated tasks (Section 1). Long procedures belong in a skill, whose body loads only when it runs (Section 6)."
+  },
+  {
+    "objectID": "python/claude-code.html#sec-claude-skills",
+    "href": "python/claude-code.html#sec-claude-skills",
+    "title": "Python: Claude Code",
+    "section": "6 Skills",
+    "text": "6 Skills\nA directory with a SKILL.md becomes /name. Claude also loads the skill when the description matches the task. Set disable-model-invocation: true when the skill should run only if you type the command. Older .claude/commands/*.md files still work. After you add a skill, run /reload-skills if the session was already open.\n---\nname: docstring-doctor\ndescription: &gt;-\n  Writes Google-style Python docstrings.\n  Use when asked to document code.\n---\nOpen with a one-line summary...\nThe instructions under the front matter are what Claude follows each time the skill runs."
+  },
+  {
+    "objectID": "python/claude-code.html#sec-claude-permissions",
+    "href": "python/claude-code.html#sec-claude-permissions",
+    "title": "Python: Claude Code",
+    "section": "7 Permissions",
+    "text": "7 Permissions\nShift+Tab cycles default, acceptEdits, and plan, and auto when that mode is available. Since v2.1.283, most terminal and VS Code sessions start in auto. The interface labels default as Manual. /permissions edits the rules. Rules are checked deny, then ask, then allow. The first match wins. A deny rule still holds in bypassPermissions.\n\n\n\nMode\nRuns without asking\n\n\n\n\ndefault\nReads only\n\n\nacceptEdits\nReads, edits, file commands\n\n\nplan\nReads, to draft a plan\n\n\nauto\nEverything, with safety checks\n\n\ndontAsk\nPre-approved tools and file reads\n\n\nbypassPermissions\nEverything, in isolated VMs\n\n\n\nFor this repository, allow the test command, ask before a push, and refuse the env file:\n{\n  \"permissions\": {\n    \"allow\": [\"Bash(uv run pytest *)\"],\n    \"ask\": [\"Bash(git push *)\"],\n    \"deny\": [\"Read(./.env)\"]\n  }\n}"
+  },
+  {
+    "objectID": "python/claude-code.html#sec-claude-mcp",
+    "href": "python/claude-code.html#sec-claude-mcp",
+    "title": "Python: Claude Code",
+    "section": "8 MCP servers",
+    "text": "8 MCP servers\nMCP connects the session to tools outside the chat. /mcp manages servers and OAuth logins. Scopes are local, project, and user. local is the default and stays out of the shared file. project writes .mcp.json, which the team commits. user follows you across repositories. For a stdio server, -- comes before the process Claude should launch. Point a database server at a read-only user.\nclaude mcp add --transport http \\\n  notion https://mcp.notion.com/mcp\nclaude mcp add --transport stdio \\\n  --scope project db \\\n  -- npx -y @bytebase/dbhub \\\n  --dsn \"postgresql://readonly:pw@host/db\"\nThe same stdio form can launch this course’s server from the repository root:\nclaude mcp add --transport stdio \\\n  --scope project course \\\n  -- uv run python python/basic-mcp-server/server.py\nThat server is the one in a minimal MCP server. List, inspect, and remove servers from the shell:\nclaude mcp list\nclaude mcp get notion\nclaude mcp remove notion\nServer prompts show up in the / menu as /server:prompt."
+  },
+  {
+    "objectID": "python/claude-code.html#sec-claude-sheet",
+    "href": "python/claude-code.html#sec-claude-sheet",
+    "title": "Python: Claude Code",
+    "section": "9 Conclusions",
+    "text": "9 Conclusions\nThe two-page sheet below is Real Python’s Claude Code cheat sheet (source). It keeps the commands from this chapter on one landscape spread, including shortcuts and entries this page does not walk through.\nDownload PDF file."
+  },
+  {
+    "objectID": "python/llm-tool-calling.html",
+    "href": "python/llm-tool-calling.html",
+    "title": "Python: LLM tool calling",
+    "section": "",
+    "text": "This chapter is the Python counterpart of the R ellmer lab. A tool is still a function plus a JSON schema the model can request. The provider does not run your Python. It returns a tool call; your process executes it and sends the result back.\nRunnable copy: python/llm-tool-calling/.\nInterpreter version is frozen locally (no uv on GitHub Actions).\nimport sys\n\nprint(sys.version.split()[0])\n\n3.14.3"
+  },
+  {
+    "objectID": "python/llm-tool-calling.html#sec-py-setup",
+    "href": "python/llm-tool-calling.html#sec-py-setup",
+    "title": "Python: LLM tool calling",
+    "section": "1 Setup",
+    "text": "1 Setup\nUse uv (see the project Python notes). Do not call pip install from a notebook that might run at check time.\n# repository root\nuv sync\nexport ANTHROPIC_API_KEY=\"…\"   # or OPENAI_API_KEY\nuv run python python/llm-tool-calling/tool_calling.py"
+  },
+  {
+    "objectID": "python/llm-tool-calling.html#sec-py-tool",
+    "href": "python/llm-tool-calling.html#sec-py-tool",
+    "title": "Python: LLM tool calling",
+    "section": "2 Chat, then a tool",
+    "text": "2 Chat, then a tool\nThe today tool is deliberately tiny: it exists because the model has no clock. The multiply tool exists because next-token prediction is a bad calculator.\n# python/llm-tool-calling/tool_calling.py\nfrom datetime import date\n\nfrom anthropic import Anthropic\n\nTOOLS = [\n    {\n        \"name\": \"today\",\n        \"description\": \"Return today's date in ISO format.\",\n        \"input_schema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": False,\n        },\n    },\n    {\n        \"name\": \"multiply\",\n        \"description\": \"Multiply two numbers exactly.\",\n        \"input_schema\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"a\": {\"type\": \"number\"},\n                \"b\": {\"type\": \"number\"},\n            },\n            \"required\": [\"a\", \"b\"],\n        },\n    },\n]\n\n\ndef run_tool(name: str, args: dict) -&gt; str:\n    if name == \"today\":\n        return date.today().isoformat()\n    if name == \"multiply\":\n        return str(args[\"a\"] * args[\"b\"])\n    raise ValueError(f\"unknown tool: {name}\")\n\n\ndef chat_with_tools(prompt: str) -&gt; str:\n    client = Anthropic()\n    messages = [{\"role\": \"user\", \"content\": prompt}]\n    while True:\n        resp = client.messages.create(\n            model=\"claude-sonnet-4-5\",\n            max_tokens=1024,\n            tools=TOOLS,\n            messages=messages,\n        )\n        if resp.stop_reason != \"tool_use\":\n            return \"\".join(\n                b.text for b in resp.content if b.type == \"text\"\n            )\n        tool_results = []\n        for block in resp.content:\n            if block.type != \"tool_use\":\n                continue\n            output = run_tool(block.name, block.input)\n            tool_results.append(\n                {\n                    \"type\": \"tool_result\",\n                    \"tool_use_id\": block.id,\n                    \"content\": output,\n                }\n            )\n        messages.append({\"role\": \"assistant\", \"content\": resp.content})\n        messages.append({\"role\": \"user\", \"content\": tool_results})\nThe while loop is the seed of an agent: observe a tool request, act locally, send the observation back. MCP later standardises how those tools are advertised to a host."
+  },
+  {
+    "objectID": "python/llm-tool-calling.html#sec-py-try",
+    "href": "python/llm-tool-calling.html#sec-py-try",
+    "title": "Python: LLM tool calling",
+    "section": "3 Try",
+    "text": "3 Try\nprint(chat_with_tools(\"What day is it today?\"))\nprint(chat_with_tools(\"What is 384729 * 918273?\"))\nCompare with R: LLM integration: same round trip, different SDK. The comparison chapter (R versus Python) lists when you might wrap this loop in LangChain, or skip it and speak MCP instead."
+  },
+  {
+    "objectID": "theory/tools-vs-agents.html",
+    "href": "theory/tools-vs-agents.html",
+    "title": "MCP, RAG, and AI agents",
+    "section": "",
+    "text": "MCP, RAG, and agents are often sold as competing products. They are three layers. MCP is connectivity. RAG is retrieval. An agent is a control loop. One application can use all three.\nThe diagram below (ByteByteGo) is the course’s reference picture. Read the three columns left to right: plumbing, then a single grounded answer, then an iterative worker."
+  },
+  {
+    "objectID": "theory/tools-vs-agents.html#sec-llm-stack",
+    "href": "theory/tools-vs-agents.html#sec-llm-stack",
+    "title": "MCP, RAG, and AI agents",
+    "section": "0.1 From LLM to agentic AI",
+    "text": "0.1 From LLM to agentic AI\nThe stack is easier to remember as four layers than as product names. Figure 2 (ByteByteGo) shows how each layer adds machinery beyond the previous one.\n\n\n\n\n\n\nFigure 2: LLM, RAG, AI agent, and agentic AI architectures (ByteByteGo).\n\n\n\nLLM. The model takes a user prompt and generates a response from learned parameters, predicting tokens one at a time. There is no external retrieval and no tool loop — only prompt in, text out.\nRAG. The user query goes to a retriever before the LLM. The retriever fetches relevant chunks from an indexed knowledge base and passes them with the query. The answer is grounded in that context, but grounding does not guarantee correctness if the index or retrieval step fails.\nAI agent. The system has a goal and tracks task state. It can plan, call tools, observe results, and repeat until the goal is met. That feedback loop is what separates an agent from a single chat reply.\nAgentic AI. One or more agents coordinate toward a shared objective through planning, tool use, and feedback. An orchestration layer schedules agents and workflows; they read and write shared state and call tools in the environment.\n\n\n\n\n\n\nNoteSingle agent or several\n\n\n\nSingle-agent system. One reasoning LLM that plans, picks a tool, and loops on its own until the task is done. Use a single agent when:\n\nthe task is a clear, linear sequence\none agent can hold the whole problem in its head\nyou want something simple to build and easy to debug\n\nMulti-agent system. An orchestrator that splits a task into subtasks and routes each one to a specialised agent. Use multi-agent when:\n\nsubtasks can run in parallel\none agent writes and another independently verifies the work\nthe problem is too big for one agent to coordinate alone\n\nSingle agents are cheaper and easier to build, but they hit a ceiling on complex work. Multi-agent systems are more capable and more reliable, but they add coordination cost. Start with a single agent. Move to multi-agent only when context or reliability become the bottleneck.\n\n\nFigure 3 (ByteByteGo) draws the same split: one control loop above, an orchestrator and specialist agents below.\n\n\n\n\n\n\nFigure 3: Single-agent architecture (one reasoning loop and one tool) versus multi-agent architecture (orchestrator, research agents, writer, and verifier) (ByteByteGo)."
+  },
+  {
+    "objectID": "theory/tools-vs-agents.html#sec-mcp-vs-fc",
+    "href": "theory/tools-vs-agents.html#sec-mcp-vs-fc",
+    "title": "MCP, RAG, and AI agents",
+    "section": "0.2 Tool access: function calling versus MCP",
+    "text": "0.2 Tool access: function calling versus MCP\nBoth patterns let an LLM choose a tool and let the runtime execute it, then return results so the model can finish the answer. The difference is where the function runs and how it is wired.\n\n\n\n\n\n\nFigure 4: Function calling (local functions on the user’s machine) versus MCP (remote servers).\n\n\n\nIn local function calling, tools are implemented in your application (or notebook). The runtime executes them on the user’s machine and passes structured results back to the LLM.\nIn MCP, tools can live on a remote server. The host follows the MCP protocol: discover tools, route calls, and return results across process or network boundaries — the pattern in Section 0.3 and the Python basic MCP server lab."
+  },
+  {
+    "objectID": "theory/tools-vs-agents.html#sec-mcp",
+    "href": "theory/tools-vs-agents.html#sec-mcp",
+    "title": "MCP, RAG, and AI agents",
+    "section": "0.3 MCP: a standard way to plug tools in",
+    "text": "0.3 MCP: a standard way to plug tools in\nMCP is an open standard protocol. It connects AI models to external tools and data sources. These can be APIs, databases, or apps like Gmail, Slack, or GitHub. So instead of you writing the integration or doing the integration for each of these applications separately, MCP basically gives you a standard way to connect to these systems.\nIn Figure 1 the host (Claude Desktop, an IDE, an agent app) is an MCP client. It speaks one protocol to many MCP servers. Each server then does the proprietary work: call GitHub, query Postgres, read a folder.\nThat is why MCP shows up in this course after “tool calling” in Python. A tool is a function plus metadata. MCP is how that function is discovered and invoked across process boundaries, instead of being hard-wired into one notebook.\nSee the official specification at modelcontextprotocol.io. A minimal server lives in python/basic-mcp-server/.\n\n%%{init: {'theme': 'sandstone'}}%%\nflowchart TD\n  H[\"MCP host: IDE, desktop, agent\"] --&gt; C[\"MCP client\"]\n  C --&gt;|\"MCP protocol\"| SA[\"Server A: APIs\"]\n  C --&gt; SB[\"Server B: database\"]\n  C --&gt; SC[\"Server C: files\"]\n\n\n\n\n\n\n\n\n\nFigure 5: One protocol, many servers: hosts stay interchangeable; integrations live behind MCP servers."
+  },
+  {
+    "objectID": "theory/tools-vs-agents.html#sec-rag",
+    "href": "theory/tools-vs-agents.html#sec-rag",
+    "title": "MCP, RAG, and AI agents",
+    "section": "0.4 RAG: fetch context when the question arrives",
+    "text": "0.4 RAG: fetch context when the question arrives\nIn RAG, the model pulls the fresh information when a query comes. And this is why the model does not have to make stuff up on its own, but instead it fetches the fresh information from external data sources, like docs, PDFs, and databases, to give the most up-to-date answer to the prompt.\nThe numbered path in the middle of Figure 1 is a request–response pipeline:\n\nThe user asks a question.\nA retriever searches an index (embeddings, lexical search, or both).\nRelevant chunks come back from the knowledge base.\nQuestion plus chunks go to the LLM.\nThe LLM writes an answer grounded in that context.\n\n\n0.4.1 Chunking large documents\nStep 2 only works if sources were split into chunks when the index was built. Boundaries matter as much as embedding model choice: too large and the retriever dilutes the answer; too small and you lose the sentence that carried the definition. Figure 6 (ByteByteGo) lists eight strategies — there is no one-size-fits-all.\n\n\n\n\n\n\nFigure 6: Eight chunking strategies for RAG: fixed-size, recursive, document-based, semantic, LLM-based, agentic, late chunking, and hierarchical (ByteByteGo).\n\n\n\nFixed-size. Cuts text every fixed number of tokens, with a small overlap.\nRecursive. Splits on paragraphs first, falling back to lines then words and characters only when a piece is still too big.\nDocument-based. Splits wherever the document already marks a break — a heading, a chapter, an HTML tag — so a Markdown file can become one chunk per section on its own.\nSemantic. Embeds each sentence, checks its similarity to the one before it, and starts a new chunk when that similarity drops. This finds real topic shifts instead of guessing by length.\nLLM-based. Asks an LLM to rewrite the text as standalone propositions, one idea per line, and turns each into a chunk — high quality but expensive across a large corpus.\nAgentic. An AI agent reads each document, decides what it is (code, contract, table), and picks the chunking method for that file instead of one rule for everything.\nLate chunking. Runs the full document through an embedding model, then applies normal split boundaries and mean-pools within each boundary to create chunk embeddings.\nHierarchical. Breaks the document into layers — sections, paragraphs, then sentences — and indexes them with parent–child links so retrieval can zoom in or out.\n\n\n\n\n\n\nNote 1: Customising chunking in Cursor and Claude Code\n\n\n\nIn the IDE, much “RAG” is @-attached context: you point the agent at files or folders instead of querying a separate vector store. The host still has to fit that material into the token budget, so you customise how the agent reads attached corpora:\n\nName document roles (course theory, API spec, lab script) and which paths are canonical.\nPrefer document-based or hierarchical reading for structured Markdown: headings first, then the paragraph that answers the question.\nReserve fixed-size or recursive splits for offline indexing (PDF dumps, scraped HTML) in the Python labs.\nWhen attachments are huge, ask for a narrower @ scope before the model guesses from a partial view.\n\nSkill or rule? Use a project rule (.cursor/rules/…) for stable defaults: where docs live, how to prioritise @ context, and when to request a smaller attachment. Rules stay short and apply whenever you work in the repo. Use a project skill (.cursor/skills/…) when chunking is a repeatable workflow — choose a strategy per file type, run pre-processing scripts, rebuild embeddings, smoke-test retrieval. Skills suit multi-step procedures; rules suit everyday habits. For teaching with mostly @-driven context, start with a rule; add a skill once you automate offline indexing outside the chat.\n\n\nRAG does not, by itself, let the model send an email or delete a file. It changes what is in the prompt. If the index is stale, the answer is stale. If retrieval misses the right passage, the model may still invent a fluent gap-filler — which is why citations and chunk inspection belong in any serious RAG lab."
+  },
+  {
+    "objectID": "theory/tools-vs-agents.html#sec-agents",
+    "href": "theory/tools-vs-agents.html#sec-agents",
+    "title": "MCP, RAG, and AI agents",
+    "section": "0.5 Agents: pursue a goal, not a single reply",
+    "text": "0.5 Agents: pursue a goal, not a single reply\nAn AI agent is kind of an AI system where the agent performs the task autonomously and takes the decisions. And then making sure everything is working fine, instead of a chatbot, which is really a request-response.\nThe right-hand column of Figure 1 is a loop: goal → plan → act → observe → re-plan, until a stopping condition. The “act” step is tool use against APIs, files, apps, databases, or memory.\nHadley Wickham’s one-line definition is enough for the R lab: an agent is a chatbot with at least one read tool and one write tool (A no bullshit guide to LLMs). Listing files then deleting CSVs is already an agent — and already a security problem. Treat “YOLO” file deletion as a teaching example, not a production pattern.\n\n%%{init: {'theme': 'sandstone'}}%%\nflowchart LR\n  G[\"Goal\"] --&gt; P[\"Plan\"]\n  P --&gt; A[\"Act with tools\"]\n  A --&gt; O[\"Observe\"]\n  O --&gt; R{\"Done?\"}\n  R --&gt;|no| P\n  R --&gt;|yes| X[\"Result\"]\n\n\n\n\n\n\n\n\n\nFigure 7: Agent control loop: choose an action, observe the environment, update the plan.\n\n\n\n\n\n\n0.5.1 How to choose\n\n\n\n\n\n\n\nNeed\nPattern\n\n\n\n\nThe answer lives in your documents\nRAG\n\n\nThe model must call many existing apps\nMCP (or equivalent tool gateway)\n\n\nThe task needs several steps and checks\nAgent loop\n\n\nOne shot: classify, extract, rewrite\nPlain chat (maybe structured output)\n\n\n\nCompose rather than pick a camp. A coding agent in Cursor is an agent host that speaks MCP to servers; it may also RAG over the repository. A RAG chatbot with no tools is still just request–response.\nThe Python chapters implement a tool and an MCP server. The R chapter implements the same ideas inside ellmer."
+  },
+  {
+    "objectID": "theory/tools-vs-agents.html#deep-literature-review-research-with-agents",
+    "href": "theory/tools-vs-agents.html#deep-literature-review-research-with-agents",
+    "title": "MCP, RAG, and AI agents",
+    "section": "Deep literature review research with agents",
+    "text": "Deep literature review research with agents\n\nFigure 8 (ByteByteGo) is the same path as the list: plan the question, hand pieces to sub-agents, then synthesise and cite.\n\n\n\n\n\n\nFigure 8: How an LLM uses sub-agents for deep research: plan, tool calls in a sandbox, then a synthesiser and a citation agent (ByteByteGo).\n\n\n\n\nUnderstand the question and make a plan. It starts with the query, for example “Analyse the competitive landscape of AI agents in 2026.” The system does not dive in blindly. It may ask clarifying questions, then generate a plan and break the question into smaller tasks.\nSub-agents do the work. Each task goes to a sub-agent with one job. One of them might be asked for the latest Nvidia earnings. It chooses tools: search the web, open a page, or run code on the data. The calls go through a secure layer of APIs and services.\nPut it together. A synthesiser agent aggregates the results, names the themes, plans an outline, and drops duplicate material. A citation agent links each claim to its source and formats the reference. The result is a cited final output."
+  },
+  {
+    "objectID": "theory/tools-vs-agents.html#guardrails-for-agents",
+    "href": "theory/tools-vs-agents.html#guardrails-for-agents",
+    "title": "MCP, RAG, and AI agents",
+    "section": "Guardrails for agents",
+    "text": "Guardrails for agents\n\nFigure 9 (ByteByteGo) is the production path those five checks sit on: reject at the gateway, fall back on unsafe input, block an unauthorised tool, and send a high-risk action to a person.\n\n\n\n\n\n\nFigure 9: Twelve production guardrails around an agent loop, from authentication to output checks, with audit logs (ByteByteGo).\n\n\n\n\nInput screening. Every user request is scanned for prompt injection, sensitive data, and off-scope topics before the model sees it. Unsafe inputs return a fallback message.\nContext verification. Retrieved passages are checked for relevance, and the text passed into the prompt is sanitised, so a retrieved page cannot rewrite the instructions.\nResponse generation. The LLM reasons only over verified context.\nOutput validation. Every response is checked for groundedness, format, and safety before it leaves the system. Failures trigger up to two retries, then a safe fallback.\nOperational controls. A final layer enforces limits, logs every call, and routes low-confidence or high-risk actions to humans."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Welcome",
+    "section": "",
+    "text": "These notes are a draft course on large language models (LLMs). The first half is conceptual. The second half is practical: the same ideas in Python, then in R, then a side-by-side comparison.\nThe site uses a top navigation bar, one menu per theme, in the Quarto website pattern. The directory layout still follows BAUDOTlab/teaching_material. A plain-text copy of each page is written beside the HTML (llms.txt and *.llms.md) so an agent can read the course without the navigation chrome."
+  },
+  {
+    "objectID": "index.html#sec-how-to-read",
+    "href": "index.html#sec-how-to-read",
+    "title": "Welcome",
+    "section": "1 How to read this site",
+    "text": "1 How to read this site\n\nTheory. Tokens, next-token prediction, and why models hallucinate (LLM basics). Then three patterns that are often confused: MCP, RAG, and agents (Tools versus agents).\nHosted tools. ChatGPT companions, a short GPT shortlist, and $ skills (Pre-existing AI tools).\nPython. Tool calling, a minimal MCP server, Claude Code in that same tree, then tabular foundation models.\nR. A condensed ellmer workshop, adapted from Hadley Wickham’s A no bullshit guide to LLMs (useR! 2025 / Tidy Design, 2026), then R versus Python.\nPrompts. A prompt library you can filter by category (slides, mathematics, research).\nReproducibility. The testing pyramid, then Kubernetes. GitHub Actions, Nextflow, and Snakemake are named and still to be written.\n\nLive API calls are not evaluated at render time. Copy the chunks into your own session after you have set a provider key.\n\n%%{init: {'theme': 'sandstone'}}%%\nflowchart TD\n  T[\"Theory: how LLMs work\"] --&gt; P[\"Patterns: RAG, MCP, agents\"]\n  P --&gt; H[\"Hosted tools: GPTs and skills\"]\n  H --&gt; Py[\"Python: tools, MCP, TFMs\"]\n  H --&gt; R[\"R: ellmer chat, structure, tools\"]\n  Py --&gt; C[\"R versus Python\"]\n  R --&gt; C\n\n\n\n\n\n\n\n\n\nFigure 1: Course pipeline: theory, hosted tools, then two implementation tracks."
+  },
+  {
+    "objectID": "index.html#sec-build",
+    "href": "index.html#sec-build",
+    "title": "Welcome",
+    "section": "2 Build locally",
+    "text": "2 Build locally\nFrom the repository root:\nquarto render          # HTML under docs/; refreshes _freeze/\nquarto preview         # live HTML preview\nRequirements: Quarto 1.8 or newer. Executable pages are frozen locally (_freeze/, committed) so CI does not install uv, renv, or a TeX distribution. Lab scripts themselves: uv sync and renv::restore() on your machine only."
+  },
+  {
+    "objectID": "index.html#sec-map",
+    "href": "index.html#sec-map",
+    "title": "Welcome",
+    "section": "3 Repository map",
+    "text": "3 Repository map\n.\n├── theory/                 # conceptual pages\n├── tools/                  # hosted ChatGPT / GPT Store\n├── prompts/                # reusable prompts (listing)\n├── reproducibility/        # tests, Kubernetes, CI, workflows\n├── config/\n│   ├── skills/             # e.g. $maths-dollar\n│   └── prompts/            # reusable system prompts\n├── python/\n│   ├── claude-code.qmd     # Claude Code in this tree\n│   ├── llm-tool-calling/   # lab: provider SDK + tools\n│   └── basic-mcp-server/   # lab: tiny MCP server\n├── R/\n│   └── llm-integration/    # lab: ellmer scripts\n├── figures/                # shared images\n├── _freeze/                # local computation cache (commit this)\n└── docs/                   # rendered HTML (gitignored)"
+  },
+  {
+    "objectID": "theory/llm-basics.html",
+    "href": "theory/llm-basics.html",
+    "title": "LLM basics",
+    "section": "",
+    "text": "This chapter is a compact map of how large language models behave in practice. It is not a substitute for a deep-learning textbook. The goal is enough vocabulary to read the rest of the course without treating the model as magic."
+  },
+  {
+    "objectID": "theory/llm-basics.html#sec-what",
+    "href": "theory/llm-basics.html#sec-what",
+    "title": "LLM basics",
+    "section": "1 What an LLM actually does",
+    "text": "1 What an LLM actually does\nA modern LLM is a next-token predictor. Given a sequence of tokens (pieces of text), it assigns probabilities to possible next tokens and samples from that distribution. Training on a huge corpus makes the distribution rich enough that the same mechanism can summarise, translate, write code, or refuse a request — all as more text.\nThat framing has three immediate consequences:\n\nThere is no built-in world clock. Unless a tool or a retrieval step injects facts, the model only has what is in the prompt plus what was frozen into the weights.\nThere is no built-in calculator. Arithmetic and counting are not guaranteed; they are patterns the model may or may not reproduce. Hadley Wickham’s counting examples (letters in a word, large multiplications) are the same point in comic form (A no bullshit guide to LLMs).\nAnswers look finished even when they are guesses. Models are trained to continue fluently. They rarely volunteer “I do not know” unless the system prompt or the product layer forces it."
+  },
+  {
+    "objectID": "theory/llm-basics.html#sec-tokens",
+    "href": "theory/llm-basics.html#sec-tokens",
+    "title": "LLM basics",
+    "section": "2 Tokens, context, and cost",
+    "text": "2 Tokens, context, and cost\nText is chopped into tokens (sub-word pieces). Context windows are measured in tokens, not characters. Everything you send — system instructions, conversation history, retrieved documents, tool schemas, images encoded as tokens — shares that budget.\nPractical habits:\n\nPut stable instructions in a system prompt (tone, role, output schema). Put the variable task in the user turn.\nPrefer structured outputs (JSON / a typed schema) when you will parse the reply in code. See the R lab in LLM integration.\nTreat cost as tokens in plus tokens out. A five-dollar API credit is enough for a first course lab; it is not enough for an unbounded agent loop."
+  },
+  {
+    "objectID": "theory/llm-basics.html#sec-train-infer",
+    "href": "theory/llm-basics.html#sec-train-infer",
+    "title": "LLM basics",
+    "section": "3 Training versus inference",
+    "text": "3 Training versus inference\n\n\n\n\n\n\n\n\nStage\nWhat happens\nWhat you control in this course\n\n\n\n\nPre-training\nPredict the next token on web-scale text\nNothing (you use a hosted model)\n\n\nPost-training\nInstruction following, tool use, safety\nChoose the model family\n\n\nInference\nSample tokens for your prompt\nPrompt, tools, retrieval, temperature\n\n\n\nYou will almost never fine-tune a foundation model here. You will steer one: prompts, tools, and retrieved context."
+  },
+  {
+    "objectID": "theory/llm-basics.html#sec-hallucination",
+    "href": "theory/llm-basics.html#sec-hallucination",
+    "title": "LLM basics",
+    "section": "4 Hallucination is a feature of the objective",
+    "text": "4 Hallucination is a feature of the objective\nIf the most likely continuation is a confident-looking citation that does not exist, the model may emit it. Grounding strategies do not make the sampler honest; they change the prompt:\n\nRAG inserts retrieved passages so the likely continuation is “according to this excerpt…” (next chapter).\nTools let the model request a fact (the date, a SQL query) instead of inventing it.\nStructured extraction plus human or statistical checks treats the model as a noisy sensor, not as an oracle."
+  },
+  {
+    "objectID": "theory/llm-basics.html#sec-jagged",
+    "href": "theory/llm-basics.html#sec-jagged",
+    "title": "LLM basics",
+    "section": "5 The jagged edge",
+    "text": "5 The jagged edge\nCapability is uneven. The same model can draft a working regular expression and then miscount letters in unconventional. Product teams paper over embarrassing failure modes with extra prompt rules; those patches move, so evals on your task matter more than a leaderboard screenshot.\nA useful mental split for coding (again after Wickham):\n\nTranslation (clear spec in one form → another form) is often a win: curl to httr2, SQL to dplyr, a sketch to a Shiny skeleton.\nOpen-ended design (vague goal, many constraints) is where agent loops shine and where they waste tokens."
+  },
+  {
+    "objectID": "theory/llm-basics.html#sec-next",
+    "href": "theory/llm-basics.html#sec-next",
+    "title": "LLM basics",
+    "section": "6 Where we go next",
+    "text": "6 Where we go next\nThe next chapter separates three architectures that marketing copy lumps together: MCP (how apps talk to tools), RAG (how a query fetches documents), and agents (a plan–act–observe loop). They compose; they are not alternatives to “using an LLM”."
+  },
+  {
+    "objectID": "tools/chatgpt-companions.html",
+    "href": "tools/chatgpt-companions.html",
+    "title": "Pre-existing AI tools",
+    "section": "",
+    "text": "This chapter is about hosted assistants you already have in a browser: ChatGPT’s companion products, a short list of GPTs, and reusable skills. It is complementary to MCP, RAG, and agents, where you build the plumbing yourself.\nThe GPT Store catalogue changes often. Treat Table 1 as a 2026 shortlist for a biostatistician or data scientist, not as a ranking that will still be true next term. Browse the live list at chatgpt.com/gpts."
+  },
+  {
+    "objectID": "tools/chatgpt-companions.html#sec-chatgpt-companions",
+    "href": "tools/chatgpt-companions.html#sec-chatgpt-companions",
+    "title": "Pre-existing AI tools",
+    "section": "1 Companion ChatGPT tools",
+    "text": "1 Companion ChatGPT tools\nOpenAI now ships several first-party surfaces beside ordinary chat. Three that matter for this course:\nExplore / GPTs. Custom chatbots with a saved system prompt, optional file knowledge, and optional actions. Anyone can publish a GPT to the store; Plus (and higher) can use other people’s GPTs inside ChatGPT. A GPT is a configured model, not a new architecture. It does not replace RAG or MCP; it is one place to attach them.\nImages. Native image generation and editing in ChatGPT (Images 2.5, 2026). Templates, sketch-to-image, and in-place comments replace the old official DALL·E GPT, which OpenAI retired. Useful for lecture figures and poster drafts; still a poor source of data-accurate plots (axes lie, samples invent themselves).\nSites. ChatGPT Sites (public beta) turns a chat into a small interactive website or dashboard you can preview and share without leaving ChatGPT. Fine for a course demo or an internal tracker; not a substitute for a version-controlled Quarto website.\nOther first-party pieces worth knowing, even if they are not GPTs: Projects (sticky files and instructions), Deep research (long cited reports), search across chats, writing blocks and code blocks (the 2026 replacement for Canvas on current models; see Section 2), and voice. None of these require you to host a server."
+  },
+  {
+    "objectID": "tools/chatgpt-companions.html#sec-gpts",
+    "href": "tools/chatgpt-companions.html#sec-gpts",
+    "title": "Pre-existing AI tools",
+    "section": "2 Ten GPTs for this audience",
+    "text": "2 Ten GPTs for this audience\nSelection criteria: documented in the GPT Store or OpenAI’s own product, and useful for academic or industrial data work, visualisation (plots, slides, posters), or teaching. Cap of ten. Canvas is included because it is still the name people search for, with a note on what replaced it.\n\n\n\n\n\n\n\n\n\n\n\n\nGPT\nRole\nMain pros\nMain cons\n\n\n\n\nCanvas (OpenAI; now writing / code blocks)\nSide-by-side draft of text or code\nFast iteration on a manuscript or script; versioned edits in one pane\nRemoved from GPT-5.5 Instant/Thinking (May 2026); paid users only on legacy models for a while; easy to skip Git\n\n\nAskYourPDF Research Assistant\nChat over uploaded PDFs and a paper index\nCitations and summaries from your files; also a standalone site\nPlus needed in ChatGPT; PDF OCR and table extraction remain noisy\n\n\nConsensus\nQuestion → papers (large scholarly index)\nYes/no evidence summaries; better than unsourced chat for “does X work?”\nCoverage and study quality vary; not a systematic review\n\n\nSciSpace (ResearchGPT)\nRead and explain papers in place\nStrong on terminology and follow-up on a PDF\nEasy to over-trust paraphrases of methods\n\n\nScholar GPT\nLiterature synthesis and citation formats\nConvenient APA/MLA dumps for teaching handouts\nSame hallucination risk as any LLM unless it actually queried a database\n\n\nWolfram\nSymbolic maths, units, curated data\nExact computation where ChatGPT would guess\nSteeper prompts; not a substitute for a statistical model of your trial\n\n\nData Analyst (OpenAI)\nUpload CSV/Excel; Python in a sandbox; charts\nThe right default for a first look at a table\nSandbox is not your lab; do not upload identifiable patient data\n\n\nCanva\nLayouts: slides, posters, social graphics\nTemplates beat starting from a blank page\nDesign language is marketing-first; figures still need real data\n\n\nDiagrams: Show Me\nFlowcharts and architecture sketches\nQuick Mermaid-like diagrams for lectures\nLayouts drift; export and accessibility are weak\n\n\nTutor Me (Khan Academy)\nSocratic explanation for students\nGood for office-hours style walkthroughs\nCan skip the derivation you actually wanted; check against the syllabus\n\n\n\n\n\nTable 1: Ten GPTs (or first-party stand-ins) for data science, visualisation, and teaching. Confirm names in the GPT Store.\n\n\n\nCanvas, specifically. Open it historically with “use canvas” or the composer tool. From May 2026, current GPT-5.5 chat models use writing blocks and code blocks in the thread instead (release notes). For this course, treat “Canvas GPT” as: a durable artefact beside the chat, not as a guaranteed menu item.\nAskYourPDF. Upload a protocol or a paper, then ask for a structured summary. Pair it with the frozen prompt in config/prompts/mathematical-researcher.md when the task is a derivation, not a PDF.\nIndustrial versus academic use of the same GPT differs mainly in data governance: a CRO or hospital should not paste trial listings into a consumer GPT. Use an enterprise workspace, or keep the file on-prem and call an API under contract."
+  },
+  {
+    "objectID": "tools/chatgpt-companions.html#sec-skills",
+    "href": "tools/chatgpt-companions.html#sec-skills",
+    "title": "Pre-existing AI tools",
+    "section": "3 Skills: invoke with $",
+    "text": "3 Skills: invoke with $\nGPTs are products in the store. Skills are local instruction packs (Markdown plus optional scripts) that ChatGPT, Codex, and Cursor can load on demand. OpenAI’s pattern (Build skills):\n\nIn Codex, type $ then the skill name (for example $maths-dollar).\nIn ChatGPT, type @ to attach a skill.\nIn Cursor, skills are enabled under Customize; chat **@** adds files and docs, not skills (see Section 4.3).\nThe model may also pick a skill when the user request matches the description field.\n\nThis repository keeps course skills under config/skills/. The first one is maths-dollar: force $…$ / $$…$$ LaTeX, define symbols, and refuse to skip the exact problem. Copy the folder into Cursor (.cursor/skills/) or Codex as needed.\n# Codex / Cursor-style explicit call\n$maths-dollar\nProve that the ALR covariance is singular, then give a rank.\nA skill is not MCP. MCP exposes tools; a skill tells the model how to use language, maths, or those tools. You can combine both."
+  },
+  {
+    "objectID": "tools/chatgpt-companions.html#sec-cursor",
+    "href": "tools/chatgpt-companions.html#sec-cursor",
+    "title": "Pre-existing AI tools",
+    "section": "4 Cursor: skills, MCP, and settings",
+    "text": "4 Cursor: skills, MCP, and settings\nCursor is the IDE many of you already use for this course. It shares the ideas behind ChatGPT skills and Claude Code extensions, but paths, toggles, and chat affordances differ. Figure 1 is a Cursor-oriented map of those features (compare the Claude Code checklist in issue #2; permissions and checkpoint policies are omitted here because Cursor handles them differently).\n\n\n\n\n\n\nFigure 1: Ten ways to extend Cursor Agent: project memory, plan mode, skills, hooks, MCP, plugins, context, slash commands, compaction, and subagents.\n\n\n\nProject memory. In Claude Code, CLAUDE.md is read at the start of every session. In Cursor, a single monolithic .cursorrules file still works, but maintainable setups split conventions across three locations (see Section 4.2): optional AGENTS.md onboarding at the repo root, .cursor/rules/*.mdc for project rules (highest precedence on conflicts), and ~/.cursor/rules/*.mdc for cross-repo programming and scientific-writing defaults. Rules are always-on; they are not skill packs.\nPlan mode. Agent can draft a plan before editing files; artefacts often land under ~/.cursor/plans/ for review.\nSkills, hooks, MCP, plugins. Instruction files (SKILL.md), lifecycle scripts (hooks.json), remote tools (mcp.json), and marketplace plugins that bundle several of the above. Browse and enable them from Settings → Customize (Figure 5).\nContext. @** in chat attaches files, folders, documentation, or symbols** — context for the model, not a skill selector. Indexing for the codebase lives under Settings → Indexing & Docs.\nSlash commands. / plus a name runs a Command (reusable prompt) defined under Customize → Commands — distinct from skills.\nCompaction and subagents. Long threads can be summarised to save tokens; Subagents (parallel Task workers) are configured under Customize → Subagents.\nHow a skill is loaded. Figure 2 (ByteByteGo) shows why skills stay cheap until needed:\n\nUser query. A request such as “Analyse data and draft report”.\nBuild prompt + skills index. The agent runtime combines the query with skills metadata: a short list of available skills and their one-line description fields.\nReason and select skill. The model reads the prompt and decides “I want skill X”.\nLoad skill into context. The runtime receives that request, loads the matching SKILL.md, and adds it to the active context.\nFinal output. The model follows SKILL.md, runs any bundled scripts, and produces the report.\n\nBecause only the index is always present and each SKILL.md is loaded on demand, the context stays small and the model’s behaviour stays consistent across sessions. This is also why a precise description matters: it is the only part of the skill the model sees before choosing.\n\n\n\n\n\n\nFigure 2: Agent Skills workflow: user query, prompt plus skills index, skill selection by the LLM, loading SKILL.md into context, and final output. Source: ByteByteGo.\n\n\n\nFigure 3 summarises on-disk layout and UI entry points. Screenshots: sidebar (Figure 4) and Customize (Figure 5).\n\n\n\n\n\n\nFigure 3: Filesystem locations for skills, MCP, plans, and project state (top); Customize tab and chat affordances (bottom).\n\n\n\n\n\n\n\n\n\nFigure 4: Cursor Settings sidebar: Agents, Customize, Indexing & Docs, and related tabs.\n\n\n\n\n\n\n\n\n\nFigure 5: Customize: search Plugins, Skills, MCPs, Subagents, Rules, Commands, and Hooks; Browse Marketplace.\n\n\n\n\n4.1 Where files live\n\n\n\n\n\n\n\n\nLocation\nScope\nContents\n\n\n\n\n~/.cursor/skills/&lt;name&gt;/SKILL.md\nPersonal\nYour Agent Skills (all projects)\n\n\n&lt;repo&gt;/.cursor/skills/&lt;name&gt;/\nProject\nSkills committed with the repository\n\n\n~/.cursor/skills-cursor/\nBuilt-in\nCursor-managed skills; do not edit\n\n\n~/.cursor/mcp.json\nPersonal\nMCP server definitions (mcpServers)\n\n\n~/.cursor/hooks.json, ~/.cursor/hooks/\nPersonal or project\nLifecycle hook scripts (see Section 4.4)\n\n\n~/.cursor/plans/\nPersonal\nSaved Agent plans and plan-mode outputs\n\n\n~/.cursor/projects/\nPersonal\nPer-workspace state (terminals, transcripts, caches)\n\n\n~/.cursor/projects/&lt;hash&gt;/mcps/\nCache\nPer-workspace MCP tool metadata (local only)\n\n\n&lt;repo&gt;/.cursorrules\nProject\nLegacy single-file rules (prefer .mdc split)\n\n\n&lt;repo&gt;/.cursor/rules/*.mdc\nProject\nScoped rules (alwaysApply or globs)\n\n\n&lt;repo&gt;/AGENTS.md\nProject\nOptional repo onboarding for agents\n\n\n~/.cursor/rules/*.mdc\nUser\nGlobal rules (all repositories)\n\n\n~/.agents/skills/ / ~/.claude/skills/\nOptional\nExtra skill packs; often symlinked into ~/.cursor/skills/\n\n\n\nProject skills in .cursor/skills/ travel with Git. Rules and skills are different layers: rules load every turn; skills load when the task matches their description or when you enable them in Customize.\n\n\n4.2 Rules pipeline and global .mdc files\nFigure 6 summarises how to layer rules in a modern Cursor workflow. The sketch is AI-generated in an Excalidraw-like style for teaching; the tables below are the canonical text.\n\n\n\n\n\n\nFigure 6: Three-tier map: superseding monolithic .cursorrules with AGENTS.md, project .cursor/rules, and user ~/.cursor/rules; eight global .mdc scopes; slash-invoked skills under ~/.cursor/skills.\n\n\n\nTop — where rules live (precedence increases toward the repo).\n\n~/.cursor/rules/*.mdc — user-wide defaults (British English, statistics, Zotero hygiene, R/Python/Quarto/LaTeX conventions).\n&lt;repo&gt;/.cursor/rules/*.mdc — project overrides (alwaysApply: true or file globs such as **/*.R).\n&lt;repo&gt;/AGENTS.md — optional one-page agent onboarding (commands, data layout, check targets); does not replace scoped .mdc rules.\n&lt;repo&gt;/.cursorrules — still honoured, but hard to diff and easy to bloat; migrate durable sections into .mdc files.\n\nMiddle — global user rules on this machine (~/.cursor/rules/):\n\n\n\n\n\n\n\nFile\nScope\n\n\n\n\nscope-workspace.mdc\nAlways — scope, data discipline, SSH/editor hosts\n\n\nstatistical-modelling.mdc\nAlways — CV, bootstrap, permutation, model review\n\n\ndocumentation-bibliography.mdc\nAlways — Zotero, Quarto bib, document intake\n\n\nscientific-writing.mdc\nAlways — voice, figures, integrity, reporting\n\n\nr-development.mdc\n*.R, package layout — CRAN hygiene, Air, ggplot2\n\n\npython-development.mdc\n*.py, pyproject.toml — uv, Ruff, ty\n\n\nquarto-presentations.mdc\n*.qmd, slides — Quarto, Mermaid, reveal.js\n\n\nlatex-scientific.mdc\n*.tex, article trees — LuaLaTeX, TikZ, minted\n\n\n\nBottom — slash skills (~/.cursor/skills/&lt;name&gt;/SKILL.md). Type / in Agent chat to run a saved Command, or name a skill so the Agent loads it when the description matches. Families on this machine:\n\n\n\n\n\n\n\nDomain\nSkills (invoke by folder name)\n\n\n\n\nWriting and review\ndeslop, peer-review-assistant, latex-modern-audit\n\n\nAuthoring and decks\nquarto-revealjs, quarto-revealjs-fragment, auto-animate-elements, convert-documents-to-markdown\n\n\nCode intelligence\ngraphify, find-skills\n\n\nWeb and literature (Firecrawl)\nfirecrawl (router) plus specialised skills (firecrawl-scrape, firecrawl-search, firecrawl-research-papers, firecrawl-parse, …)\n\n\nSocial / misc.\ninstagram-carousel\n\n\n\nFull inventory: Table 2 and tools/data/cursor_skills_inventory.csv. Built-in Cursor skills remain under ~/.cursor/skills-cursor/ (not listed here).\n\n\n4.3 Settings and access\n\nSettings → Customize — primary UI for Plugins, MCPs, Skills, Subagents, Rules, Commands, and Hooks; use Browse Marketplace to install bundles.\n~/.cursor/mcp.json — edit directly or via Customize → MCPs; set env vars (for example FIRECRAWL_API_KEY) before connecting.\nSettings → Agents / Cloud Agents — model and agent behaviour for local versus cloud workers.\nAgent chat — @** for files, folders, and docs; /** for saved Commands; let skills match from their description or pick them in Customize (not via @).\nChat → Tools & MCP — toggle MCP namespaces per thread; complete OAuth for Gmail, Google Drive, and similar plugins.\nCommand palette (Ctrl+Shift+P) — jump to MCP or skill settings.\n\nInstall skill packs with npx skills add &lt;publisher/repo&gt;, then reload the window so folders appear under ~/.cursor/skills/.\n\n\n4.4 Hooks for biostatistics and computational biology\nHooks run shell or prompt checks on Agent lifecycle events (sessionStart, beforeSubmitPrompt, preToolUse, afterFileEdit, beforeShellExecution, and others). For a wet-lab or trials-aware workflow, a project hook set in .cursor/hooks.json might:\n\nbeforeSubmitPrompt — reject prompts that paste raw patient identifiers, unredacted trial listings, or credentials; return a short reminder to use synthetic or approved sandbox data.\nbeforeShellExecution — allow Rscript, quarto, nextflow, and uv run; block rm -rf, writes outside the repo, or curl uploads to unknown hosts.\nafterFileEdit on R/**/*.R — run air format or lintr and surface diagnostics in the hook response (fail open if the linter is missing, so teaching laptops still work).\nsessionStart — print one line: restore renv, confirm ANTHROPIC_API_KEY or enterprise endpoint, and point to data/raw/ (read-only) versus output/.\nbeforeMCPExecution — log which external MCP ran (audit trail for Firecrawl or Gmail) without blocking, unless the server is disabled in Customize.\n\nHooks complement rules: rules teach the model; hooks enforce or audit what actually runs. See Cursor’s hook schema in the built-in create-hook skill under ~/.cursor/skills-cursor/.\n\n\n4.5 Example subagent designs (text only)\nSubagents are not checked into this repository; the three briefs below are configuration sketches you could implement under Customize → Subagents or via the Task tool with tailored prompts.\ni) Single-cell and spatial atlas builder. Objective: integrate scRNA-seq, spatial transcriptomics, and imaging into a reproducible atlas. Tools: read/write repo; MCP to GitHub and literature (Firecrawl research index); shell for Python (scanpy, squidpy), R (Seurat, Banksy), and Nextflow (nf-core/scrnaseq, custom spatial modules). Policy: never commit raw patient matrices; write only under data/processed/ and output/; pin seeds and software versions in a samplesheet.csv. Stop when: QC report, annotated AnnData/Seurat objects, and a Quarto methods appendix exist.\nii) Python data-science product repo. Objective: maintain a uv-managed package with tests and CI. Tools: terminal, linter MCP optional, GitHub MCP for PRs. Policy: ruff format after edits; no pip install in library code; tests under tests/ with pytest -q. Stop when: feature branch passes uv run pytest and ty check.\niii) New R statistical software. Objective: ship an CRAN-ready package with roxygen, testthat, and pkgdown. Tools: shell for devtools::check(), pkgcheck::pkgcheck(), quarto render; no network except documented dependencies. Policy: British English in docs; ASCII-only R/; examples use withr::local_tempdir(); follow house .cursorrules. Stop when: R CMD check is clean and NEWS documents the user-visible API.\n\n\n4.6 MCP and built-in skills (snapshot)\nSeptember 2026 on the author’s machine:\n\n\n\nNamespace\nRole\n\n\n\n\nuser-firecrawl\nScrape, search, papers (~/.cursor/mcp.json)\n\n\nplugin-gmail-gmail\nGmail (plugin; OAuth)\n\n\nplugin-google-drive-google-drive\nDrive (plugin; OAuth)\n\n\ncursor\nBuilt-in Agent tools (terminal, Task, and others)\n\n\n\nBuilt-in skills (~/.cursor/skills-cursor/): automate, autopilot, canvas, create-hook, create-rule, create-skill, create-subagent, goal, loop, migrate-to-skills, new-repo, onboard, origin, rename-chat, review, review-bugbot, review-security, sdk, share, shell, split-to-prs, statusline, update-cli-config, update-cursor-settings.\n\n\n4.7 Personal skills under ~/.cursor/skills/\nTable 2 groups 38 skills visible in Customize on this machine (mostly Firecrawl, plus writing/review helpers). Edit tools/data/cursor_skills_inventory.csv when you add skills.\n\nif (!requireNamespace(\"tinytable\", quietly = TRUE)) {\n  stop(\n    \"Install tinytable to render this table: \",\n    \"install.packages('tinytable').\",\n    call. = FALSE\n  )\n}\ncsv &lt;- \"tools/data/cursor_skills_inventory.csv\"\nif (!file.exists(csv)) {\n  csv &lt;- \"data/cursor_skills_inventory.csv\"\n}\nd &lt;- read.csv(csv, stringsAsFactors = FALSE)\nd &lt;- d[order(d$family, d$skill), ]\nrle &lt;- rle(d$family)\nstarts &lt;- cumsum(c(1L, head(rle$lengths, -1L)))\nidx &lt;- setNames(as.list(starts), rle$values)\ntab &lt;- tinytable::tt(d[, c(\"skill\", \"role\")])\ntinytable::group_tt(tab, i = idx)\n\n\n\n\n\n\n    \n\n    \n    \n    \n      \n        \n        \n              \n                skill\n                role\n              \n        \n        \n        \n                \n                  Authoring and decks\n                  Authoring and decks\n                \n                \n                  auto-animate-elements\n                  Persistent shapes and auto-animate across Quarto reveal.js slides.\n                \n                \n                  convert-documents-to-markdown\n                  Convert Office, PDF, and ebook files to GitHub-flavoured Markdown.\n                \n                \n                  find-skills\n                  Discover and install third-party Agent Skills from the ecosystem.\n                \n                \n                  graphify\n                  Build and query a codebase knowledge graph (graphify CLI or chat skills).\n                \n                \n                  quarto-revealjs\n                  Theme, layout, and present Quarto reveal.js decks.\n                \n                \n                  quarto-revealjs-fragment\n                  Custom reveal.js fragment animations in Quarto.\n                \n                \n                  Firecrawl\n                  Firecrawl\n                \n                \n                  firecrawl\n                  Router skill: live-web tasks via the Firecrawl CLI (search, scrape, crawl).\n                \n                \n                  firecrawl-agent\n                  Multi-source autonomous web research with structured JSON output.\n                \n                \n                  firecrawl-company-directories\n                  Scrape company lists from directories (YC, G2, etc.).\n                \n                \n                  firecrawl-competitive-intel\n                  Track competitor pricing, features, and changelogs.\n                \n                \n                  firecrawl-crawl\n                  Bulk-extract many pages from one site or docs section.\n                \n                \n                  firecrawl-dashboard-reporting\n                  Extract metrics from web analytics dashboards.\n                \n                \n                  firecrawl-deep-research\n                  Long-form cited research reports on complex topics.\n                \n                \n                  firecrawl-demo-walkthrough\n                  Structured UX walkthrough of a product or onboarding flow.\n                \n                \n                  firecrawl-developer-index\n                  Search GitHub issues, PRs, and library docs for API behaviour.\n                \n                \n                  firecrawl-download\n                  Save a site or section as local markdown or screenshots.\n                \n                \n                  firecrawl-interact\n                  Browser automation: click, log in, paginate, infinite scroll.\n                \n                \n                  firecrawl-knowledge-base\n                  Build RAG-ready markdown corpora from web sources.\n                \n                \n                  firecrawl-knowledge-ingest\n                  Ingest JS-heavy or login-gated documentation portals.\n                \n                \n                  firecrawl-lead-gen\n                  Prospect lists from directories with CRM-ready export.\n                \n                \n                  firecrawl-lead-research\n                  Pre-meeting company and person intelligence briefs.\n                \n                \n                  firecrawl-map\n                  Discover URLs on a site (sitemap-style discovery).\n                \n                \n                  firecrawl-market-research\n                  Industry, earnings, and public-company metrics from the web.\n                \n                \n                  firecrawl-monitor\n                  Web change alerts on URLs or query watches.\n                \n                \n                  firecrawl-parse\n                  Convert local PDF, DOCX, XLSX, or HTML to markdown.\n                \n                \n                  firecrawl-qa\n                  Exploratory QA, forms, links, and responsive checks on live sites.\n                \n                \n                  firecrawl-research-index\n                  Semantic search over Firecrawl biomedical and arXiv paper index.\n                \n                \n                  firecrawl-research-papers\n                  Literature reviews and syntheses from scholarly papers.\n                \n                \n                  firecrawl-scrape\n                  Fetch one URL as clean markdown (including JS-rendered pages).\n                \n                \n                  firecrawl-search\n                  Web search with full page content when no URL is known yet.\n                \n                \n                  firecrawl-seo-audit\n                  SEO metadata, headings, sitemap, and keyword recommendations.\n                \n                \n                  firecrawl-shop\n                  Product comparison and shopping recommendations from the web.\n                \n                \n                  firecrawl-website-design-clone\n                  Extract a site design system into agent-ready DESIGN.md.\n                \n                \n                  firecrawl-workflows\n                  Outcome-focused Firecrawl workflows (reports, audits, lead lists).\n                \n                \n                  Social and misc.\n                  Social and misc.\n                \n                \n                  instagram-carousel\n                  Generate Instagram carousel slide copy and layout guidance.\n                \n                \n                  Writing and review\n                  Writing and review\n                \n                \n                  deslop\n                  Remove AI writing patterns; auto-apply on article LaTeX prose (stephenturner/skill-deslop).\n                \n                \n                  latex-modern-audit\n                  Audit .tex for LuaLaTeX, minted, floats, and modern preamble practice (/latex-modern-audit).\n                \n                \n                  peer-review-assistant\n                  Structured manuscript peer review with Firecrawl literature checks; not systematic reviews.\n                \n        \n      \n    \n\n\n\n\nTable 2: Personal Cursor skills on the author’s machine, grouped by family.\n\n\n\n\n\n\n4.8 Keyboard shortcuts (this machine)\nCursor inherits most VS Code defaults on Linux; the bindings below are the custom ones in ~/.config/Cursor/User/keybindings.json, plus a few defaults every author uses daily. Figure 7 is a printable layout (RStudio-cheatsheet style). Package-development chords (devtools::build, load_all, document/test/check tasks) are omitted here — they remain in the JSON file.\n\n\n\n\n\n\nFigure 7: Cursor and VS Code shortcut cheatsheet: core editor, AI chat, R, Marimo, LaTeX.\n\n\n\n\n\n\n\n\n\n\n\nArea\nShortcut\nAction\n\n\n\n\nCore\nCtrl+Shift+P\nCommand palette\n\n\nCore\nCtrl+P\nQuick open file\n\n\nCore\nCtrl+Shift+F\nFind in workspace (bound in JSON)\n\n\nCore\nCtrl+`\nToggle terminal\n\n\nCore\nCtrl+B\nToggle sidebar\n\n\nCursor\nCtrl+L\nOpen chat\n\n\nCursor\nCtrl+I\nAgent / composer\n\n\nCursor\n@\nAttach file, folder, or docs in chat\n\n\nCursor\n/\nRun a saved Command (Customize)\n\n\nR / Quarto\nCtrl+Shift+W\nInsert &lt;-\n\n\nR / Quarto\nCtrl+Shift+M\nInsert native pipe (|&gt;)\n\n\nR / Quarto\nCtrl+Shift+C\nToggle line comment\n\n\nR / Quarto\nCtrl+Shift+R\nInsert # Section ---- banner\n\n\nR / Quarto\nF1\nR help for selection\n\n\nR / Quarto\nCtrl+.\nDocument symbols (.R)\n\n\nR / Quarto\nCtrl+Alt+I\nInsert {r} chunk (.Rmd)\n\n\nR / Quarto\nCtrl+Alt+P\nOpen httpgd plot beside editor\n\n\nMarimo\nCtrl+Alt+M\nOpen marimo notebook (.py)\n\n\nMarimo\nCtrl+Alt+Shift+M\nuvx marimo edit --sandbox in terminal\n\n\nMarimo\nCtrl+Alt+R\nuvx marimo run current .py file\n\n\nLaTeX\nCtrl+J\nSyncTeX forward (.tex → PDF viewer)\n\n\n\nCopy course skills from config/skills/ into .cursor/skills/ when you want the same maths or marking behaviour in the IDE as in ChatGPT (see Section 3)."
+  },
+  {
+    "objectID": "tools/chatgpt-companions.html#sec-other",
+    "href": "tools/chatgpt-companions.html#sec-other",
+    "title": "Pre-existing AI tools",
+    "section": "5 Other options worth a mention",
+    "text": "5 Other options worth a mention\n\nBuild your own GPT when the same lab brief repeats weekly (marking rubric, package house style).\nElicit, NotebookLM, and publisher sites: often better literature workflows than a random store GPT; they are not in Table 1 because they are not ChatGPT GPTs.\nClaude Projects, Gemini Gems, Copilot in the IDE: the same “sticky instructions + files” idea on another host.\nMCP servers in Cursor (this site’s Python lab): when the tool must see your GitHub, Gmail, or database, not a GPT author’s action URL.\n\nFor anything that will be marked or published, keep the source of truth in Git (this site, config/prompts/, package vignettes), not in a chat transcript."
+  },
+  {
+    "objectID": "python/basic-mcp-server.html",
+    "href": "python/basic-mcp-server.html",
+    "title": "Python: a minimal MCP server",
+    "section": "",
+    "text": "MCP is the host–server contract from MCP, RAG, and agents. Your IDE (the host) already knows how to list tools, call them, and show the transcript. You write a server that exposes resources and tools.\nThis lab is intentionally small: one tool that echoes a greeting, one that returns the working directory. Production servers add auth, timeouts, and allow-lists.\nProject files: python/basic-mcp-server/."
+  },
+  {
+    "objectID": "python/basic-mcp-server.html#sec-mcp-run",
+    "href": "python/basic-mcp-server.html#sec-mcp-run",
+    "title": "Python: a minimal MCP server",
+    "section": "1 Run",
+    "text": "1 Run\n# repository root\nuv sync\nuv run python python/basic-mcp-server/server.py\nPoint a host at the server over stdio (the usual desktop pattern). In Cursor, add an MCP server whose command is uv run python python/basic-mcp-server/server.py with the repository root as the working directory. The host then lists hello and pwd like any other tool."
+  },
+  {
+    "objectID": "python/basic-mcp-server.html#sec-mcp-server",
+    "href": "python/basic-mcp-server.html#sec-mcp-server",
+    "title": "Python: a minimal MCP server",
+    "section": "2 Server sketch",
+    "text": "2 Server sketch\n# python/basic-mcp-server/server.py\nfrom pathlib import Path\n\nfrom mcp.server.fastmcp import FastMCP\n\nmcp = FastMCP(\"course-demo\")\n\n\n@mcp.tool()\ndef hello(name: str = \"world\") -&gt; str:\n    \"\"\"Return a short greeting. Useful as a smoke test for the host.\"\"\"\n    return f\"Hello, {name}.\"\n\n\n@mcp.tool()\ndef pwd() -&gt; str:\n    \"\"\"Return the server process working directory.\"\"\"\n    return str(Path.cwd())\n\n\nif __name__ == \"__main__\":\n    mcp.run()"
+  },
+  {
+    "objectID": "python/basic-mcp-server.html#sec-mcp-not",
+    "href": "python/basic-mcp-server.html#sec-mcp-not",
+    "title": "Python: a minimal MCP server",
+    "section": "3 What this is not",
+    "text": "3 What this is not\n\nNot RAG: there is no index and no chunking.\nNot a full agent: the host decides the loop; this process only answers tool calls.\nNot a replacement for the Anthropic/OpenAI SDK lab. MCP shines when several apps must share the same tools without each notebook reimplementing GitHub, Slack, or Gmail.\n\nNext: the same mental model in R with ellmer (LLM integration)."
+  },
+  {
+    "objectID": "python/tabular-foundation-models.html",
+    "href": "python/tabular-foundation-models.html",
+    "title": "Tabular foundation models",
+    "section": "",
+    "text": "This vignette is a theory-first digest of Christoph Molnar’s open book Tabular Foundation Models (2026). The original has twelve chapters; here we keep the definitions, the PFN story, and one concrete Python family per applied task. We do not re-run Molnar’s benchmarks."
+  },
+  {
+    "objectID": "python/tabular-foundation-models.html#sec-tfm-why",
+    "href": "python/tabular-foundation-models.html#sec-tfm-why",
+    "title": "Tabular foundation models",
+    "section": "1 Why tables were late to foundation models",
+    "text": "1 Why tables were late to foundation models\nA table is a matrix of rows (instances of one entity) and columns (features of that entity). Inside one table the types mix: text, integers, dates, missingness. Between tables the shape mixes: two columns of timestamps versus thousands of gene-expression columns.\nFor images, a pixel is a pixel. For language, a token is a token. For tables, two columns named sales_fruit_banana and id_12319_ban may or may not mean the same thing. Shuffling rows or columns should not change the scientific object, but it does change what a naive transformer sees. That is why tabular ML stayed with gradient-boosted trees while vision and language consolidated on pretrained transformers (Vaswani et al., 2017).\nA foundation model is a large model pretrained on a vast corpus and reused across tasks. A tabular foundation model (TFM) is pretrained to solve predictive tasks on tables."
+  },
+  {
+    "objectID": "python/tabular-foundation-models.html#sec-pfn",
+    "href": "python/tabular-foundation-models.html#sec-pfn",
+    "title": "Tabular foundation models",
+    "section": "2 Prior-data fitted networks",
+    "text": "2 Prior-data fitted networks\nPrior-data fitted networks (PFNs; Müller et al., 2022) raise the unit of learning from a row to a task: a table split into train and test, with one target column.\n\n\n\n\n\n\n\nClassical ML\nPFN-based TFM\n\n\n\n\nTrain weights on one dataset\nPretrain on millions of (usually synthetic) tasks\n\n\nExpensive fit, cheap predict\nCheap fit (load weights), expensive in-context predict\n\n\nHyperparameter search per table\nThe “search” was done in pretraining\n\n\n\nIn-context learning here means: the model adapts to a new table without updating parameters. The training matrix is part of the forward pass.\nMolnar’s preferred PFN-style TFMs share four traits:\n\ntransformer with row- and column-wise attention;\nPFN training objective;\npretraining mostly on synthetic data (structural causal models are a common prior);\nprediction by in-context learning.\n\nFamilies in the wild (names from Molnar’s introduction, not an exhaustive census): TabPFN (Prior Labs; Hollmann et al., 2023), TabICL (Inria), TabDPT, SAP-RPT-1-OSS, Seldon, Nexus, TabFM, EXAONE-Tabular.\n\n2.1 Bayesian reading\nLet \\(D=(X_{\\mathrm{train}},y_{\\mathrm{train}})\\) and let \\(x_*\\) be a new row. The object of interest is the posterior predictive\n\\[\np(y\\mid x_*, D)\n= \\int p(y\\mid x_*,\\phi)\\,p(\\phi\\mid D)\\,d\\phi,\n\\]\nwhere \\(\\phi\\) indexes latent supervised tasks. Expanding with Bayes’ rule makes the task prior \\(p(\\phi)\\) explicit: pretraining is approximate Bayesian inference over that prior. At test time the network returns an approximation to \\(p(y\\mid x_*, D)\\), not a single tree."
+  },
+  {
+    "objectID": "python/tabular-foundation-models.html#sec-apply",
+    "href": "python/tabular-foundation-models.html#sec-apply",
+    "title": "Tabular foundation models",
+    "section": "3 Applying TFMs (one example per task)",
+    "text": "3 Applying TFMs (one example per task)\nSyntax looks like scikit-learn. Do not be fooled: .predict(X_test) still consumes the training table in the background.\nChunks below are not evaluated at render time. Install tabicl locally if you want to reproduce Molnar’s labs (tabicl==2.2.0 in his classification chapter).\n\n3.1 Classification\nChapter 6 uses TabICL (TabICLClassifier) on a small multi-class UCI problem (land-mine type from three sensors). .fit downloads weights and encodes columns; .predict_proba is the slow step. On that example Molnar reports TabICL beating a heavily tuned XGBoost classifier. Levers when predict is too slow: fewer ensemble members, GPU, KV cache, fewer features (attention is quadratic in the number of columns).\n# Sketch only — see Molnar, ch. 6\nfrom tabicl import TabICLClassifier\n\nclf = TabICLClassifier(random_state=1)\nclf.fit(X_train, y_train)\ny_hat = clf.predict(X_test)\nTabPFN is the historically first PFN classifier for small tables (seconds, not a long GBM search). Use it when \\(n\\) is modest and you want a calibrated predictive distribution out of the box.\n\n\n3.2 Regression\nChapter 7 keeps the same in-context story with a different pretraining head. The running example is TabICL (TabICLRegressor) on UCI wine quality: predict a continuous score from physicochemical columns. Default prediction is the mean of the predictive distribution; output_type=\"median\" switches to the median.\nMolnar compares default TabICL with a RandomizedSearchCV-tuned CatBoostRegressor on a 25% hold-out and reports lower MAE/RMSE and higher \\(R^2\\) for TabICL on that split. That is an illustration, not a universal ranking.\nTabICL regression is itself an ensemble (default eight members). Diversity comes from feature order (circular shifts, permutations) and optional Yeo–Johnson transforms — a patch for attention treating identically scaled columns as interchangeable. n_estimators trades accuracy for wall-clock time; on the wine example, one estimator was almost as accurate as eight.\n# Sketch only — see Molnar, ch. 7\nfrom tabicl import TabICLRegressor\n\nreg = TabICLRegressor(random_state=1, n_estimators=8)\nreg.fit(X_train, y_train)\ny_mean = reg.predict(X_test)\ny_median = reg.predict(X_test, output_type=\"median\")\n\n\n3.3 Quantile regression\nChapter 8 uses the same wine table. TabICL regression is pretrained to emit 999 quantiles; output_type=\"quantiles\" plus alphas picks a subset (for example \\(0.1\\), \\(0.5\\), \\(0.9\\)). Mean prediction is implemented by aggregating those quantiles. Extra \\(\\alpha\\) levels are essentially free at predict time.\nA 10%–90% band is a prediction interval, not a confidence interval for a mean. Molnar reports pinball loss per \\(\\alpha\\) and empirical coverage of the 80% band close to nominal on that hold-out. That is the TFM analogue of a GBM trained with pinball loss, without a separate quantile model.\n\n\n3.4 Time series\nChapter 9 turns forecasting into regression: TabICLForecaster wraps TabICLRegressor, adds calendar / cyclic features from timestamps, and attends to a context window (Molnar notes a 4096-row cap). There is no extra RNN. Dedicated models such as TimePFN exist when you want a prior that was pretrained on synthetic series rather than a wrapper. Equidistant grids without gaps are required if you ask the wrapper to roll a prediction_length forward."
+  },
+  {
+    "objectID": "python/tabular-foundation-models.html#sec-outlook",
+    "href": "python/tabular-foundation-models.html#sec-outlook",
+    "title": "Tabular foundation models",
+    "section": "4 Betting on the stack",
+    "text": "4 Betting on the stack\nMolnar’s last part argues that TFMs may inherit the LLM stack (pretrain once, adapt in context, ship as an API) rather than remain one more exhibit in the tabular zoo. For this course the practical takeaway is narrower:\n\nOn small-to-medium rectangular problems, try a TFM before a long GBM search.\nKeep trees when you need cheap batch prediction, strict feature-budget latency, or an audit trail of splits.\nNever treat a TFM chart from ChatGPT Images as a substitute for predict on your held-out rows.\n\nFurther reading starts at tabularfoundationmodels.com/introduction."
   },
   {
     "objectID": "R/r-vs-python.html",
     "href": "R/r-vs-python.html",
-    "title": "7  R versus Python",
+    "title": "R versus Python",
     "section": "",
-    "text": "7.1 What stays the same\nSame model, different glue. This chapter is a map, not a winner.",
-    "crumbs": [
-      "R",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>R versus Python</span>"
-    ]
+    "text": "Same model, different glue. This chapter is a map, not a winner."
   },
   {
     "objectID": "R/r-vs-python.html#sec-same",
     "href": "R/r-vs-python.html#sec-same",
-    "title": "7  R versus Python",
-    "section": "",
-    "text": "Next-token sampling, tool round-trips, RAG, MCP, and agent loops are language-agnostic.\nYou still owe the model a schema if you want a rectangle.\nSecrets live in the environment, never in the repo.",
-    "crumbs": [
-      "R",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>R versus Python</span>"
-    ]
+    "title": "R versus Python",
+    "section": "1 What stays the same",
+    "text": "1 What stays the same\n\nNext-token sampling, tool round-trips, RAG, MCP, and agent loops are language-agnostic.\nYou still owe the model a schema if you want a rectangle.\nSecrets live in the environment, never in the repo."
   },
   {
     "objectID": "R/r-vs-python.html#sec-diff",
     "href": "R/r-vs-python.html#sec-diff",
-    "title": "7  R versus Python",
-    "section": "7.2 What usually differs",
-    "text": "7.2 What usually differs\n\n\n\nJob\nR (this course)\nPython (this course)\n\n\n\n\nChat + tools\nellmer\nAnthropic / OpenAI SDK (see tool_calling.py)\n\n\nStructured extract\nellmer types → tibble\nJSON schema / Pydantic\n\n\nEvals\nvitals\nInspect, custom pytest\n\n\nMCP server\nPossible, less common in class\nmcp FastMCP lab\n\n\nRAG over PDFs\nragnar, tidyllm, or call Python\nLangChain / LlamaIndex / plain embeddings\n\n\nAgent host\nPositron / Cursor calling R\nCursor / Claude Code (often Python-first)\n\n\nRectangles after extract\ndplyr / modelling as usual\npandas / polars\n\n\n\nR shines when the downstream work is statistical and the LLM is a parser. Python shines when you need the MCP ecosystem, vector stores, or the same language as the agent host.",
-    "crumbs": [
-      "R",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>R versus Python</span>"
-    ]
+    "title": "R versus Python",
+    "section": "2 What usually differs",
+    "text": "2 What usually differs\n\n\n\nJob\nR (this course)\nPython (this course)\n\n\n\n\nChat + tools\nellmer\nAnthropic / OpenAI SDK (see tool_calling.py)\n\n\nStructured extract\nellmer types → tibble\nJSON schema / Pydantic\n\n\nEvals\nvitals\nInspect, custom pytest\n\n\nMCP server\nPossible, less common in class\nmcp FastMCP lab\n\n\nRAG over PDFs\nragnar, tidyllm, or call Python\nLangChain / LlamaIndex / plain embeddings\n\n\nAgent host\nPositron / Cursor calling R\nCursor / Claude Code (often Python-first)\n\n\nRectangles after extract\ndplyr / modelling as usual\npandas / polars\n\n\n\nR shines when the downstream work is statistical and the LLM is a parser. Python shines when you need the MCP ecosystem, vector stores, or the same language as the agent host."
   },
   {
     "objectID": "R/r-vs-python.html#sec-pair",
     "href": "R/r-vs-python.html#sec-pair",
-    "title": "7  R versus Python",
-    "section": "7.3 Suggested pairing in class",
-    "text": "7.3 Suggested pairing in class\n\nImplement today + multiply in both languages. Diff the transcripts.\nExpose pwd via MCP (Python) and call it from Cursor; then register an equivalent tool only inside ellmer (no MCP). Notice which tools the IDE can see.\nOptional RAG mini-lab (either language): chunk this book’s theory/ folder, ask a question that is answered only in the MCP section of MCP, RAG, and agents, and inspect retrieved chunks.",
-    "crumbs": [
-      "R",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>R versus Python</span>"
-    ]
+    "title": "R versus Python",
+    "section": "3 Suggested pairing in class",
+    "text": "3 Suggested pairing in class\n\nImplement today + multiply in both languages. Diff the transcripts.\nExpose pwd via MCP (Python) and call it from Cursor; then register an equivalent tool only inside ellmer (no MCP). Notice which tools the IDE can see.\nOptional RAG mini-lab (either language): chunk this site’s theory/ folder, ask a question that is answered only in the MCP section of MCP, RAG, and agents, and inspect retrieved chunks."
   },
   {
     "objectID": "R/r-vs-python.html#sec-read",
     "href": "R/r-vs-python.html#sec-read",
-    "title": "7  R versus Python",
-    "section": "7.4 Further reading",
-    "text": "7.4 Further reading\n\nHadley Wickham, A no bullshit guide to LLMs\nModel Context Protocol\nellmer\nByteByteGo figure in MCP, RAG, and agents",
-    "crumbs": [
-      "R",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>R versus Python</span>"
-    ]
+    "title": "R versus Python",
+    "section": "4 Further reading",
+    "text": "4 Further reading\n\nHadley Wickham, A no bullshit guide to LLMs\nModel Context Protocol\nellmer\nByteByteGo figure in MCP, RAG, and agents"
+  },
+  {
+    "objectID": "prompts/linkedin-carousel.html",
+    "href": "prompts/linkedin-carousel.html",
+    "title": "LinkedIn educational carousel",
+    "section": "",
+    "text": "Ask for the slide-by-slide plan before any pixels. The prompt keeps one message per slide, a fixed portrait canvas, and a short list of things the picture must not do. Set n and the topic in the last line.\nCreate a new, original $n$-slide LinkedIn educational carousel using the same overall graphic language (with n the number of slides to generate)\n\nDesign requirements:\n- Portrait 4:5 (1080 × 1350 px).\n- White backgrounds and generous whitespace.\n- DM Sans SemiBold headings and Inter body text.\n- Dark charcoal typography with forest-green and pale-mint accents.\n- Minimalist scientific vector illustrations using cells, nuclei, DNA, RNA and molecular structures.\n- Subtle, low-contrast genomic background patterns.\n- One clear educational message per slide.\n- Consistent margins, heading hierarchy and footers.\n- No photographs, 3D rendering, gradients or clutter.\n- No copied logos or publisher branding.\n\nFirst develop slide-by-slide content and visual concepts. Then create the illustrations separately from the text and produce an editable slide layout.\nPreserve scientific accuracy and flag claims requiring verification.\n\nMy topic is: [INSERT TOPIC].\n\n\n\n\n\nReuseMITCitationBibTeX citation:@online{chassagnol2026,\n  author = {Chassagnol, Bastien},\n  title = {LinkedIn Educational Carousel},\n  date = {2026-11-09},\n  url = {https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/prompts/linkedin-carousel.html},\n  langid = {en-GB}\n}\nFor attribution, please cite this work as:\nChassagnol, Bastien. 2026. “LinkedIn Educational Carousel.”\nNovember 9. https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/prompts/linkedin-carousel.html."
+  },
+  {
+    "objectID": "reproducibility/index.html",
+    "href": "reproducibility/index.html",
+    "title": "Reproducibility: the testing pyramid",
+    "section": "",
+    "text": "Containers, continuous integration, and a workflow manager are how a bioinformatics analysis stays rerunnable after the laptop that built it is gone. This section collects those habits. Kubernetes is the container page that is written out. GitHub Actions, Nextflow, and Snakemake are named here and filled in later.\nTests come first, because a pipeline that cannot say what “the same result” means is not reproducible. The testing pyramid (ByteByteGo) is the usual split: most tests are small and cheap, and only a few walk the whole system."
+  },
+  {
+    "objectID": "reproducibility/index.html#sec-test-layers",
+    "href": "reproducibility/index.html#sec-test-layers",
+    "title": "Reproducibility: the testing pyramid",
+    "section": "1 Three layers",
+    "text": "1 Three layers\nUnit tests (about 70–80% of the suite). These are the base of the pyramid. They are fast, isolated, and cheap to write and keep. They test one function, method, or component. Execution is under a second.\nIntegration tests (about 15–20%). These check that components work together: an API, a database, an external service. They are slower than unit tests and need more setup. Execution is on the order of seconds.\nEnd-to-end tests (about 5–10%). These simulate a real user flow from start to finish across the full system. They are expensive to write and maintain, and they tend to be slow (minutes).\nCost, development effort, and maintenance all rise toward the tip of Figure 1. That is why the wide base is unit tests."
+  },
+  {
+    "objectID": "reproducibility/index.html#sec-test-tools",
+    "href": "reproducibility/index.html#sec-test-tools",
+    "title": "Reproducibility: the testing pyramid",
+    "section": "2 Tools already in this course",
+    "text": "2 Tools already in this course\nThe Python labs use pytest for unit tests. The R lab uses testthat. Neither page here adds a new suite. The pyramid is the rule for where a new test should sit: one function at the base, a service boundary in the middle, a full run only when the cheaper layers cannot catch the failure."
+  },
+  {
+    "objectID": "reproducibility/github-actions.html",
+    "href": "reproducibility/github-actions.html",
+    "title": "Reproducibility: GitHub Actions",
+    "section": "",
+    "text": "This page is a placeholder. The live workflow in this repository still only renders the frozen Quarto site and publishes it. See .github/workflows/publish-quarto-book.yml.\nWhat will be written here later:\n\nPin the R and Python packages the labs actually import.\nRun the testing pyramid: unit tests on every push, integration tests when a service boundary changes, and an end-to-end run only when the cheaper layers are not enough.\nKeep executable Quarto chunks frozen, so the documentation job does not need Rscript or uv on the runner.\n\nNo extra workflow file is added with this page.\n\n\n\n\n\nReuseMITCitationBibTeX citation:@online{untitled,\n  author = {},\n  title = {Reproducibility: {GitHub} {Actions}},\n  url = {https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/reproducibility/github-actions.html},\n  langid = {en-GB}\n}\nFor attribution, please cite this work as:\n“Reproducibility: GitHub Actions.” n.d. https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/reproducibility/github-actions.html."
   }
 ]

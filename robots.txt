@@ -1,1 +1,1 @@
-Sitemap: https://bastienchassagnol.github.io/Rag-llm-playground/sitemap.xml
+Sitemap: https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/sitemap.xml

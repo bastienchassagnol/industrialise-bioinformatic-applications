@@ -2,13 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="A short course: how large language models work, how RAG, MCP and agents differ, then practical implementation in R (ellmer) and Python.">
 
-<title>3&nbsp; MCP, RAG, and AI agents – LLMs, tools, and agents</title>
+<title>MCP, RAG, and AI agents – LLMs, tools, and agents</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -66,40 +65,46 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
+<script src="../site_libs/quarto-search/autocomplete-preset-algolia.umd.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../python/llm-tool-calling.html" rel="next">
-<link href="../theory/llm-basics.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-84ff5906280e30c3b6b63803d4a3cc9e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4e648f138cb530108bf9a0806add16f2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
+  "algolia": {
+    "application-id": "REPLACE_ME",
+    "search-only-api-key": "REPLACE_ME",
+    "index-name": "rag-llm-playground",
+    "analytics-events": false,
+    "show-logo": true,
+    "libDir": "site_libs"
+  },
   "keyboard-shortcut": [
     "f",
     "/",
     "s"
   ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -114,159 +119,176 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/algoliasearch@4.5.1/dist/algoliasearch-lite.umd.js"></script>
+<script defer="" data-domain="bastienchassagnol.github.io" src="https://plausible.io/js/script.js"></script>
 <style>html{ scroll-behavior: smooth; }</style>
 <script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
 <script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
 <link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
-<meta property="og:title" content="3&nbsp; MCP, RAG, and AI agents – LLMs, tools, and agents">
+<meta property="og:title" content="MCP, RAG, and AI agents – LLMs, tools, and agents">
 <meta property="og:description" content="A short course: how large language models work, how RAG, MCP and agents differ, then practical implementation in R (ellmer) and Python.">
-<meta property="og:image" content="https://bastienchassagnol.github.io/Rag-llm-playground/figures/RAGs-vs-AI-agents.jpg">
-<meta property="og:site_name" content="LLMs, tools, and agents">
+<meta property="og:image" content="https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/figures/RAGs-vs-AI-agents.jpg">
+<meta property="og:site_name" content="Industrialise bioinformatic applications">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image:height" content="1760">
+<meta property="og:image:width" content="1456">
+<meta name="twitter:title" content="MCP, RAG, and AI agents – LLMs, tools, and agents">
+<meta name="twitter:description" content="A short course: how large language models work, how RAG, MCP and agents differ, then practical implementation in R (ellmer) and Python.">
+<meta name="twitter:image" content="https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/figures/RAGs-vs-AI-agents.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../theory/llm-basics.html">Theory</a></li><li class="breadcrumb-item"><a href="../theory/tools-vs-agents.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">MCP, RAG, and AI agents</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-        </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
-    </div>
-  </nav>
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">LLMs, tools, and agents</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-theory" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Theory</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-theory">    
+        <li>
+    <a class="dropdown-item" href="../theory/llm-basics.html">
+ <span class="dropdown-text">LLM basics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../theory/tools-vs-agents.html">
+ <span class="dropdown-text">MCP, RAG, and AI agents</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../tools/chatgpt-companions.html"> 
+<span class="menu-text">Hosted tools</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-python" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Python</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-python">    
+        <li>
+    <a class="dropdown-item" href="../python/llm-tool-calling.html">
+ <span class="dropdown-text">Python: LLM tool calling</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../python/basic-mcp-server.html">
+ <span class="dropdown-text">Python: a minimal MCP server</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../python/claude-code.html">
+ <span class="dropdown-text">Python: Claude Code</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../python/tabular-foundation-models.html">
+ <span class="dropdown-text">Tabular foundation models</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-r" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">R</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-r">    
+        <li>
+    <a class="dropdown-item" href="../R/llm-integration.html">
+ <span class="dropdown-text">R: LLM integration with ellmer</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../R/r-vs-python.html">
+ <span class="dropdown-text">R versus Python</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../prompts/index.html"> 
+<span class="menu-text">Prompts</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reproducibility" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reproducibility</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reproducibility">    
+        <li>
+    <a class="dropdown-item" href="../reproducibility/index.html">
+ <span class="dropdown-text">Reproducibility: the testing pyramid</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reproducibility/kubernetes.html">
+ <span class="dropdown-text">Reproducibility: Kubernetes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reproducibility/github-actions.html">
+ <span class="dropdown-text">Reproducibility: GitHub Actions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reproducibility/nextflow-snakemake.html">
+ <span class="dropdown-text">Reproducibility: Nextflow and Snakemake</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://www.linkedin.com/in/bastien-chassagnol-677b67140/" title="" class="quarto-navigation-tool px-1" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+    <a href="https://github.com/bastienchassagnol/industrialise-bioinformatic-applications" title="" class="quarto-navigation-tool px-1" aria-label="GitHub"><i class="bi bi-github"></i></a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="../">LLMs, tools, and agents</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/bastienchassagnol/Rag-llm-playground" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-    <a href="../llm-course.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
-</div>
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Welcome</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Theory</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../theory/llm-basics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">LLM basics</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../theory/tools-vs-agents.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">MCP, RAG, and AI agents</span></span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Python</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../python/llm-tool-calling.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Python: LLM tool calling</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../python/basic-mcp-server.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Python: a minimal MCP server</span></span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">R</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../R/llm-integration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">R: LLM integration with ellmer</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../R/r-vs-python.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">R versus Python</span></span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-    </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#sec-mcp" id="toc-sec-mcp" class="nav-link active" data-scroll-target="#sec-mcp"><span class="header-section-number">3.1</span> MCP: a standard way to plug tools in</a></li>
-  <li><a href="#sec-rag" id="toc-sec-rag" class="nav-link" data-scroll-target="#sec-rag"><span class="header-section-number">3.2</span> RAG: fetch context when the question arrives</a></li>
-  <li><a href="#sec-agents" id="toc-sec-agents" class="nav-link" data-scroll-target="#sec-agents"><span class="header-section-number">3.3</span> Agents: pursue a goal, not a single reply</a></li>
-  <li><a href="#sec-choose" id="toc-sec-choose" class="nav-link" data-scroll-target="#sec-choose"><span class="header-section-number">3.4</span> How to choose</a></li>
+  <li><a href="#sec-llm-stack" id="toc-sec-llm-stack" class="nav-link active" data-scroll-target="#sec-llm-stack"><span class="header-section-number">0.1</span> From LLM to agentic AI</a></li>
+  <li><a href="#sec-mcp-vs-fc" id="toc-sec-mcp-vs-fc" class="nav-link" data-scroll-target="#sec-mcp-vs-fc"><span class="header-section-number">0.2</span> Tool access: function calling versus MCP</a></li>
+  <li><a href="#sec-mcp" id="toc-sec-mcp" class="nav-link" data-scroll-target="#sec-mcp"><span class="header-section-number">0.3</span> MCP: a standard way to plug tools in</a></li>
+  <li><a href="#sec-rag" id="toc-sec-rag" class="nav-link" data-scroll-target="#sec-rag"><span class="header-section-number">0.4</span> RAG: fetch context when the question arrives</a>
+  <ul class="collapse">
+  <li><a href="#sec-chunking" id="toc-sec-chunking" class="nav-link" data-scroll-target="#sec-chunking"><span class="header-section-number">0.4.1</span> Chunking large documents</a></li>
+  </ul></li>
+  <li><a href="#sec-agents" id="toc-sec-agents" class="nav-link" data-scroll-target="#sec-agents"><span class="header-section-number">0.5</span> Agents: pursue a goal, not a single reply</a>
+  <ul class="collapse">
+  <li><a href="#sec-choose" id="toc-sec-choose" class="nav-link" data-scroll-target="#sec-choose"><span class="header-section-number">0.5.1</span> How to choose</a></li>
+  </ul></li>
+  
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/bastienchassagnol/Rag-llm-playground/edit/main/theory/tools-vs-agents.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/bastienchassagnol/Rag-llm-playground/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/bastienchassagnol/Rag-llm-playground/blob/main/theory/tools-vs-agents.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/bastienchassagnol/industrialise-bioinformatic-applications/edit/main/theory/tools-vs-agents.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/bastienchassagnol/industrialise-bioinformatic-applications/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/bastienchassagnol/industrialise-bioinformatic-applications/blob/main/theory/tools-vs-agents.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content column-body" id="quarto-document-content">
+<main class="content column-page-left" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../theory/llm-basics.html">Theory</a></li><li class="breadcrumb-item"><a href="../theory/tools-vs-agents.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">MCP, RAG, and AI agents</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">MCP, RAG, and AI agents</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title">MCP, RAG, and AI agents</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
 
 
 
-<div class="quarto-title-meta column-body">
+<div class="quarto-title-meta column-page-left">
 
     
   
@@ -286,14 +308,84 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <a href="https://blog.bytebytego.com/"><span class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../figures/RAGs-vs-AI-agents.jpg" class="img-fluid figure-img"></span></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mcp-rag-agents-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.1: Side-by-side architectures for MCP (hosts and servers), RAG (retrieve then generate), and AI agents (plan–act–observe).
+Figure&nbsp;1: Side-by-side architectures for MCP (hosts and servers), RAG (retrieve then generate), and AI agents (plan–act–observe).
 </figcaption>
 </figure>
 </div>
-<section id="sec-mcp" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="sec-mcp"><span class="header-section-number">3.1</span> MCP: a standard way to plug tools in</h2>
+<section id="sec-llm-stack" class="level2" data-number="0.1">
+<h2 data-number="0.1" class="anchored" data-anchor-id="sec-llm-stack"><span class="header-section-number">0.1</span> From LLM to agentic AI</h2>
+<p>The stack is easier to remember as four layers than as product names. <a href="#fig-llm-rag-agentic" class="quarto-xref">Figure&nbsp;2</a> (ByteByteGo) shows how each layer adds machinery beyond the previous one.</p>
+<div id="fig-llm-rag-agentic" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-llm-rag-agentic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="https://blog.bytebytego.com/"><span class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../figures/bytebytego-llm-rag-agent-agentic.jpg" class="img-fluid figure-img"></span></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-llm-rag-agentic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: LLM, RAG, AI agent, and agentic AI architectures (ByteByteGo).
+</figcaption>
+</figure>
+</div>
+<p><strong>LLM.</strong> The model takes a user prompt and generates a response from learned parameters, predicting <strong>tokens</strong> one at a time. There is no external retrieval and no tool loop — only prompt in, text out.</p>
+<p><strong>RAG.</strong> The user query goes to a <strong>retriever</strong> before the LLM. The retriever fetches relevant chunks from an indexed knowledge base and passes them with the query. The answer is <strong>grounded</strong> in that context, but grounding does <strong>not</strong> guarantee correctness if the index or retrieval step fails.</p>
+<p><strong>AI agent.</strong> The system has a <strong>goal</strong> and tracks <strong>task state</strong>. It can plan, call tools, observe results, and repeat until the goal is met. That feedback loop is what separates an agent from a single chat reply.</p>
+<p><strong>Agentic AI.</strong> One or more agents coordinate toward a <strong>shared objective</strong> through planning, tool use, and feedback. An <strong>orchestration</strong> layer schedules agents and workflows; they read and write <strong>shared state</strong> and call tools in the environment.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Single agent or several
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Single-agent system.</strong> One reasoning LLM that plans, picks a tool, and loops on its own until the task is done. Use a single agent when:</p>
+<ul>
+<li>the task is a clear, linear sequence</li>
+<li>one agent can hold the whole problem in its head</li>
+<li>you want something simple to build and easy to debug</li>
+</ul>
+<p><strong>Multi-agent system.</strong> An orchestrator that splits a task into subtasks and routes each one to a specialised agent. Use multi-agent when:</p>
+<ul>
+<li>subtasks can run in parallel</li>
+<li>one agent writes and another independently verifies the work</li>
+<li>the problem is too big for one agent to coordinate alone</li>
+</ul>
+<p>Single agents are cheaper and easier to build, but they hit a ceiling on complex work. Multi-agent systems are more capable and more reliable, but they add coordination cost. Start with a single agent. Move to multi-agent only when context or reliability become the bottleneck.</p>
+</div>
+</div>
+<p><a href="#fig-single-multi" class="quarto-xref">Figure&nbsp;3</a> (ByteByteGo) draws the same split: one control loop above, an orchestrator and specialist agents below.</p>
+<div id="fig-single-multi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-single-multi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="https://blog.bytebytego.com/"><span class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../figures/single-vs-multi-agent.jpg" class="img-fluid figure-img"></span></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-single-multi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Single-agent architecture (one reasoning loop and one tool) versus multi-agent architecture (orchestrator, research agents, writer, and verifier) (ByteByteGo).
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-mcp-vs-fc" class="level2" data-number="0.2">
+<h2 data-number="0.2" class="anchored" data-anchor-id="sec-mcp-vs-fc"><span class="header-section-number">0.2</span> Tool access: function calling versus MCP</h2>
+<p>Both patterns let an LLM <strong>choose a tool</strong> and let the <strong>runtime</strong> execute it, then return results so the model can finish the answer. The difference is <strong>where</strong> the function runs and <strong>how</strong> it is wired.</p>
+<div id="fig-mcp-vs-fc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mcp-vs-fc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="https://blog.bytebytego.com/"><span class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../figures/bytebytego-mcp-vs-function-calling.jpg" class="img-fluid figure-img"></span></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mcp-vs-fc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Function calling (local functions on the user’s machine) versus MCP (remote servers).
+</figcaption>
+</figure>
+</div>
+<p>In <strong>local function calling</strong>, tools are implemented in <strong>your</strong> application (or notebook). The runtime executes them on the user’s machine and passes structured results back to the LLM.</p>
+<p>In <strong>MCP</strong>, tools can live on a <strong>remote server</strong>. The host follows the MCP protocol: discover tools, route calls, and return results across process or network boundaries — the pattern in <a href="#sec-mcp" class="quarto-xref">Section&nbsp;0.3</a> and the Python <a href="../python/basic-mcp-server.html">basic MCP server</a> lab.</p>
+</section>
+<section id="sec-mcp" class="level2" data-number="0.3">
+<h2 data-number="0.3" class="anchored" data-anchor-id="sec-mcp"><span class="header-section-number">0.3</span> MCP: a standard way to plug tools in</h2>
 <p>MCP is an open standard protocol. It connects AI models to external tools and data sources. These can be APIs, databases, or apps like Gmail, Slack, or GitHub. So instead of you writing the integration or doing the integration for each of these applications separately, MCP basically gives you a standard way to connect to these systems.</p>
-<p>In <a href="#fig-mcp-rag-agents" class="quarto-xref">Figure&nbsp;<span>3.1</span></a> the <strong>host</strong> (Claude Desktop, an IDE, an agent app) is an MCP <strong>client</strong>. It speaks one protocol to many MCP <strong>servers</strong>. Each server then does the proprietary work: call GitHub, query Postgres, read a folder.</p>
+<p>In <a href="#fig-mcp-rag-agents" class="quarto-xref">Figure&nbsp;1</a> the <strong>host</strong> (Claude Desktop, an IDE, an agent app) is an MCP <strong>client</strong>. It speaks one protocol to many MCP <strong>servers</strong>. Each server then does the proprietary work: call GitHub, query Postgres, read a folder.</p>
 <p>That is why MCP shows up in this course after “tool calling” in Python. A tool is a function plus metadata. MCP is how that function is <strong>discovered and invoked across process boundaries</strong>, instead of being hard-wired into one notebook.</p>
 <p>See the official specification at <a href="https://modelcontextprotocol.io/">modelcontextprotocol.io</a>. A minimal server lives in <a href="../python/basic-mcp-server.html"><code>python/basic-mcp-server/</code></a>.</p>
 <div class="cell" data-layout-align="center">
@@ -312,17 +404,17 @@ Figure&nbsp;3.1: Side-by-side architectures for MCP (hosts and servers), RAG (re
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mcp-hosts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.2: One protocol, many servers: hosts stay interchangeable; integrations live behind MCP servers.
+Figure&nbsp;5: One protocol, many servers: hosts stay interchangeable; integrations live behind MCP servers.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="sec-rag" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="sec-rag"><span class="header-section-number">3.2</span> RAG: fetch context when the question arrives</h2>
+<section id="sec-rag" class="level2" data-number="0.4">
+<h2 data-number="0.4" class="anchored" data-anchor-id="sec-rag"><span class="header-section-number">0.4</span> RAG: fetch context when the question arrives</h2>
 <p>In RAG, the model pulls the fresh information when a query comes. And this is why the model does not have to make stuff up on its own, but instead it fetches the fresh information from external data sources, like docs, PDFs, and databases, to give the most up-to-date answer to the prompt.</p>
-<p>The numbered path in the middle of <a href="#fig-mcp-rag-agents" class="quarto-xref">Figure&nbsp;<span>3.1</span></a> is a <strong>request–response</strong> pipeline:</p>
+<p>The numbered path in the middle of <a href="#fig-mcp-rag-agents" class="quarto-xref">Figure&nbsp;1</a> is a <strong>request–response</strong> pipeline:</p>
 <ol type="1">
 <li>The user asks a question.</li>
 <li>A retriever searches an index (embeddings, lexical search, or both).</li>
@@ -330,12 +422,54 @@ Figure&nbsp;3.2: One protocol, many servers: hosts stay interchangeable; integra
 <li>Question plus chunks go to the LLM.</li>
 <li>The LLM writes an answer grounded in that context.</li>
 </ol>
+<section id="sec-chunking" class="level3" data-number="0.4.1">
+<h3 data-number="0.4.1" class="anchored" data-anchor-id="sec-chunking"><span class="header-section-number">0.4.1</span> Chunking large documents</h3>
+<p>Step 2 only works if sources were split into <strong>chunks</strong> when the index was built. Boundaries matter as much as embedding model choice: too large and the retriever dilutes the answer; too small and you lose the sentence that carried the definition. <a href="#fig-chunking-strategies" class="quarto-xref">Figure&nbsp;6</a> (ByteByteGo) lists eight strategies — there is no one-size-fits-all.</p>
+<div id="fig-chunking-strategies" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-chunking-strategies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="https://blog.bytebytego.com/"><span class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="../figures/chunking-strategy.jpg" class="img-fluid figure-img"></span></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-chunking-strategies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Eight chunking strategies for RAG: fixed-size, recursive, document-based, semantic, LLM-based, agentic, late chunking, and hierarchical (ByteByteGo).
+</figcaption>
+</figure>
+</div>
+<p><strong>Fixed-size.</strong> Cuts text every fixed number of tokens, with a small overlap.</p>
+<p><strong>Recursive.</strong> Splits on paragraphs first, falling back to lines then words and characters only when a piece is still too big.</p>
+<p><strong>Document-based.</strong> Splits wherever the document already marks a break — a heading, a chapter, an HTML tag — so a Markdown file can become one chunk per section on its own.</p>
+<p><strong>Semantic.</strong> Embeds each sentence, checks its similarity to the one before it, and starts a new chunk when that similarity drops. This finds real topic shifts instead of guessing by length.</p>
+<p><strong>LLM-based.</strong> Asks an LLM to rewrite the text as standalone propositions, one idea per line, and turns each into a chunk — high quality but expensive across a large corpus.</p>
+<p><strong>Agentic.</strong> An AI agent reads each document, decides what it is (code, contract, table), and picks the chunking method for that file instead of one rule for everything.</p>
+<p><strong>Late chunking.</strong> Runs the full document through an embedding model, then applies normal split boundaries and mean-pools within each boundary to create chunk embeddings.</p>
+<p><strong>Hierarchical.</strong> Breaks the document into layers — sections, paragraphs, then sentences — and indexes them with parent–child links so retrieval can zoom in or out.</p>
+<div id="nte-chunking-cursor" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note&nbsp;1: Customising chunking in Cursor and Claude Code
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In the IDE, much “RAG” is <strong>@-attached context</strong>: you point the agent at files or folders instead of querying a separate vector store. The host still has to <strong>fit</strong> that material into the token budget, so you customise <em>how</em> the agent reads attached corpora:</p>
+<ul>
+<li>Name <strong>document roles</strong> (course theory, API spec, lab script) and which paths are canonical.</li>
+<li>Prefer <strong>document-based</strong> or <strong>hierarchical</strong> reading for structured Markdown: headings first, then the paragraph that answers the question.</li>
+<li>Reserve <strong>fixed-size</strong> or <strong>recursive</strong> splits for offline indexing (PDF dumps, scraped HTML) in the Python labs.</li>
+<li>When attachments are huge, ask for a <strong>narrower</strong> <code>@</code> scope before the model guesses from a partial view.</li>
+</ul>
+<p><strong>Skill or rule?</strong> Use a <strong>project rule</strong> (<code>.cursor/rules/…</code>) for stable defaults: where docs live, how to prioritise <code>@</code> context, and when to request a smaller attachment. Rules stay short and apply whenever you work in the repo. Use a <strong>project skill</strong> (<code>.cursor/skills/…</code>) when chunking is a <strong>repeatable workflow</strong> — choose a strategy per file type, run pre-processing scripts, rebuild embeddings, smoke-test retrieval. Skills suit multi-step procedures; rules suit everyday habits. For teaching with mostly <code>@</code>-driven context, start with a <strong>rule</strong>; add a <strong>skill</strong> once you automate offline indexing outside the chat.</p>
+</div>
+</div>
 <p>RAG does not, by itself, let the model send an email or delete a file. It changes <strong>what is in the prompt</strong>. If the index is stale, the answer is stale. If retrieval misses the right passage, the model may still invent a fluent gap-filler — which is why citations and chunk inspection belong in any serious RAG lab.</p>
 </section>
-<section id="sec-agents" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="sec-agents"><span class="header-section-number">3.3</span> Agents: pursue a goal, not a single reply</h2>
+</section>
+<section id="sec-agents" class="level2" data-number="0.5">
+<h2 data-number="0.5" class="anchored" data-anchor-id="sec-agents"><span class="header-section-number">0.5</span> Agents: pursue a goal, not a single reply</h2>
 <p>An AI agent is kind of an AI system where the agent performs the task autonomously and takes the decisions. And then making sure everything is working fine, instead of a chatbot, which is really a request-response.</p>
-<p>The right-hand column of <a href="#fig-mcp-rag-agents" class="quarto-xref">Figure&nbsp;<span>3.1</span></a> is a loop: <strong>goal → plan → act → observe → re-plan</strong>, until a stopping condition. The “act” step is tool use against APIs, files, apps, databases, or memory.</p>
+<p>The right-hand column of <a href="#fig-mcp-rag-agents" class="quarto-xref">Figure&nbsp;1</a> is a loop: <strong>goal → plan → act → observe → re-plan</strong>, until a stopping condition. The “act” step is tool use against APIs, files, apps, databases, or memory.</p>
 <p>Hadley Wickham’s one-line definition is enough for the R lab: an agent is a chatbot with at least one <strong>read</strong> tool and one <strong>write</strong> tool (<a href="https://tidydesign.substack.com/p/a-no-bullshit-guide-to-llms">A no bullshit guide to LLMs</a>). Listing files then deleting CSVs is already an agent — and already a security problem. Treat “YOLO” file deletion as a teaching example, not a production pattern.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>%%{init: {'theme': 'sandstone'}}%%</span>
@@ -355,15 +489,14 @@ Figure&nbsp;3.2: One protocol, many servers: hosts stay interchangeable; integra
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agent-loop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.3: Agent control loop: choose an action, observe the environment, update the plan.
+Figure&nbsp;7: Agent control loop: choose an action, observe the environment, update the plan.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-</section>
-<section id="sec-choose" class="level2" data-number="3.4">
-<h2 data-number="3.4" class="anchored" data-anchor-id="sec-choose"><span class="header-section-number">3.4</span> How to choose</h2>
+<section id="sec-choose" class="level3" data-number="0.5.1">
+<h3 data-number="0.5.1" class="anchored" data-anchor-id="sec-choose"><span class="header-section-number">0.5.1</span> How to choose</h3>
 <table class="table">
 <colgroup>
 <col style="width: 40%">
@@ -396,13 +529,65 @@ Figure&nbsp;3.3: Agent control loop: choose an action, observe the environment, 
 </table>
 <p>Compose rather than pick a camp. A coding agent in Cursor is an agent host that speaks MCP to servers; it may also RAG over the repository. A RAG chatbot with no tools is still just request–response.</p>
 <p>The Python chapters implement a <strong>tool</strong> and an <strong>MCP server</strong>. The R chapter implements the same ideas inside <code>ellmer</code>.</p>
+</section>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="perspectives" class="level1 appendix unnumbered"><h2 class="anchored quarto-appendix-heading">Perspectives</h2><div class="quarto-appendix-contents">
+
+
+
+</div></section><section id="deep-literature-review-research-with-agents" class="level2 appendix unnumbered"><h2 class="anchored quarto-appendix-heading">Deep literature review research with agents</h2><div class="quarto-appendix-contents">
+
+<p><a href="#fig-deep-research" class="quarto-xref">Figure&nbsp;8</a> (ByteByteGo) is the same path as the list: plan the question, hand pieces to sub-agents, then synthesise and cite.</p>
+<div id="fig-deep-research" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-deep-research-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="https://blog.bytebytego.com/"><span class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="../figures/deep-research-agents.jpg" class="img-fluid figure-img"></span></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-deep-research-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: How an LLM uses sub-agents for deep research: plan, tool calls in a sandbox, then a synthesiser and a citation agent (ByteByteGo).
+</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Understand the question and make a plan.</strong> It starts with the query, for example “Analyse the competitive landscape of AI agents in 2026.” The system does not dive in blindly. It may ask clarifying questions, then generate a plan and break the question into smaller tasks.</li>
+<li><strong>Sub-agents do the work.</strong> Each task goes to a sub-agent with one job. One of them might be asked for the latest Nvidia earnings. It chooses tools: search the web, open a page, or run code on the data. The calls go through a secure layer of APIs and services.</li>
+<li><strong>Put it together.</strong> A synthesiser agent aggregates the results, names the themes, plans an outline, and drops duplicate material. A citation agent links each claim to its source and formats the reference. The result is a cited final output.</li>
+</ol>
+</div></section><section id="guardrails-for-agents" class="level2 appendix unnumbered"><h2 class="anchored quarto-appendix-heading">Guardrails for agents</h2><div class="quarto-appendix-contents">
+
+<p><a href="#fig-guardrails" class="quarto-xref">Figure&nbsp;9</a> (ByteByteGo) is the production path those five checks sit on: reject at the gateway, fall back on unsafe input, block an unauthorised tool, and send a high-risk action to a person.</p>
+<div id="fig-guardrails" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-guardrails-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="https://blog.bytebytego.com/"><span class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="../figures/guardrail-agent.jpg" class="img-fluid figure-img"></span></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-guardrails-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Twelve production guardrails around an agent loop, from authentication to output checks, with audit logs (ByteByteGo).
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Input screening.</strong> Every user request is scanned for prompt injection, sensitive data, and off-scope topics before the model sees it. Unsafe inputs return a fallback message.</li>
+<li><strong>Context verification.</strong> Retrieved passages are checked for relevance, and the text passed into the prompt is sanitised, so a retrieved page cannot rewrite the instructions.</li>
+<li><strong>Response generation.</strong> The LLM reasons only over verified context.</li>
+<li><strong>Output validation.</strong> Every response is checked for groundedness, format, and safety before it leaves the system. Failures trigger up to two retries, then a safe fallback.</li>
+<li><strong>Operational controls.</strong> A final layer enforces limits, logs every call, and routes low-confidence or high-risk actions to humans.</li>
+</ul>
 
 
 <!-- -->
 
-</section>
-
-</main> <!-- /main -->
+</div></section><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div>MIT</div></div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@online{untitled,
+  author = {},
+  title = {MCP, {RAG,} and {AI} Agents},
+  url = {https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/theory/tools-vs-agents.html},
+  langid = {en-GB}
+}
+</code></pre><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-untitled" class="csl-entry quarto-appendix-citeas" role="listitem">
+<span>“MCP, RAG, and AI Agents.”</span> n.d. <a href="https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/theory/tools-vs-agents.html">https://bastienchassagnol.github.io/industrialise-bioinformatic-applications/theory/tools-vs-agents.html</a>.
+</div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -527,12 +712,13 @@ Figure&nbsp;3.3: Agent control loop: choose an action, observe the environment, 
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/bastienchassagnol\.github\.io\/Rag-llm-playground\/");
+        var filterRegex = new RegExp("https:\/\/bastienchassagnol\.github\.io\/industrialise-bioinformatic-applications\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -541,8 +727,69 @@ Figure&nbsp;3.3: Agent control loop: choose an action, observe the environment, 
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -556,6 +803,7 @@ Figure&nbsp;3.3: Agent control loop: choose an action, observe the environment, 
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -718,44 +966,54 @@ Figure&nbsp;3.3: Agent control loop: choose an action, observe the environment, 
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -854,18 +1112,9 @@ Figure&nbsp;3.3: Agent control loop: choose an action, observe the environment, 
     }
   });
   </script>
-<nav class="page-navigation column-body">
-  <div class="nav-page nav-page-previous">
-      <a href="../theory/llm-basics.html" class="pagination-link" aria-label="LLM basics">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">LLM basics</span></span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="../python/llm-tool-calling.html" class="pagination-link" aria-label="Python: LLM tool calling">
-        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Python: LLM tool calling</span></span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "MCP, RAG, and AI agents"</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
@@ -880,122 +1129,316 @@ Figure&nbsp;3.3: Agent control loop: choose an action, observe the environment, 
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![Side-by-side architectures for MCP (hosts and servers), RAG (retrieve then generate), and AI agents (plan–act–observe).](../figures/RAGs-vs-AI-agents.jpg)</span><span class="ot">{#fig-mcp-rag-agents}</span><span class="co">](https://blog.bytebytego.com/)</span></span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## MCP: a standard way to plug tools in {#sec-mcp}</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## From LLM to agentic AI {#sec-llm-stack}</span></span>
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>MCP is an open standard protocol. It connects AI models to external</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>tools and data sources. These can be APIs, databases, or apps like</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>Gmail, Slack, or GitHub. So instead of you writing the integration</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>or doing the integration for each of these applications separately,</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>MCP basically gives you a standard way to connect to these systems.</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>The stack is easier to remember as four layers than as product names.</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>@fig-llm-rag-agentic (ByteByteGo) shows how each layer adds machinery</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>beyond the previous one.</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![LLM, RAG, AI agent, and agentic AI architectures (ByteByteGo).](../figures/bytebytego-llm-rag-agent-agentic.jpg)</span><span class="ot">{#fig-llm-rag-agentic}</span><span class="co">](https://blog.bytebytego.com/)</span></span>
 <span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>In @fig-mcp-rag-agents the **host** (Claude Desktop, an IDE, an</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>agent app) is an MCP **client**. It speaks one protocol to many MCP</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>**servers**. Each server then does the proprietary work: call</span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>GitHub, query Postgres, read a folder.</span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>That is why MCP shows up in this course after "tool calling" in</span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>Python. A tool is a function plus metadata. MCP is how that function</span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>is **discovered and invoked across process boundaries**, instead of</span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>being hard-wired into one notebook.</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>**LLM.** The model takes a user prompt and generates a response from</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>learned parameters, predicting **tokens** one at a time. There is no</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>external retrieval and no tool loop — only prompt in, text out.</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>**RAG.** The user query goes to a **retriever** before the LLM. The</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>retriever fetches relevant chunks from an indexed knowledge base and</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>passes them with the query. The answer is **grounded** in that</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>context, but grounding does **not** guarantee correctness if the</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>index or retrieval step fails.</span>
 <span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>See the official specification at</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">modelcontextprotocol.io</span><span class="co">](https://modelcontextprotocol.io/)</span>. A</span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>minimal server lives in</span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">`python/basic-mcp-server/`</span><span class="co">](../python/basic-mcp-server.qmd)</span>.</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>**AI agent.** The system has a **goal** and tracks **task state**. It</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>can plan, call tools, observe results, and repeat until the goal is</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>met. That feedback loop is what separates an agent from a single</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>chat reply.</span>
 <span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="in">```{mermaid}</span></span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>%%| label: fig-mcp-hosts</span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>%%| fig-cap: <span class="ot">"</span><span class="st">One protocol, many servers: hosts stay interchangeable; integrations live behind MCP servers.</span><span class="ot">"</span></span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>%<span class="dt">%</span>{init: {<span class="ot">'</span><span class="ss">theme</span><span class="ot">'</span>: <span class="ot">'</span><span class="ss">sandstone</span><span class="ot">'</span>}}%%</span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>flowchart TD</span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>  H[<span class="ot">"</span><span class="st">MCP host: IDE, desktop, agent</span><span class="ot">"</span>] --&gt; C[<span class="ot">"</span><span class="st">MCP client</span><span class="ot">"</span>]</span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>  C --&gt;|<span class="ot">"</span><span class="st">MCP protocol</span><span class="ot">"</span>| SA[<span class="ot">"</span><span class="st">Server A: APIs</span><span class="ot">"</span>]</span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>  C --&gt; SB[<span class="ot">"</span><span class="st">Server B: database</span><span class="ot">"</span>]</span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>  C --&gt; SC[<span class="ot">"</span><span class="st">Server C: files</span><span class="ot">"</span>]</span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a><span class="fu">## RAG: fetch context when the question arrives {#sec-rag}</span></span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>In RAG, the model pulls the fresh information when a query comes.</span>
-<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>And this is why the model does not have to make stuff up on its own,</span>
-<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>but instead it fetches the fresh information from external data</span>
-<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>sources, like docs, PDFs, and databases, to give the most up-to-date</span>
-<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>answer to the prompt.</span>
-<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>The numbered path in the middle of @fig-mcp-rag-agents is a</span>
-<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>**request–response** pipeline:</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>**Agentic AI.** One or more agents coordinate toward a **shared</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>objective** through planning, tool use, and feedback. An</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>**orchestration** layer schedules agents and workflows; they read and</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>write **shared state** and call tools in the environment.</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="fu">## Single agent or several</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>**Single-agent system.** One reasoning LLM that plans, picks a</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>tool, and loops on its own until the task is done. Use a single</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>agent when:</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the task is a clear, linear sequence</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>one agent can hold the whole problem in its head</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>you want something simple to build and easy to debug</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>**Multi-agent system.** An orchestrator that splits a task into</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>subtasks and routes each one to a specialised agent. Use</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>multi-agent when:</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>subtasks can run in parallel</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>one agent writes and another independently verifies the work</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the problem is too big for one agent to coordinate alone</span>
 <span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>The user asks a question.</span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>A retriever searches an index (embeddings, lexical search, or both).</span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Relevant **chunks** come back from the knowledge base.</span>
-<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Question plus chunks go to the LLM.</span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>The LLM writes an answer grounded in that context.</span>
-<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>RAG does not, by itself, let the model send an email or delete a</span>
-<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>file. It changes **what is in the prompt**. If the index is stale,</span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>the answer is stale. If retrieval misses the right passage, the</span>
-<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>model may still invent a fluent gap-filler — which is why citations</span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>and chunk inspection belong in any serious RAG lab.</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>Single agents are cheaper and easier to build, but they hit a</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>ceiling on complex work. Multi-agent systems are more capable and</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>more reliable, but they add coordination cost. Start with a single</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>agent. Move to multi-agent only when context or reliability become</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>the bottleneck.</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>@fig-single-multi (ByteByteGo) draws the same split: one control</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>loop above, an orchestrator and specialist agents below.</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![Single-agent architecture (one reasoning loop and one tool) versus multi-agent architecture (orchestrator, research agents, writer, and verifier) (ByteByteGo).](../figures/single-vs-multi-agent.jpg)</span><span class="ot">{#fig-single-multi}</span><span class="co">](https://blog.bytebytego.com/)</span></span>
 <span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a><span class="fu">## Agents: pursue a goal, not a single reply {#sec-agents}</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tool access: function calling versus MCP {#sec-mcp-vs-fc}</span></span>
 <span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>An AI agent is kind of an AI system where the agent performs the</span>
-<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>task autonomously and takes the decisions. And then making sure</span>
-<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>everything is working fine, instead of a chatbot, which is really a</span>
-<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>request-response.</span>
-<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>The right-hand column of @fig-mcp-rag-agents is a loop: **goal →</span>
-<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>plan → act → observe → re-plan**, until a stopping condition. The</span>
-<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>"act" step is tool use against APIs, files, apps, databases, or</span>
-<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>memory.</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>Both patterns let an LLM **choose a tool** and let the **runtime**</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>execute it, then return results so the model can finish the answer.</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>The difference is **where** the function runs and **how** it is wired.</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![Function calling (local functions on the user's machine) versus MCP (remote servers).](../figures/bytebytego-mcp-vs-function-calling.jpg)</span><span class="ot">{#fig-mcp-vs-fc}</span><span class="co">](https://blog.bytebytego.com/)</span></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>In **local function calling**, tools are implemented in **your**</span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>application (or notebook). The runtime executes them on the user's</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>machine and passes structured results back to the LLM.</span>
 <span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>Hadley Wickham's one-line definition is enough for the R lab: an</span>
-<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>agent is a chatbot with at least one **read** tool and one **write**</span>
-<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>tool (<span class="co">[</span><span class="ot">A no bullshit guide to LLMs</span><span class="co">](https://tidydesign.substack.com/p/a-no-bullshit-guide-to-llms)</span>).</span>
-<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>Listing files then deleting CSVs is already an agent — and already a</span>
-<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>security problem. Treat "YOLO" file deletion as a teaching example,</span>
-<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>not a production pattern.</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>In **MCP**, tools can live on a **remote server**. The host follows</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>the MCP protocol: discover tools, route calls, and return results</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>across process or network boundaries — the pattern in @sec-mcp and</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>the Python <span class="co">[</span><span class="ot">basic MCP server</span><span class="co">](../python/basic-mcp-server.qmd)</span> lab.</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a><span class="fu">## MCP: a standard way to plug tools in {#sec-mcp}</span></span>
 <span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a><span class="in">```{mermaid}</span></span>
-<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>%%| label: fig-agent-loop</span>
-<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>%%| fig-cap: <span class="ot">"</span><span class="st">Agent control loop: choose an action, observe the environment, update the plan.</span><span class="ot">"</span></span>
-<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>%<span class="dt">%</span>{init: {<span class="ot">'</span><span class="ss">theme</span><span class="ot">'</span>: <span class="ot">'</span><span class="ss">sandstone</span><span class="ot">'</span>}}%%</span>
-<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>flowchart LR</span>
-<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>  G[<span class="ot">"</span><span class="st">Goal</span><span class="ot">"</span>] --&gt; P[<span class="ot">"</span><span class="st">Plan</span><span class="ot">"</span>]</span>
-<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>  P --&gt; A[<span class="ot">"</span><span class="st">Act with tools</span><span class="ot">"</span>]</span>
-<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>  A --&gt; O[<span class="ot">"</span><span class="st">Observe</span><span class="ot">"</span>]</span>
-<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>  O --&gt; R{<span class="ot">"</span><span class="st">Done?</span><span class="ot">"</span>}</span>
-<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a>  R --&gt;|<span class="fu">no</span>| P</span>
-<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>  R --&gt;|yes| X[<span class="ot">"</span><span class="st">Result</span><span class="ot">"</span>]</span>
-<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a><span class="fu">## How to choose {#sec-choose}</span></span>
-<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Need <span class="pp">|</span> Pattern <span class="pp">|</span></span>
-<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|---------|</span></span>
-<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> The answer lives in *your* documents <span class="pp">|</span> RAG <span class="pp">|</span></span>
-<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> The model must call *many* existing apps <span class="pp">|</span> MCP (or equivalent tool gateway) <span class="pp">|</span></span>
-<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> The task needs several steps and checks <span class="pp">|</span> Agent loop <span class="pp">|</span></span>
-<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> One shot: classify, extract, rewrite <span class="pp">|</span> Plain chat (maybe structured output) <span class="pp">|</span></span>
-<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a>Compose rather than pick a camp. A coding agent in Cursor is an</span>
-<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>agent host that speaks MCP to servers; it may also RAG over the</span>
-<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>repository. A RAG chatbot with no tools is still just</span>
-<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>request–response.</span>
-<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a>The Python chapters implement a **tool** and an **MCP server**. The</span>
-<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a>R chapter implements the same ideas inside <span class="in">`ellmer`</span>.</span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>MCP is an open standard protocol. It connects AI models to external</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>tools and data sources. These can be APIs, databases, or apps like</span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>Gmail, Slack, or GitHub. So instead of you writing the integration</span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>or doing the integration for each of these applications separately,</span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>MCP basically gives you a standard way to connect to these systems.</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>In @fig-mcp-rag-agents the **host** (Claude Desktop, an IDE, an</span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>agent app) is an MCP **client**. It speaks one protocol to many MCP</span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>**servers**. Each server then does the proprietary work: call</span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>GitHub, query Postgres, read a folder.</span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a>That is why MCP shows up in this course after "tool calling" in</span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>Python. A tool is a function plus metadata. MCP is how that function</span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>is **discovered and invoked across process boundaries**, instead of</span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>being hard-wired into one notebook.</span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>See the official specification at</span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">modelcontextprotocol.io</span><span class="co">](https://modelcontextprotocol.io/)</span>. A</span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a>minimal server lives in</span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">`python/basic-mcp-server/`</span><span class="co">](../python/basic-mcp-server.qmd)</span>.</span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a><span class="in">```{mermaid}</span></span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a>%%| label: fig-mcp-hosts</span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>%%| fig-cap: <span class="ot">"</span><span class="st">One protocol, many servers: hosts stay interchangeable; integrations live behind MCP servers.</span><span class="ot">"</span></span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>%<span class="dt">%</span>{init: {<span class="ot">'</span><span class="ss">theme</span><span class="ot">'</span>: <span class="ot">'</span><span class="ss">sandstone</span><span class="ot">'</span>}}%%</span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>flowchart TD</span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a>  H[<span class="ot">"</span><span class="st">MCP host: IDE, desktop, agent</span><span class="ot">"</span>] --&gt; C[<span class="ot">"</span><span class="st">MCP client</span><span class="ot">"</span>]</span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a>  C --&gt;|<span class="ot">"</span><span class="st">MCP protocol</span><span class="ot">"</span>| SA[<span class="ot">"</span><span class="st">Server A: APIs</span><span class="ot">"</span>]</span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a>  C --&gt; SB[<span class="ot">"</span><span class="st">Server B: database</span><span class="ot">"</span>]</span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a>  C --&gt; SC[<span class="ot">"</span><span class="st">Server C: files</span><span class="ot">"</span>]</span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a><span class="fu">## RAG: fetch context when the question arrives {#sec-rag}</span></span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a>In RAG, the model pulls the fresh information when a query comes.</span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a>And this is why the model does not have to make stuff up on its own,</span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a>but instead it fetches the fresh information from external data</span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a>sources, like docs, PDFs, and databases, to give the most up-to-date</span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a>answer to the prompt.</span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>The numbered path in the middle of @fig-mcp-rag-agents is a</span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a>**request–response** pipeline:</span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>The user asks a question.</span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>A retriever searches an index (embeddings, lexical search, or both).</span>
+<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Relevant **chunks** come back from the knowledge base.</span>
+<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Question plus chunks go to the LLM.</span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>The LLM writes an answer grounded in that context.</span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a><span class="fu">### Chunking large documents {#sec-chunking}</span></span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a>Step 2 only works if sources were split into **chunks** when the</span>
+<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a>index was built. Boundaries matter as much as embedding model choice:</span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a>too large and the retriever dilutes the answer; too small and you lose</span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a>the sentence that carried the definition. @fig-chunking-strategies</span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a>(ByteByteGo) lists eight strategies — there is no one-size-fits-all.</span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![Eight chunking strategies for RAG: fixed-size, recursive, document-based, semantic, LLM-based, agentic, late chunking, and hierarchical (ByteByteGo).](../figures/chunking-strategy.jpg)</span><span class="ot">{#fig-chunking-strategies}</span><span class="co">](https://blog.bytebytego.com/)</span></span>
+<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a>**Fixed-size.** Cuts text every fixed number of tokens, with a small</span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a>overlap.</span>
+<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a>**Recursive.** Splits on paragraphs first, falling back to lines then</span>
+<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a>words and characters only when a piece is still too big.</span>
+<span id="cb3-159"><a href="#cb3-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-160"><a href="#cb3-160" aria-hidden="true" tabindex="-1"></a>**Document-based.** Splits wherever the document already marks a break —</span>
+<span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a>a heading, a chapter, an HTML tag — so a Markdown file can become one</span>
+<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a>chunk per section on its own.</span>
+<span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a>**Semantic.** Embeds each sentence, checks its similarity to the one</span>
+<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a>before it, and starts a new chunk when that similarity drops. This</span>
+<span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a>finds real topic shifts instead of guessing by length.</span>
+<span id="cb3-167"><a href="#cb3-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a>**LLM-based.** Asks an LLM to rewrite the text as standalone</span>
+<span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a>propositions, one idea per line, and turns each into a chunk — high</span>
+<span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a>quality but expensive across a large corpus.</span>
+<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-172"><a href="#cb3-172" aria-hidden="true" tabindex="-1"></a>**Agentic.** An AI agent reads each document, decides what it is (code,</span>
+<span id="cb3-173"><a href="#cb3-173" aria-hidden="true" tabindex="-1"></a>contract, table), and picks the chunking method for that file instead</span>
+<span id="cb3-174"><a href="#cb3-174" aria-hidden="true" tabindex="-1"></a>of one rule for everything.</span>
+<span id="cb3-175"><a href="#cb3-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-176"><a href="#cb3-176" aria-hidden="true" tabindex="-1"></a>**Late chunking.** Runs the full document through an embedding model,</span>
+<span id="cb3-177"><a href="#cb3-177" aria-hidden="true" tabindex="-1"></a>then applies normal split boundaries and mean-pools within each boundary</span>
+<span id="cb3-178"><a href="#cb3-178" aria-hidden="true" tabindex="-1"></a>to create chunk embeddings.</span>
+<span id="cb3-179"><a href="#cb3-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-180"><a href="#cb3-180" aria-hidden="true" tabindex="-1"></a>**Hierarchical.** Breaks the document into layers — sections,</span>
+<span id="cb3-181"><a href="#cb3-181" aria-hidden="true" tabindex="-1"></a>paragraphs, then sentences — and indexes them with parent–child links</span>
+<span id="cb3-182"><a href="#cb3-182" aria-hidden="true" tabindex="-1"></a>so retrieval can zoom in or out.</span>
+<span id="cb3-183"><a href="#cb3-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-184"><a href="#cb3-184" aria-hidden="true" tabindex="-1"></a>::: {#nte-chunking-cursor .callout-note}</span>
+<span id="cb3-185"><a href="#cb3-185" aria-hidden="true" tabindex="-1"></a><span class="fu">## Customising chunking in Cursor and Claude Code</span></span>
+<span id="cb3-186"><a href="#cb3-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-187"><a href="#cb3-187" aria-hidden="true" tabindex="-1"></a>In the IDE, much “RAG” is **@-attached context**: you point the agent</span>
+<span id="cb3-188"><a href="#cb3-188" aria-hidden="true" tabindex="-1"></a>at files or folders instead of querying a separate vector store. The</span>
+<span id="cb3-189"><a href="#cb3-189" aria-hidden="true" tabindex="-1"></a>host still has to **fit** that material into the token budget, so you</span>
+<span id="cb3-190"><a href="#cb3-190" aria-hidden="true" tabindex="-1"></a>customise *how* the agent reads attached corpora:</span>
+<span id="cb3-191"><a href="#cb3-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-192"><a href="#cb3-192" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Name **document roles** (course theory, API spec, lab script) and</span>
+<span id="cb3-193"><a href="#cb3-193" aria-hidden="true" tabindex="-1"></a>  which paths are canonical.</span>
+<span id="cb3-194"><a href="#cb3-194" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Prefer **document-based** or **hierarchical** reading for structured</span>
+<span id="cb3-195"><a href="#cb3-195" aria-hidden="true" tabindex="-1"></a>  Markdown: headings first, then the paragraph that answers the question.</span>
+<span id="cb3-196"><a href="#cb3-196" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Reserve **fixed-size** or **recursive** splits for offline indexing</span>
+<span id="cb3-197"><a href="#cb3-197" aria-hidden="true" tabindex="-1"></a>  (PDF dumps, scraped HTML) in the Python labs.</span>
+<span id="cb3-198"><a href="#cb3-198" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>When attachments are huge, ask for a **narrower** <span class="in">`@`</span> scope before</span>
+<span id="cb3-199"><a href="#cb3-199" aria-hidden="true" tabindex="-1"></a>  the model guesses from a partial view.</span>
+<span id="cb3-200"><a href="#cb3-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-201"><a href="#cb3-201" aria-hidden="true" tabindex="-1"></a>**Skill or rule?** Use a **project rule** (<span class="in">`.cursor/rules/…`</span>) for</span>
+<span id="cb3-202"><a href="#cb3-202" aria-hidden="true" tabindex="-1"></a>stable defaults: where docs live, how to prioritise <span class="in">`@`</span> context, and</span>
+<span id="cb3-203"><a href="#cb3-203" aria-hidden="true" tabindex="-1"></a>when to request a smaller attachment. Rules stay short and apply whenever</span>
+<span id="cb3-204"><a href="#cb3-204" aria-hidden="true" tabindex="-1"></a>you work in the repo. Use a **project skill** (<span class="in">`.cursor/skills/…`</span>) when</span>
+<span id="cb3-205"><a href="#cb3-205" aria-hidden="true" tabindex="-1"></a>chunking is a **repeatable workflow** — choose a strategy per file type,</span>
+<span id="cb3-206"><a href="#cb3-206" aria-hidden="true" tabindex="-1"></a>run pre-processing scripts, rebuild embeddings, smoke-test retrieval.</span>
+<span id="cb3-207"><a href="#cb3-207" aria-hidden="true" tabindex="-1"></a>Skills suit multi-step procedures; rules suit everyday habits. For</span>
+<span id="cb3-208"><a href="#cb3-208" aria-hidden="true" tabindex="-1"></a>teaching with mostly <span class="in">`@`</span>-driven context, start with a **rule**; add a</span>
+<span id="cb3-209"><a href="#cb3-209" aria-hidden="true" tabindex="-1"></a>**skill** once you automate offline indexing outside the chat.</span>
+<span id="cb3-210"><a href="#cb3-210" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-211"><a href="#cb3-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-212"><a href="#cb3-212" aria-hidden="true" tabindex="-1"></a>RAG does not, by itself, let the model send an email or delete a</span>
+<span id="cb3-213"><a href="#cb3-213" aria-hidden="true" tabindex="-1"></a>file. It changes **what is in the prompt**. If the index is stale,</span>
+<span id="cb3-214"><a href="#cb3-214" aria-hidden="true" tabindex="-1"></a>the answer is stale. If retrieval misses the right passage, the</span>
+<span id="cb3-215"><a href="#cb3-215" aria-hidden="true" tabindex="-1"></a>model may still invent a fluent gap-filler — which is why citations</span>
+<span id="cb3-216"><a href="#cb3-216" aria-hidden="true" tabindex="-1"></a>and chunk inspection belong in any serious RAG lab.</span>
+<span id="cb3-217"><a href="#cb3-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-218"><a href="#cb3-218" aria-hidden="true" tabindex="-1"></a><span class="fu">## Agents: pursue a goal, not a single reply {#sec-agents}</span></span>
+<span id="cb3-219"><a href="#cb3-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-220"><a href="#cb3-220" aria-hidden="true" tabindex="-1"></a>An AI agent is kind of an AI system where the agent performs the</span>
+<span id="cb3-221"><a href="#cb3-221" aria-hidden="true" tabindex="-1"></a>task autonomously and takes the decisions. And then making sure</span>
+<span id="cb3-222"><a href="#cb3-222" aria-hidden="true" tabindex="-1"></a>everything is working fine, instead of a chatbot, which is really a</span>
+<span id="cb3-223"><a href="#cb3-223" aria-hidden="true" tabindex="-1"></a>request-response.</span>
+<span id="cb3-224"><a href="#cb3-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-225"><a href="#cb3-225" aria-hidden="true" tabindex="-1"></a>The right-hand column of @fig-mcp-rag-agents is a loop: **goal →</span>
+<span id="cb3-226"><a href="#cb3-226" aria-hidden="true" tabindex="-1"></a>plan → act → observe → re-plan**, until a stopping condition. The</span>
+<span id="cb3-227"><a href="#cb3-227" aria-hidden="true" tabindex="-1"></a>"act" step is tool use against APIs, files, apps, databases, or</span>
+<span id="cb3-228"><a href="#cb3-228" aria-hidden="true" tabindex="-1"></a>memory.</span>
+<span id="cb3-229"><a href="#cb3-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-230"><a href="#cb3-230" aria-hidden="true" tabindex="-1"></a>Hadley Wickham's one-line definition is enough for the R lab: an</span>
+<span id="cb3-231"><a href="#cb3-231" aria-hidden="true" tabindex="-1"></a>agent is a chatbot with at least one **read** tool and one **write**</span>
+<span id="cb3-232"><a href="#cb3-232" aria-hidden="true" tabindex="-1"></a>tool (<span class="co">[</span><span class="ot">A no bullshit guide to LLMs</span><span class="co">](https://tidydesign.substack.com/p/a-no-bullshit-guide-to-llms)</span>).</span>
+<span id="cb3-233"><a href="#cb3-233" aria-hidden="true" tabindex="-1"></a>Listing files then deleting CSVs is already an agent — and already a</span>
+<span id="cb3-234"><a href="#cb3-234" aria-hidden="true" tabindex="-1"></a>security problem. Treat "YOLO" file deletion as a teaching example,</span>
+<span id="cb3-235"><a href="#cb3-235" aria-hidden="true" tabindex="-1"></a>not a production pattern.</span>
+<span id="cb3-236"><a href="#cb3-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-239"><a href="#cb3-239" aria-hidden="true" tabindex="-1"></a><span class="in">```{mermaid}</span></span>
+<span id="cb3-240"><a href="#cb3-240" aria-hidden="true" tabindex="-1"></a>%%| label: fig-agent-loop</span>
+<span id="cb3-241"><a href="#cb3-241" aria-hidden="true" tabindex="-1"></a>%%| fig-cap: <span class="ot">"</span><span class="st">Agent control loop: choose an action, observe the environment, update the plan.</span><span class="ot">"</span></span>
+<span id="cb3-242"><a href="#cb3-242" aria-hidden="true" tabindex="-1"></a>%<span class="dt">%</span>{init: {<span class="ot">'</span><span class="ss">theme</span><span class="ot">'</span>: <span class="ot">'</span><span class="ss">sandstone</span><span class="ot">'</span>}}%%</span>
+<span id="cb3-243"><a href="#cb3-243" aria-hidden="true" tabindex="-1"></a>flowchart LR</span>
+<span id="cb3-244"><a href="#cb3-244" aria-hidden="true" tabindex="-1"></a>  G[<span class="ot">"</span><span class="st">Goal</span><span class="ot">"</span>] --&gt; P[<span class="ot">"</span><span class="st">Plan</span><span class="ot">"</span>]</span>
+<span id="cb3-245"><a href="#cb3-245" aria-hidden="true" tabindex="-1"></a>  P --&gt; A[<span class="ot">"</span><span class="st">Act with tools</span><span class="ot">"</span>]</span>
+<span id="cb3-246"><a href="#cb3-246" aria-hidden="true" tabindex="-1"></a>  A --&gt; O[<span class="ot">"</span><span class="st">Observe</span><span class="ot">"</span>]</span>
+<span id="cb3-247"><a href="#cb3-247" aria-hidden="true" tabindex="-1"></a>  O --&gt; R{<span class="ot">"</span><span class="st">Done?</span><span class="ot">"</span>}</span>
+<span id="cb3-248"><a href="#cb3-248" aria-hidden="true" tabindex="-1"></a>  R --&gt;|<span class="fu">no</span>| P</span>
+<span id="cb3-249"><a href="#cb3-249" aria-hidden="true" tabindex="-1"></a>  R --&gt;|yes| X[<span class="ot">"</span><span class="st">Result</span><span class="ot">"</span>]</span>
+<span id="cb3-250"><a href="#cb3-250" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-251"><a href="#cb3-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-252"><a href="#cb3-252" aria-hidden="true" tabindex="-1"></a><span class="fu">### How to choose {#sec-choose}</span></span>
+<span id="cb3-253"><a href="#cb3-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-254"><a href="#cb3-254" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Need <span class="pp">|</span> Pattern <span class="pp">|</span></span>
+<span id="cb3-255"><a href="#cb3-255" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|---------|</span></span>
+<span id="cb3-256"><a href="#cb3-256" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> The answer lives in *your* documents <span class="pp">|</span> RAG <span class="pp">|</span></span>
+<span id="cb3-257"><a href="#cb3-257" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> The model must call *many* existing apps <span class="pp">|</span> MCP (or equivalent tool gateway) <span class="pp">|</span></span>
+<span id="cb3-258"><a href="#cb3-258" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> The task needs several steps and checks <span class="pp">|</span> Agent loop <span class="pp">|</span></span>
+<span id="cb3-259"><a href="#cb3-259" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> One shot: classify, extract, rewrite <span class="pp">|</span> Plain chat (maybe structured output) <span class="pp">|</span></span>
+<span id="cb3-260"><a href="#cb3-260" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-261"><a href="#cb3-261" aria-hidden="true" tabindex="-1"></a>Compose rather than pick a camp. A coding agent in Cursor is an</span>
+<span id="cb3-262"><a href="#cb3-262" aria-hidden="true" tabindex="-1"></a>agent host that speaks MCP to servers; it may also RAG over the</span>
+<span id="cb3-263"><a href="#cb3-263" aria-hidden="true" tabindex="-1"></a>repository. A RAG chatbot with no tools is still just</span>
+<span id="cb3-264"><a href="#cb3-264" aria-hidden="true" tabindex="-1"></a>request–response.</span>
+<span id="cb3-265"><a href="#cb3-265" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-266"><a href="#cb3-266" aria-hidden="true" tabindex="-1"></a>The Python chapters implement a **tool** and an **MCP server**. The</span>
+<span id="cb3-267"><a href="#cb3-267" aria-hidden="true" tabindex="-1"></a>R chapter implements the same ideas inside <span class="in">`ellmer`</span>.</span>
+<span id="cb3-268"><a href="#cb3-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-269"><a href="#cb3-269" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-270"><a href="#cb3-270" aria-hidden="true" tabindex="-1"></a><span class="fu"># Perspectives {.appendix .unnumbered}</span></span>
+<span id="cb3-271"><a href="#cb3-271" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-272"><a href="#cb3-272" aria-hidden="true" tabindex="-1"></a><span class="fu">## Deep literature review research with agents {.appendix .unnumbered}</span></span>
+<span id="cb3-273"><a href="#cb3-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-274"><a href="#cb3-274" aria-hidden="true" tabindex="-1"></a>@fig-deep-research (ByteByteGo) is the same path as the list: plan</span>
+<span id="cb3-275"><a href="#cb3-275" aria-hidden="true" tabindex="-1"></a>the question, hand pieces to sub-agents, then synthesise and cite.</span>
+<span id="cb3-276"><a href="#cb3-276" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-277"><a href="#cb3-277" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![How an LLM uses sub-agents for deep research: plan, tool calls in a sandbox, then a synthesiser and a citation agent (ByteByteGo).](../figures/deep-research-agents.jpg)</span><span class="ot">{#fig-deep-research}</span><span class="co">](https://blog.bytebytego.com/)</span></span>
+<span id="cb3-278"><a href="#cb3-278" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-279"><a href="#cb3-279" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Understand the question and make a plan.** It starts with the</span>
+<span id="cb3-280"><a href="#cb3-280" aria-hidden="true" tabindex="-1"></a>   query, for example "Analyse the competitive landscape of AI</span>
+<span id="cb3-281"><a href="#cb3-281" aria-hidden="true" tabindex="-1"></a>   agents in 2026." The system does not dive in blindly. It may</span>
+<span id="cb3-282"><a href="#cb3-282" aria-hidden="true" tabindex="-1"></a>   ask clarifying questions, then generate a plan and break the</span>
+<span id="cb3-283"><a href="#cb3-283" aria-hidden="true" tabindex="-1"></a>   question into smaller tasks.</span>
+<span id="cb3-284"><a href="#cb3-284" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Sub-agents do the work.** Each task goes to a sub-agent with</span>
+<span id="cb3-285"><a href="#cb3-285" aria-hidden="true" tabindex="-1"></a>   one job. One of them might be asked for the latest Nvidia</span>
+<span id="cb3-286"><a href="#cb3-286" aria-hidden="true" tabindex="-1"></a>   earnings. It chooses tools: search the web, open a page, or</span>
+<span id="cb3-287"><a href="#cb3-287" aria-hidden="true" tabindex="-1"></a>   run code on the data. The calls go through a secure layer of</span>
+<span id="cb3-288"><a href="#cb3-288" aria-hidden="true" tabindex="-1"></a>   APIs and services.</span>
+<span id="cb3-289"><a href="#cb3-289" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Put it together.** A synthesiser agent aggregates the</span>
+<span id="cb3-290"><a href="#cb3-290" aria-hidden="true" tabindex="-1"></a>   results, names the themes, plans an outline, and drops</span>
+<span id="cb3-291"><a href="#cb3-291" aria-hidden="true" tabindex="-1"></a>   duplicate material. A citation agent links each claim to its</span>
+<span id="cb3-292"><a href="#cb3-292" aria-hidden="true" tabindex="-1"></a>   source and formats the reference. The result is a cited final</span>
+<span id="cb3-293"><a href="#cb3-293" aria-hidden="true" tabindex="-1"></a>   output.</span>
+<span id="cb3-294"><a href="#cb3-294" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-295"><a href="#cb3-295" aria-hidden="true" tabindex="-1"></a><span class="fu">## Guardrails for agents {.appendix .unnumbered}</span></span>
+<span id="cb3-296"><a href="#cb3-296" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-297"><a href="#cb3-297" aria-hidden="true" tabindex="-1"></a>@fig-guardrails (ByteByteGo) is the production path those five</span>
+<span id="cb3-298"><a href="#cb3-298" aria-hidden="true" tabindex="-1"></a>checks sit on: reject at the gateway, fall back on unsafe input,</span>
+<span id="cb3-299"><a href="#cb3-299" aria-hidden="true" tabindex="-1"></a>block an unauthorised tool, and send a high-risk action to a</span>
+<span id="cb3-300"><a href="#cb3-300" aria-hidden="true" tabindex="-1"></a>person.</span>
+<span id="cb3-301"><a href="#cb3-301" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-302"><a href="#cb3-302" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![Twelve production guardrails around an agent loop, from authentication to output checks, with audit logs (ByteByteGo).](../figures/guardrail-agent.jpg)</span><span class="ot">{#fig-guardrails}</span><span class="co">](https://blog.bytebytego.com/)</span></span>
+<span id="cb3-303"><a href="#cb3-303" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-304"><a href="#cb3-304" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Input screening.** Every user request is scanned for prompt</span>
+<span id="cb3-305"><a href="#cb3-305" aria-hidden="true" tabindex="-1"></a>  injection, sensitive data, and off-scope topics before the model</span>
+<span id="cb3-306"><a href="#cb3-306" aria-hidden="true" tabindex="-1"></a>  sees it. Unsafe inputs return a fallback message.</span>
+<span id="cb3-307"><a href="#cb3-307" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Context verification.** Retrieved passages are checked for</span>
+<span id="cb3-308"><a href="#cb3-308" aria-hidden="true" tabindex="-1"></a>  relevance, and the text passed into the prompt is sanitised, so</span>
+<span id="cb3-309"><a href="#cb3-309" aria-hidden="true" tabindex="-1"></a>  a retrieved page cannot rewrite the instructions.</span>
+<span id="cb3-310"><a href="#cb3-310" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Response generation.** The LLM reasons only over verified</span>
+<span id="cb3-311"><a href="#cb3-311" aria-hidden="true" tabindex="-1"></a>  context.</span>
+<span id="cb3-312"><a href="#cb3-312" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Output validation.** Every response is checked for</span>
+<span id="cb3-313"><a href="#cb3-313" aria-hidden="true" tabindex="-1"></a>  groundedness, format, and safety before it leaves the system.</span>
+<span id="cb3-314"><a href="#cb3-314" aria-hidden="true" tabindex="-1"></a>  Failures trigger up to two retries, then a safe fallback.</span>
+<span id="cb3-315"><a href="#cb3-315" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Operational controls.** A final layer enforces limits, logs</span>
+<span id="cb3-316"><a href="#cb3-316" aria-hidden="true" tabindex="-1"></a>  every call, and routes low-confidence or high-risk actions to</span>
+<span id="cb3-317"><a href="#cb3-317" aria-hidden="true" tabindex="-1"></a>  humans.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p><a href="https://www.linkedin.com/in/bastien-chassagnol-677b67140/">Bastien Chassagnol on LinkedIn</a></p>
+</div>   
     <div class="nav-footer-center">
 <p>Course notes built with <a href="https://quarto.org/">Quarto</a>. Architecture inspired by <a href="https://github.com/BAUDOTlab/teaching_material">BAUDOTlab/teaching_material</a>.</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/bastienchassagnol/Rag-llm-playground/edit/main/theory/tools-vs-agents.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/bastienchassagnol/Rag-llm-playground/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/bastienchassagnol/Rag-llm-playground/blob/main/theory/tools-vs-agents.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/bastienchassagnol/industrialise-bioinformatic-applications/edit/main/theory/tools-vs-agents.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/bastienchassagnol/industrialise-bioinformatic-applications/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/bastienchassagnol/industrialise-bioinformatic-applications/blob/main/theory/tools-vs-agents.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
