@@ -51,7 +51,7 @@ if __name__ == "__main__":
 - Not a full agent: the **host** decides the loop; this process only answers tool calls.
 - Not a replacement for the Anthropic/OpenAI SDK lab. MCP shines when **several apps** must share the same tools without each notebook reimplementing GitHub, Slack, or Gmail.
 
-Next: the same mental model in R with `ellmer` ([LLM integration](../R/llm-integration.llms.md)).
+Next: the same mental model in R with `ellmer` ([LLM integration](../R/llm-integration.qmd)).
 
 ## Reuse
 

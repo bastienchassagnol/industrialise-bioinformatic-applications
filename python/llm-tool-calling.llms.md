@@ -109,7 +109,7 @@ print(chat_with_tools("What day is it today?"))
 print(chat_with_tools("What is 384729 * 918273?"))
 ```
 
-Compare with [R: LLM integration](../R/llm-integration.llms.md): same round trip, different SDK. The comparison chapter ([R versus Python](../R/r-vs-python.llms.md)) lists when you might wrap this loop in LangChain, or skip it and speak MCP instead.
+Compare with [R: LLM integration](../R/llm-integration.qmd): same round trip, different SDK. The comparison chapter ([R versus Python](../R/r-vs-python.llms.md)) lists when you might wrap this loop in LangChain, or skip it and speak MCP instead.
 
 ## Reuse
 

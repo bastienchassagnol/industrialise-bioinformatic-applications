@@ -21,7 +21,7 @@ Text is chopped into **tokens** (sub-word pieces). Context windows are measured 
 Practical habits:
 
 - Put stable instructions in a **system prompt** (tone, role, output schema). Put the variable task in the user turn.
-- Prefer structured outputs (JSON / a typed schema) when you will parse the reply in code. See the R lab in [LLM integration](../R/llm-integration.llms.md).
+- Prefer structured outputs (JSON / a typed schema) when you will parse the reply in code. See the R lab in [LLM integration](../R/llm-integration.qmd).
 - Treat **cost** as tokens in plus tokens out. A five-dollar API credit is enough for a first course lab; it is not enough for an unbounded agent loop.
 
 ## 3 Training versus inference
