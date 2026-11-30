@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg1"
+   width="505.59601"
+   height="147.60133"
+   viewBox="0 0 505.59601 147.60133"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="g1">
+    <path
+       id="path1"
+       d="M 51.43703,23.4446 H -51.43703 c -1.65071,0 -2.98883,-1.33814 -2.98883,-2.98884 v -40.91152 c 0,-1.6507 1.33812,-2.98884 2.98883,-2.98884 H 51.43703 c 1.65071,0 2.98883,1.33814 2.98883,2.98884 v 40.91152 c 0,1.6507 -1.33812,2.98884 -2.98883,2.98884 z"
+       style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:#003660;stroke-width:0.89664;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+       transform="matrix(1.3333333,0,0,-1.3333333,83.792,44.012)" />
+    <text
+       id="text1"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,47.412,31.162667)"><tspan
+         id="tspan1"
+         style="font-variant:normal;font-weight:700;font-size:9.96264px;font-family:'Noto Sans';writing-mode:lr-tb;fill:#003660;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 0 0 0 3.317559"
+         y="0">Modelhint</tspan></text>
+    <text
+       id="text2"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,35.005333,50.882667)"><tspan
+         id="tspan2"
+         style="font-variant:normal;font-weight:normal;font-size:9.96264px;font-family:'Noto Sans';writing-mode:lr-tb;fill:#003660;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 0 0 -0.1992528 0 3.317559"
+         y="0">sharedcaveats,</tspan></text>
+    <text
+       id="text3"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,40.950667,66.822667)"><tspan
+         id="tspan3"
+         style="font-variant:normal;font-weight:normal;font-size:9.96264px;font-family:'Noto Sans';writing-mode:lr-tb;fill:#003660;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 0 0 3.317559"
+         y="0">nameclashes</tspan></text>
+    <path
+       id="path3"
+       d="M 178.19348,23.26527 H 75.31941 c -1.65071,0 -2.98883,-1.33813 -2.98883,-2.98883 v -40.55288 c 0,-1.6507 1.33812,-2.98883 2.98883,-2.98883 h 102.87407 c 1.65072,0 2.98883,1.33813 2.98883,2.98883 v 40.55288 c 0,1.6507 -1.33811,2.98883 -2.98883,2.98883 z"
+       style="fill:#d2e3f3;fill-opacity:1;fill-rule:nonzero;stroke:#047c90;stroke-width:0.89664;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+       transform="matrix(1.3333333,0,0,-1.3333333,83.792,44.012)" />
+    <text
+       id="text4"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,230.44133,30.924)"><tspan
+         id="tspan4"
+         style="font-variant:normal;font-weight:700;font-size:9.96264px;font-family:'Noto Sans';writing-mode:lr-tb;fill:#003660;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 0 0 -0.1992528"
+         y="0">Source</tspan></text>
+    <text
+       id="text5"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,225.43867,50.644)"><tspan
+         id="tspan5"
+         style="font-variant:normal;font-weight:normal;font-size:9.96264px;font-family:'Noto Sans';writing-mode:lr-tb;fill:#003660;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 0 0 0 3.317559"
+         y="0">paperor</tspan></text>
+    <text
+       id="text6"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,198.05467,66.584)"><tspan
+         id="tspan6"
+         style="font-variant:normal;font-weight:normal;font-size:9.96264px;font-family:'Noto Sans';writing-mode:lr-tb;fill:#003660;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 0 -0.1992528 0 0 0 3.317559"
+         y="0">curateddatabase</tspan></text>
+    <path
+       id="path6"
+       d="M 304.94994,24.5903 H 202.07587 c -1.65071,0 -2.98883,-1.33812 -2.98883,-2.98883 v -43.20294 c 0,-1.65071 1.33812,-2.98883 2.98883,-2.98883 h 102.87407 c 1.65069,0 2.98883,1.33812 2.98883,2.98883 v 43.20294 c 0,1.65071 -1.33814,2.98883 -2.98883,2.98883 z"
+       style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:#003660;stroke-width:0.89664;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+       transform="matrix(1.3333333,0,0,-1.3333333,83.792,44.012)" />
+    <text
+       id="text7"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,402.988,29.636)"><tspan
+         id="tspan7"
+         style="font-variant:normal;font-weight:700;font-size:9.96264px;font-family:'Noto Sans';writing-mode:lr-tb;fill:#003660;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         y="0">Claim</tspan></text>
+    <text
+       id="text8"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,378.456,49.354667)"><tspan
+         id="tspan8"
+         style="font-variant:normal;font-weight:normal;font-size:9.96264px;font-family:'Noto Sans';writing-mode:lr-tb;fill:#003660;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 0 0 3.317559 0 0 0 3.317559"
+         y="0">onlywhatthe</tspan></text>
+    <text
+       id="text9"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,370.94667,65.296)"><tspan
+         id="tspan9"
+         style="font-variant:normal;font-weight:normal;font-size:9.96264px;font-family:'Noto Sans';writing-mode:lr-tb;fill:#003660;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 0 0 -0.1992528 0 3.317559"
+         y="0">sourcesupports</tspan></text>
+    <path
+       id="path9"
+       d="M 54.87418,0 H 67.65916"
+       style="fill:none;stroke:#047c90;stroke-width:0.89664;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+       transform="matrix(1.3333333,0,0,-1.3333333,83.792,44.012)" />
+    <path
+       id="path10"
+       d="M 5.52641,0 1.44778,1.54417 2.80428,0 1.44778,-1.54417 Z"
+       style="fill:#047c90;fill-opacity:1;fill-rule:nonzero;stroke:#047c90;stroke-width:0.89664;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+       transform="matrix(1.3333333,0,0,-1.3333333,170.56405,44.012)" />
+    <path
+       id="path11"
+       d="m 181.63063,0 h 12.78499"
+       style="fill:none;stroke:#047c90;stroke-width:0.89664;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+       transform="matrix(1.3333333,0,0,-1.3333333,83.792,44.012)" />
+    <path
+       id="path12"
+       d="M 5.52641,0 1.44778,1.54417 2.80428,0 1.44778,-1.54417 Z"
+       style="fill:#047c90;fill-opacity:1;fill-rule:nonzero;stroke:#047c90;stroke-width:0.89664;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+       transform="matrix(1.3333333,0,0,-1.3333333,339.57267,44.012)" />
+    <path
+       id="path13"
+       d="M 229.21776,-46.83936 H 24.29512 c -1.6507,0 -2.98883,-1.33811 -2.98883,-2.98883 v -16.45765 c 0,-1.65071 1.33813,-2.98883 2.98883,-2.98883 h 204.92264 c 1.65071,0 2.98883,1.33812 2.98883,2.98883 v 16.45765 c 0,1.65072 -1.33812,2.98883 -2.98883,2.98883 z"
+       style="fill:#f9e8e6;fill-opacity:1;fill-rule:nonzero;stroke:#df8073;stroke-width:0.89664;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+       transform="matrix(1.3333333,0,0,-1.3333333,83.792,44.012)" />
+    <text
+       id="text13"
+       xml:space="preserve"
+       transform="matrix(1.3333333,0,0,1.3333333,135.97067,124.87333)"><tspan
+         id="tspan13"
+         style="font-variant:normal;font-weight:normal;font-size:9.96264px;font-family:'Noto Sans';writing-mode:lr-tb;fill:#003660;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         x="0"
+         dx="0 0 0 3.317559 0 0 0 0 0 -0.28891656 3.3075964 0 0 0 0 0 3.317559 0 3.3275218 0 0 3.317559 3.317559 0 0 0 -0.18929017"
+         y="0">Themodel’smemoryisnotasource.</tspan></text>
+  </g>
+</svg>

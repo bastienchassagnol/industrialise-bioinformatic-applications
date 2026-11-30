@@ -1,0 +1,18 @@
+% PaperOrchestra stages, then a human gate. Arrows are document flow.
+\documentclass[border=8pt]{standalone}
+\input{tikz-setup.tex}
+\begin{document}
+\begin{tikzpicture}[node distance=4mm]
+  \node[box, text width=22mm] (a) {Outline};
+  \node[box, text width=22mm, right=of a] (b) {Literature};
+  \node[box, text width=22mm, right=of b] (c) {Sections};
+  \node[box, text width=22mm, right=of c] (d) {Refine};
+  \node[box, text width=22mm, right=of d] (e) {Compile};
+  \node[tealbox, text width=28mm, right=8mm of e] (h) {\textbf{You}\\[1mm] merge and\\ check cites};
+  \draw[arr] (a) -- (b);
+  \draw[arr] (b) -- (c);
+  \draw[arr] (c) -- (d);
+  \draw[arr] (d) -- (e);
+  \draw[arr] (e) -- (h);
+\end{tikzpicture}
+\end{document}

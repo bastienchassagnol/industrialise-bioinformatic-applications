@@ -1,0 +1,29 @@
+## Rules and skills load for a reason
+
+::::: {.columns}
+::: {.column width="50%"}
+[![](images/rules-map.svg){width=100% fig-alt="Map of the agent rules, grouped by when they load."}](images/rules-map.svg)
+:::
+::: {.column width="50%"}
+[![](images/skills-map.svg){width=100% fig-alt="Map of the agent skills and their reference files."}](images/skills-map.svg)
+:::
+:::::
+
+Click a map to enlarge it. Writing, figures, statistics, citations, and ponytail are the rules that change an answer.
+
+::: {.notes}
+The two SVGs are copies of the ubuntu-genesis bundle maps, drawn in TikZ. Always-on rules include scope, scientific writing, figures, code intelligence, and the token budget. File-triggered rules include the R and Python styles, package checks, visualisation, bibliography, and ponytail. Skills are the longer procedures: reveal.js, deslop, paper-orchestra, graphify, and the visualisation gallery. agent-sync copies this bundle to the home directories and to the cluster account.
+:::
+
+## The model sits inside a loop you already run
+
+::: incremental
+- Plan mode for a large change. A skill for the kind of task
+- `testthat` for package behaviour. One check for new logic
+- GitHub Actions publishes this site, and runs the package checks elsewhere
+- Layout: `R/`, `tests/testthat/`, `vignettes/`. `data/raw/` is not edited
+:::
+
+::: {.notes}
+This slide is practice, not a paper. Plan mode is how a large edit is specified before files change. Skills hold the procedures that would not fit in a rule. testthat is the regression suite. The repository layout is the template a new project starts from, so the model is not inventing a second structure. agent-sync is what makes the laptop and the cluster read the same rules.
+:::

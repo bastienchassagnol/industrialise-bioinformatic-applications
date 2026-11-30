@@ -26,6 +26,7 @@ project:
     - reproducibility/kubernetes.qmd
     - reproducibility/github-actions.qmd
     - reproducibility/nextflow-snakemake.qmd
+    - slides/ai-assisted-research/index.qmd
 
 # =========================
 # Website metadata and nav
@@ -94,6 +95,8 @@ website:
           - R/r-vs-python.qmd
       - text: "Prompts"
         href: prompts/index.qmd
+      - text: "Talk"
+        href: slides/ai-assisted-research/index.qmd
       - text: "Reproducibility"
         menu:
           - reproducibility/index.qmd

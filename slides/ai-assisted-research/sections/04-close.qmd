@@ -1,0 +1,54 @@
+## Dropping outliers to clarify a trend is {.quiz-question}
+
+- Fine, if the caption mentions the model
+- [Forbidden. It changes the display of the data]{.correct}
+- Allowed on a slide, and banned only in the paper
+- Useful, because outliers are usually errors
+
+## A paper test is {.quiz-question}
+
+- A test copied from a PDF
+- A `testthat` snapshot of a plot
+- [A test that passes because the inputs, or the test, were invented to fit]{.correct}
+- A test written before the implementation
+
+## Unpublished results in a public chatbot need {.quiz-question}
+
+- Nothing, if you delete the chat afterwards
+- [Permission from the collaborators first]{.correct}
+- A local model, with no permission
+- A synthetic table, with no further check
+
+## Near the context limit, you should {.quiz-question}
+
+- Paste the whole repository again
+- Ask for a broader refactor in the same thread
+- [Compact, or restart from the spec, and keep the problem list]{.correct}
+- Trust the model's summary of its own context
+
+## Use the time on the hard reading
+
+::::: {.columns}
+::: {.column width="42%"}
+![](images/fig-human-remains.jpg){width=100% fig-alt="Generated Excalidraw-style sketch. A person reads a book and marks the page. A smaller robot waits, holding a sheet labelled diff."}
+
+[Generated sketch.]{.credit}
+:::
+::: {.column width="58%"}
+This is a position, not a result.
+
+- Do not produce more papers, and do not treat speed as the aim
+- Bridge a gap between fields. Read the theoretical book
+- Keep a paper-side review of the code and of the simulation choices
+- The setup does not replace the scientist
+:::
+:::::
+
+::: {.notes}
+The closing slide is the speaker's view of what the tools are for. The four claims are not attributed to Auslander, Bridgeford, or Song. The picture is a generated illustration of that division of labour.
+:::
+
+## References {.smaller}
+
+::: {#refs}
+:::

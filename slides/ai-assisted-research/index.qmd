@@ -1,0 +1,71 @@
+---
+title: "AI-assisted research and coding"
+subtitle: "Where the human stays responsible"
+author: "Bastien Chassagnol"
+date: "2026-11-30"
+lang: en-GB
+toc: false
+number-sections: false
+slide-level: 2
+bibliography: references.bib
+citeproc: true
+title-slide-attributes:
+  data-background-color: "#003660"
+format:
+  revealjs:
+    theme: [default, styles.scss]
+    slide-number: true
+    embed-resources: true
+    transition: fade
+    lightbox: true
+    preview-links: true
+    code-overflow: wrap
+    fig-align: center
+    auto-stretch: false
+    chalkboard: false
+    quiz:
+      checkKey: "c"
+      resetKey: "q"
+      shuffleOptions: true
+      defaultCorrect: "Correct."
+      defaultIncorrect: "Not quite. Try again."
+      includeScore: true
+    footer: "AI-assisted research and coding"
+revealjs-plugins:
+  - quiz
+---
+
+## Four stops, then four questions
+
+::: incremental
+1. Research: what a model may not decide
+2. Coding: spec, context, tests, small edits
+3. How this repository wires the model
+4. Quiz, then what I want the time for
+:::
+
+[Journal club on Auslander (2026) and Bridgeford et al. (2026).]{.credit}
+
+# Research {background-color="#003660" .light-section}
+
+Assistance is allowed. Delegation of the claim is not.
+
+{{< include sections/01-research.qmd >}}
+
+# Coding {background-color="#003660" .light-section}
+
+Prepare, then loop, then write the code down.
+
+{{< include sections/02-coding.qmd >}}
+
+# This setup {background-color="#003660" .light-section}
+
+Rules, skills, tests, and a pinned environment.
+
+{{< include sections/03-setup.qmd >}}
+
+# Quiz {background-color="#003660" .light-section}
+
+Press `c` to check. Press `q` to reset.
+
+{{< include sections/04-close.qmd >}}

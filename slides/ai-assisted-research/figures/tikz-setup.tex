@@ -1,0 +1,31 @@
+% Shared by the standalone figures in this folder. Not a document.
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{ai-slides}{Use LuaLaTeX}{}
+\fi
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmathfont{STIX Two Math}
+\setmainfont{Noto Sans}[Ligatures=CommonOff]
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,calc,arrows.meta,backgrounds}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+\definecolor{ink}{HTML}{003660}
+\definecolor{teal}{HTML}{047C90}
+\definecolor{peach}{HTML}{DF8073}
+\definecolor{paper}{HTML}{F7F7F7}
+\definecolor{baby}{HTML}{D2E3F3}
+
+\tikzset{
+  every node/.style={text=ink, font=\normalsize},
+  box/.style={draw=ink, line width=0.9pt, rounded corners=3pt,
+    fill=white, align=center, inner sep=2.2mm, text width=34mm},
+  tealbox/.style={box, draw=teal, fill=baby},
+  warnbox/.style={box, draw=peach, fill=peach!18},
+  arr/.style={-{Stealth[length=2.4mm]}, line width=0.9pt, draw=teal},
+  tag/.style={font=\small, align=center, text width=38mm}
+}

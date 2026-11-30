@@ -1,0 +1,16 @@
+% Order of care for a statistical analysis. Arrows are sequence.
+\documentclass[border=8pt]{standalone}
+\input{tikz-setup.tex}
+\begin{document}
+\begin{tikzpicture}[node distance=7mm]
+  \node[tealbox, text width=32mm] (model) {\textbf{1. Model}\\[1mm]
+    assumptions\\ and mechanism};
+  \node[box, right=of model, text width=32mm] (sens) {\textbf{2. Sensitivity}\\[1mm]
+    planned\\ perturbations};
+  \node[box, right=of sens, text width=36mm] (inf) {\textbf{3. Inference}\\[1mm]
+    coverage and\\ boundary cases};
+  \draw[arr] (model) -- (sens);
+  \draw[arr] (sens) -- (inf);
+  \node[warnbox, below=8mm of sens, text width=78mm] {The test is chosen here, before any look at the outcome.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,14 @@
+% Assistance versus delegation. Arrows are the contrast, not a causal claim.
+\documentclass[border=8pt]{standalone}
+\input{tikz-setup.tex}
+\begin{document}
+\begin{tikzpicture}[node distance=8mm]
+  \node[warnbox] (lab) {\textbf{Wet lab}\\[1mm]
+    An AI image of a gel\\ is treated as fraud};
+  \node[tealbox, right=22mm of lab] (comp) {\textbf{Computation}\\[1mm]
+    AI-written analysis\\ can be the paper};
+  \draw[arr] (lab) -- (comp);
+  \node[tag, below=8mm of $(lab.south)!0.5!(comp.south)$, text width=92mm]
+    {Write the boundary down before the prompt.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,111 @@
+## Code can be the paper, so write the boundary first
+
+![](figures/fig-grey-zone.svg){width=78% fig-alt="Two boxes. A wet-lab AI image of a gel is treated as fraud. An AI-written computational analysis can be the paper. Caption: write the boundary down before the prompt."}
+
+::: incremental
+- @auslanderTenSimpleRules2026: the output can be the analysis itself
+- A gel image and a script are not the same kind of object
+:::
+
+::: {.notes}
+Auslander argues that computational biology has a grey zone experimental fields do not. An AI microscopy image is widely rejected. AI-written code, an analysis, or a figure script can be a legitimate part of the paper. The practical response is an explicit boundary, written before the session, between assistance and delegation.
+:::
+
+## Plots come from a script, not from a prompt
+
+::::: {.columns}
+::: {.column width="48%"}
+![](images/fig-code-not-pixels.jpg){width=100% fig-alt="Generated Excalidraw-style sketch. A sticky note reading smooth the trend is crossed out. A hand-drawn script window points at five dots. Not a data figure."}
+
+[Generated sketch. Not a result.]{.credit}
+:::
+::: {.column width="52%"}
+Forbidden prompts [@auslanderTenSimpleRules2026]:
+
+- make the curves look more different
+- drop outliers to clarify the trend
+- smooth, rescale, or recolour to persuade
+
+Allowed: debug the plot code. Rebuild a schematic in TikZ or SVG.
+:::
+:::::
+
+::: {.notes}
+Rule 1 forbids generative edits of primary data and of publication figures, including prompts that only look cosmetic: rescaling, recolouring, changing a normalisation, or combining samples to emphasise a pattern. The journal-club practice is to regenerate a summary as editable TikZ or SVG. A logo is a fair generative use. The picture on this slide is a generated illustration of that ban, not a data display.
+:::
+
+## Choose the test before you look
+
+![](figures/fig-stat-care.svg){width=92% fig-alt="Three steps in order: generative model and its assumptions, planned sensitivity, then inference with coverage and boundary cases. A note says the test is chosen before looking at the outcome."}
+
+- No p-value, interval, or coefficient from the chat [@auslanderTenSimpleRules2026]
+- Check a derivative with `numDeriv` or SymPy, not with the model's say-so
+
+::: {.notes}
+Rule 2 allows a model to explain a method and to suggest a strategy, which the researcher then checks against a textbook or a package manual. Letting it pick the test lowers the cost of trying transformations, outcomes, and outlier rules until something is significant. The journal-club order is the generative model and its assumptions first, then a planned sensitivity analysis, then inference: Wald, Rao, and a generalised chi-squared interval, with numerical coverage and the boundary cases. That order is a working practice, not a sentence in Auslander.
+:::
+
+## A hint is not a citation
+
+![](figures/fig-literature.svg){width=88% fig-alt="Flow from a model hint, to a paper or curated database, to a claim limited to what that source supports. A note says the model's memory is not a source."}
+
+- Use the model to line up methods, shared caveats, and name clashes
+- Biological claims are checked in the papers and the databases [@auslanderTenSimpleRules2026]
+
+::: {.notes}
+Rule 7 allows pattern-finding on de-identified public data, and help with aliases. It forbids treating those suggestions as evidence, and it forbids quantitative output during that exploration. The journal club uses the same pass to compare a new tool with what already exists, including the shared caveats, and then to benchmark. The comparison is written from the sources, not from the chat.
+:::
+
+## An exploration branch is not a release
+
+::::: {.columns}
+::: {.column width="46%"}
+![](images/fig-explore-release.jpg){width=100% fig-alt="Generated Excalidraw-style sketch. A tangled Explore box with discarded notes points to a Release box listing a git tag, tests, and CI."}
+
+[Generated sketch.]{.credit}
+:::
+::: {.column width="54%"}
+- Explore several designs. Freeze one.
+- The release has git, tests, pre-commit, and CI
+- You can rebuild the algorithm without the model [@auslanderTenSimpleRules2026]
+:::
+:::::
+
+::: {.notes}
+Rules 3 and 4: speed is acceptable when the researcher could have derived the core logic, and when every line that carries a conclusion has been checked. Vibe coding, accepting a script because the plot looks right, is rejected. The journal club softens one point: memorising syntax is not the bar. Understanding every claim is. Earlier tools were already unreproducible. The split is exploration versus a tagged release.
+:::
+
+## Identifiable data stays off a public model
+
+::: {.cards}
+::: {.card}
+**Protect**
+No raw sequence, clinical record, or identifiable table in a public model.
+:::
+::: {.card}
+**Obtain permission**
+Unpublished results, code, and ideas need the collaborators' authorisation.
+:::
+::: {.card}
+**Use responsibly**
+Low-risk tasks only. Treat every input as persistent.
+:::
+:::
+
+Journal club: a proper synthetic set, or a local model. Not a pasted extract. [@auslanderTenSimpleRules2026]
+
+::: {.notes}
+Rule 8's three labels are quoted in shortened form. The paper's point is that a privacy setting in the product does not make the input ephemeral. The journal-club alternatives are synthetic data from a serious anonymisation procedure, or a model that runs locally. "Proper" is doing the work there: a naive shuffle is not anonymisation.
+:::
+
+## A writing agent drafts. You still sign the claims
+
+![](figures/fig-orchestra.svg){width=96% fig-alt="Five boxes in a row, Outline, Literature, Sections, Refine, Compile, then a highlighted box: you merge and check the citations."}
+
+- @songPaperOrchestra2026 drafts `.tex` from notes, a log, a template, and the venue rules
+- That paper also generates figures. Here that step stays off
+- Consistency help comes after your own read [@auslanderTenSimpleRules2026]
+
+::: {.notes}
+PaperOrchestra is a multi-agent LaTeX writer. Its paper describes generated plots and conceptual diagrams as part of the system. The local skill refuses that step and takes figures from the project, then asks for a human merge and a citation check. Auslander rule 10: use a model for inconsistencies between text, supplement, figures, and code only after human review, and verify each suggested edit. Rule 9: agent diffs can be large, can reuse licensed code, and do not move the judgement off the scientist.
+:::

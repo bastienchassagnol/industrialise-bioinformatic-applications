@@ -1,0 +1,18 @@
+% Simulation spec written before code. Arrows mean "recorded in the spec".
+\documentclass[border=8pt]{standalone}
+\input{tikz-setup.tex}
+\begin{document}
+\begin{tikzpicture}[node distance=5mm]
+  \node[tealbox, text width=36mm] (spec) {\textbf{Spec}\\[1mm] before any code};
+  \node[box, text width=28mm, above left=8mm and 2mm of spec] (inn) {Inputs};
+  \node[box, text width=28mm, above right=8mm and 2mm of spec] (out) {Outputs};
+  \node[box, text width=28mm, left=8mm of spec] (fig) {Figures};
+  \node[box, text width=28mm, right=8mm of spec] (chk) {Checkpoints};
+  \node[warnbox, text width=42mm, below=8mm of spec] (thy) {Expected theoretical result};
+  \draw[arr] (inn) -- (spec);
+  \draw[arr] (out) -- (spec);
+  \draw[arr] (fig) -- (spec);
+  \draw[arr] (chk) -- (spec);
+  \draw[arr] (thy) -- (spec);
+\end{tikzpicture}
+\end{document}

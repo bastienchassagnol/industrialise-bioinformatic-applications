@@ -1,0 +1,16 @@
+% Literature check. Arrows are the required path of a claim.
+\documentclass[border=8pt]{standalone}
+\input{tikz-setup.tex}
+\begin{document}
+\begin{tikzpicture}[node distance=6mm]
+  \node[box] (hint) {\textbf{Model hint}\\[1mm]
+    shared caveats,\\ name clashes};
+  \node[tealbox, right=of hint] (src) {\textbf{Source}\\[1mm]
+    paper or\\ curated database};
+  \node[box, right=of src] (claim) {\textbf{Claim}\\[1mm]
+    only what the\\ source supports};
+  \draw[arr] (hint) -- (src);
+  \draw[arr] (src) -- (claim);
+  \node[warnbox, below=8mm of src, text width=70mm] {The model's memory is not a source.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,32 @@
+% Redraw of Bridgeford et al. Fig. 1. Arrows are the order of work.
+\documentclass[border=8pt]{standalone}
+\input{tikz-setup.tex}
+\begin{document}
+\begin{tikzpicture}[node distance=3.5mm]
+  \node[tag, anchor=south west, text width=32mm] (pa) at (0,0) {\textbf{A. Prepare}};
+  \node[box, text width=28mm, below=2mm of pa.south west, anchor=north west] (a1) {Background};
+  \node[box, text width=28mm, below=of a1] (a2) {Problem};
+  \node[box, text width=28mm, below=of a2] (a3) {Tool};
+  \node[box, text width=28mm, below=of a3] (a4) {Phases};
+  \draw[arr] (a1) -- (a2);
+  \draw[arr] (a2) -- (a3);
+  \draw[arr] (a3) -- (a4);
+
+  \node[tag, anchor=south west, text width=34mm] (pb) at (42mm,0) {\textbf{B. Each phase}};
+  \node[tealbox, text width=30mm, below=2mm of pb.south west, anchor=north west] (b1) {Context};
+  \node[box, text width=30mm, below=of b1] (b2) {Tests};
+  \node[box, text width=30mm, below=of b2] (b3) {Watch};
+  \node[box, text width=30mm, below=of b3] (b4) {Review};
+  \draw[arr] (b1) -- (b2);
+  \draw[arr] (b2) -- (b3);
+  \draw[arr] (b3) -- (b4);
+  \draw[arr, draw=peach] (b4.east) -- ++(4mm,0) |- (b1.east);
+
+  \node[tag, anchor=south west, text width=28mm] (pc) at (86mm,0) {\textbf{C. Finish}};
+  \node[box, text width=28mm, below=2mm of pc.south west, anchor=north west] (c1) {Refine};
+  \node[box, text width=28mm, below=of c1] (c2) {Document};
+  \draw[arr] (c1) -- (c2);
+  \draw[arr] (a4.east) -- (b1.west);
+  \draw[arr] (b4.east) -- (c1.west);
+\end{tikzpicture}
+\end{document}

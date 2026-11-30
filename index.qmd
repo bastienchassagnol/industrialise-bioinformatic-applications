@@ -30,7 +30,9 @@ the navigation chrome.
    (useR! 2025 / Tidy Design, 2026), then R versus Python.
 5. **Prompts.** A [prompt library](prompts/index.qmd) you can filter
    by category (slides, mathematics, research).
-6. **Reproducibility.** The
+6. **Talk.** [AI-assisted research and coding](slides/ai-assisted-research/index.qmd),
+   a 30-slide seminar on what to delegate to a model.
+7. **Reproducibility.** The
    [testing pyramid](reproducibility/index.qmd), then
    [Kubernetes](reproducibility/kubernetes.qmd). GitHub Actions,
    Nextflow, and Snakemake are named and still to be written.
@@ -73,6 +75,7 @@ install `uv`, `renv`, or a TeX distribution. Lab scripts themselves:
 ├── tools/                  # hosted ChatGPT / GPT Store
 ├── prompts/                # reusable prompts (listing)
 ├── reproducibility/        # tests, Kubernetes, CI, workflows
+├── slides/                 # reveal.js seminar on AI-assisted research
 ├── config/
 │   ├── skills/             # e.g. $maths-dollar
 │   └── prompts/            # reusable system prompts
