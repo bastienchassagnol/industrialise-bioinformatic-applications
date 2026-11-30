@@ -10,7 +10,7 @@ The diagram below (ByteByteGo) is the course’s reference picture. Read the thr
 
 Figure 1: Side-by-side architectures for MCP (hosts and servers), RAG (retrieve then generate), and AI agents (plan–act–observe).
 
-## 0.1 From LLM to agentic AI
+## 1 From LLM to agentic AI
 
 The stack is easier to remember as four layers than as product names. [Figure 2](#fig-llm-rag-agentic) (ByteByteGo) shows how each layer adds machinery beyond the previous one.
 
@@ -48,7 +48,7 @@ Figure 2: LLM, RAG, AI agent, and agentic AI architectures (ByteByteGo).
 
 Figure 3: Single-agent architecture (one reasoning loop and one tool) versus multi-agent architecture (orchestrator, research agents, writer, and verifier) (ByteByteGo).
 
-## 0.2 Tool access: function calling versus MCP
+## 2 Tool access: function calling versus MCP
 
 Both patterns let an LLM **choose a tool** and let the **runtime** execute it, then return results so the model can finish the answer. The difference is **where** the function runs and **how** it is wired.
 
@@ -58,9 +58,9 @@ Figure 4: Function calling (local functions on the user’s machine) versus MCP
 
 In **local function calling**, tools are implemented in **your** application (or notebook). The runtime executes them on the user’s machine and passes structured results back to the LLM.
 
-In **MCP**, tools can live on a **remote server**. The host follows the MCP protocol: discover tools, route calls, and return results across process or network boundaries — the pattern in [Section 0.3](#sec-mcp) and the Python [basic MCP server](../python/basic-mcp-server.llms.md) lab.
+In **MCP**, tools can live on a **remote server**. The host follows the MCP protocol: discover tools, route calls, and return results across process or network boundaries — the pattern in [Section 3](#sec-mcp) and the Python [basic MCP server](../python/basic-mcp-server.llms.md) lab.
 
-## 0.3 MCP: a standard way to plug tools in
+## 3 MCP: a standard way to plug tools in
 
 MCP is an open standard protocol. It connects AI models to external tools and data sources. These can be APIs, databases, or apps like Gmail, Slack, or GitHub. So instead of you writing the integration or doing the integration for each of these applications separately, MCP basically gives you a standard way to connect to these systems.
 
@@ -81,7 +81,7 @@ flowchart TD
 
 Figure 5: One protocol, many servers: hosts stay interchangeable; integrations live behind MCP servers.
 
-## 0.4 RAG: fetch context when the question arrives
+## 4 RAG: fetch context when the question arrives
 
 In RAG, the model pulls the fresh information when a query comes. And this is why the model does not have to make stuff up on its own, but instead it fetches the fresh information from external data sources, like docs, PDFs, and databases, to give the most up-to-date answer to the prompt.
 
@@ -93,7 +93,7 @@ The numbered path in the middle of [Figure 1](#fig-mcp-rag-agents) is a **reque
 4.  Question plus chunks go to the LLM.
 5.  The LLM writes an answer grounded in that context.
 
-### 0.4.1 Chunking large documents
+### 4.1 Chunking large documents
 
 Step 2 only works if sources were split into **chunks** when the index was built. Boundaries matter as much as embedding model choice: too large and the retriever dilutes the answer; too small and you lose the sentence that carried the definition. [Figure 6](#fig-chunking-strategies) (ByteByteGo) lists eight strategies — there is no one-size-fits-all.
 
@@ -130,7 +130,7 @@ Figure 6: Eight chunking strategies for RAG: fixed-size, recursive, document-ba
 
 RAG does not, by itself, let the model send an email or delete a file. It changes **what is in the prompt**. If the index is stale, the answer is stale. If retrieval misses the right passage, the model may still invent a fluent gap-filler — which is why citations and chunk inspection belong in any serious RAG lab.
 
-## 0.5 Agents: pursue a goal, not a single reply
+## 5 Agents: pursue a goal, not a single reply
 
 An AI agent is kind of an AI system where the agent performs the task autonomously and takes the decisions. And then making sure everything is working fine, instead of a chatbot, which is really a request-response.
 
@@ -151,7 +151,7 @@ flowchart LR
 
 Figure 7: Agent control loop: choose an action, observe the environment, update the plan.
 
-### 0.5.1 How to choose
+### 5.1 How to choose
 
 | Need | Pattern |
 |----|----|

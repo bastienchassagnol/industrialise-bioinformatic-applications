@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2d3de3b2387b473597f12a813ff89b4b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-02792687cbc2b3535862e28b9deff0d9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -264,16 +264,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#sec-llm-stack" id="toc-sec-llm-stack" class="nav-link active" data-scroll-target="#sec-llm-stack"><span class="header-section-number">0.1</span> From LLM to agentic AI</a></li>
-  <li><a href="#sec-mcp-vs-fc" id="toc-sec-mcp-vs-fc" class="nav-link" data-scroll-target="#sec-mcp-vs-fc"><span class="header-section-number">0.2</span> Tool access: function calling versus MCP</a></li>
-  <li><a href="#sec-mcp" id="toc-sec-mcp" class="nav-link" data-scroll-target="#sec-mcp"><span class="header-section-number">0.3</span> MCP: a standard way to plug tools in</a></li>
-  <li><a href="#sec-rag" id="toc-sec-rag" class="nav-link" data-scroll-target="#sec-rag"><span class="header-section-number">0.4</span> RAG: fetch context when the question arrives</a>
+  <li><a href="#sec-llm-stack" id="toc-sec-llm-stack" class="nav-link active" data-scroll-target="#sec-llm-stack"><span class="header-section-number">1</span> From LLM to agentic AI</a></li>
+  <li><a href="#sec-mcp-vs-fc" id="toc-sec-mcp-vs-fc" class="nav-link" data-scroll-target="#sec-mcp-vs-fc"><span class="header-section-number">2</span> Tool access: function calling versus MCP</a></li>
+  <li><a href="#sec-mcp" id="toc-sec-mcp" class="nav-link" data-scroll-target="#sec-mcp"><span class="header-section-number">3</span> MCP: a standard way to plug tools in</a></li>
+  <li><a href="#sec-rag" id="toc-sec-rag" class="nav-link" data-scroll-target="#sec-rag"><span class="header-section-number">4</span> RAG: fetch context when the question arrives</a>
   <ul class="collapse">
-  <li><a href="#sec-chunking" id="toc-sec-chunking" class="nav-link" data-scroll-target="#sec-chunking"><span class="header-section-number">0.4.1</span> Chunking large documents</a></li>
+  <li><a href="#sec-chunking" id="toc-sec-chunking" class="nav-link" data-scroll-target="#sec-chunking"><span class="header-section-number">4.1</span> Chunking large documents</a></li>
   </ul></li>
-  <li><a href="#sec-agents" id="toc-sec-agents" class="nav-link" data-scroll-target="#sec-agents"><span class="header-section-number">0.5</span> Agents: pursue a goal, not a single reply</a>
+  <li><a href="#sec-agents" id="toc-sec-agents" class="nav-link" data-scroll-target="#sec-agents"><span class="header-section-number">5</span> Agents: pursue a goal, not a single reply</a>
   <ul class="collapse">
-  <li><a href="#sec-choose" id="toc-sec-choose" class="nav-link" data-scroll-target="#sec-choose"><span class="header-section-number">0.5.1</span> How to choose</a></li>
+  <li><a href="#sec-choose" id="toc-sec-choose" class="nav-link" data-scroll-target="#sec-choose"><span class="header-section-number">5.1</span> How to choose</a></li>
   </ul></li>
   
   </ul>
@@ -313,8 +313,8 @@ Figure&nbsp;1: Side-by-side architectures for MCP (hosts and servers), RAG (retr
 </figcaption>
 </figure>
 </div>
-<section id="sec-llm-stack" class="level2" data-number="0.1">
-<h2 data-number="0.1" class="anchored" data-anchor-id="sec-llm-stack"><span class="header-section-number">0.1</span> From LLM to agentic AI</h2>
+<section id="sec-llm-stack" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="sec-llm-stack"><span class="header-section-number">1</span> From LLM to agentic AI</h2>
 <p>The stack is easier to remember as four layers than as product names. <a href="#fig-llm-rag-agentic" class="quarto-xref">Figure&nbsp;2</a> (ByteByteGo) shows how each layer adds machinery beyond the previous one.</p>
 <div id="fig-llm-rag-agentic" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -367,8 +367,8 @@ Figure&nbsp;3: Single-agent architecture (one reasoning loop and one tool) versu
 </figure>
 </div>
 </section>
-<section id="sec-mcp-vs-fc" class="level2" data-number="0.2">
-<h2 data-number="0.2" class="anchored" data-anchor-id="sec-mcp-vs-fc"><span class="header-section-number">0.2</span> Tool access: function calling versus MCP</h2>
+<section id="sec-mcp-vs-fc" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="sec-mcp-vs-fc"><span class="header-section-number">2</span> Tool access: function calling versus MCP</h2>
 <p>Both patterns let an LLM <strong>choose a tool</strong> and let the <strong>runtime</strong> execute it, then return results so the model can finish the answer. The difference is <strong>where</strong> the function runs and <strong>how</strong> it is wired.</p>
 <div id="fig-mcp-vs-fc" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -381,10 +381,10 @@ Figure&nbsp;4: Function calling (local functions on the user’s machine) versus
 </figure>
 </div>
 <p>In <strong>local function calling</strong>, tools are implemented in <strong>your</strong> application (or notebook). The runtime executes them on the user’s machine and passes structured results back to the LLM.</p>
-<p>In <strong>MCP</strong>, tools can live on a <strong>remote server</strong>. The host follows the MCP protocol: discover tools, route calls, and return results across process or network boundaries — the pattern in <a href="#sec-mcp" class="quarto-xref">Section&nbsp;0.3</a> and the Python <a href="../python/basic-mcp-server.html">basic MCP server</a> lab.</p>
+<p>In <strong>MCP</strong>, tools can live on a <strong>remote server</strong>. The host follows the MCP protocol: discover tools, route calls, and return results across process or network boundaries — the pattern in <a href="#sec-mcp" class="quarto-xref">Section&nbsp;3</a> and the Python <a href="../python/basic-mcp-server.html">basic MCP server</a> lab.</p>
 </section>
-<section id="sec-mcp" class="level2" data-number="0.3">
-<h2 data-number="0.3" class="anchored" data-anchor-id="sec-mcp"><span class="header-section-number">0.3</span> MCP: a standard way to plug tools in</h2>
+<section id="sec-mcp" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="sec-mcp"><span class="header-section-number">3</span> MCP: a standard way to plug tools in</h2>
 <p>MCP is an open standard protocol. It connects AI models to external tools and data sources. These can be APIs, databases, or apps like Gmail, Slack, or GitHub. So instead of you writing the integration or doing the integration for each of these applications separately, MCP basically gives you a standard way to connect to these systems.</p>
 <p>In <a href="#fig-mcp-rag-agents" class="quarto-xref">Figure&nbsp;1</a> the <strong>host</strong> (Claude Desktop, an IDE, an agent app) is an MCP <strong>client</strong>. It speaks one protocol to many MCP <strong>servers</strong>. Each server then does the proprietary work: call GitHub, query Postgres, read a folder.</p>
 <p>That is why MCP shows up in this course after “tool calling” in Python. A tool is a function plus metadata. MCP is how that function is <strong>discovered and invoked across process boundaries</strong>, instead of being hard-wired into one notebook.</p>
@@ -412,8 +412,8 @@ Figure&nbsp;5: One protocol, many servers: hosts stay interchangeable; integrati
 </div>
 </div>
 </section>
-<section id="sec-rag" class="level2" data-number="0.4">
-<h2 data-number="0.4" class="anchored" data-anchor-id="sec-rag"><span class="header-section-number">0.4</span> RAG: fetch context when the question arrives</h2>
+<section id="sec-rag" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="sec-rag"><span class="header-section-number">4</span> RAG: fetch context when the question arrives</h2>
 <p>In RAG, the model pulls the fresh information when a query comes. And this is why the model does not have to make stuff up on its own, but instead it fetches the fresh information from external data sources, like docs, PDFs, and databases, to give the most up-to-date answer to the prompt.</p>
 <p>The numbered path in the middle of <a href="#fig-mcp-rag-agents" class="quarto-xref">Figure&nbsp;1</a> is a <strong>request–response</strong> pipeline:</p>
 <ol type="1">
@@ -423,8 +423,8 @@ Figure&nbsp;5: One protocol, many servers: hosts stay interchangeable; integrati
 <li>Question plus chunks go to the LLM.</li>
 <li>The LLM writes an answer grounded in that context.</li>
 </ol>
-<section id="sec-chunking" class="level3" data-number="0.4.1">
-<h3 data-number="0.4.1" class="anchored" data-anchor-id="sec-chunking"><span class="header-section-number">0.4.1</span> Chunking large documents</h3>
+<section id="sec-chunking" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="sec-chunking"><span class="header-section-number">4.1</span> Chunking large documents</h3>
 <p>Step 2 only works if sources were split into <strong>chunks</strong> when the index was built. Boundaries matter as much as embedding model choice: too large and the retriever dilutes the answer; too small and you lose the sentence that carried the definition. <a href="#fig-chunking-strategies" class="quarto-xref">Figure&nbsp;6</a> (ByteByteGo) lists eight strategies — there is no one-size-fits-all.</p>
 <div id="fig-chunking-strategies" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -467,8 +467,8 @@ Note&nbsp;1: Customising chunking in Cursor and Claude Code
 <p>RAG does not, by itself, let the model send an email or delete a file. It changes <strong>what is in the prompt</strong>. If the index is stale, the answer is stale. If retrieval misses the right passage, the model may still invent a fluent gap-filler — which is why citations and chunk inspection belong in any serious RAG lab.</p>
 </section>
 </section>
-<section id="sec-agents" class="level2" data-number="0.5">
-<h2 data-number="0.5" class="anchored" data-anchor-id="sec-agents"><span class="header-section-number">0.5</span> Agents: pursue a goal, not a single reply</h2>
+<section id="sec-agents" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="sec-agents"><span class="header-section-number">5</span> Agents: pursue a goal, not a single reply</h2>
 <p>An AI agent is kind of an AI system where the agent performs the task autonomously and takes the decisions. And then making sure everything is working fine, instead of a chatbot, which is really a request-response.</p>
 <p>The right-hand column of <a href="#fig-mcp-rag-agents" class="quarto-xref">Figure&nbsp;1</a> is a loop: <strong>goal → plan → act → observe → re-plan</strong>, until a stopping condition. The “act” step is tool use against APIs, files, apps, databases, or memory.</p>
 <p>Hadley Wickham’s one-line definition is enough for the R lab: an agent is a chatbot with at least one <strong>read</strong> tool and one <strong>write</strong> tool (<a href="https://tidydesign.substack.com/p/a-no-bullshit-guide-to-llms">A no bullshit guide to LLMs</a>). Listing files then deleting CSVs is already an agent — and already a security problem. Treat “YOLO” file deletion as a teaching example, not a production pattern.</p>
@@ -496,8 +496,8 @@ Figure&nbsp;7: Agent control loop: choose an action, observe the environment, up
 </div>
 </div>
 </div>
-<section id="sec-choose" class="level3" data-number="0.5.1">
-<h3 data-number="0.5.1" class="anchored" data-anchor-id="sec-choose"><span class="header-section-number">0.5.1</span> How to choose</h3>
+<section id="sec-choose" class="level3" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="sec-choose"><span class="header-section-number">5.1</span> How to choose</h3>
 <table class="table">
 <colgroup>
 <col style="width: 40%">
@@ -534,11 +534,11 @@ Figure&nbsp;7: Agent control loop: choose an action, observe the environment, up
 </section>
 
 
-<div id="quarto-appendix" class="default"><section id="perspectives" class="level1 appendix unnumbered"><h2 class="anchored quarto-appendix-heading">Perspectives</h2><div class="quarto-appendix-contents">
+<div id="quarto-appendix" class="default"><section id="perspectives" class="level2 appendix unnumbered"><h2 class="anchored quarto-appendix-heading">Perspectives</h2><div class="quarto-appendix-contents">
 
 
 
-</div></section><section id="deep-literature-review-research-with-agents" class="level2 appendix unnumbered"><h2 class="anchored quarto-appendix-heading">Deep literature review research with agents</h2><div class="quarto-appendix-contents">
+</div></section><section id="deep-literature-review-research-with-agents" class="level3 appendix unnumbered"><h2 class="anchored quarto-appendix-heading">Deep literature review research with agents</h2><div class="quarto-appendix-contents">
 
 <p><a href="#fig-deep-research" class="quarto-xref">Figure&nbsp;8</a> (ByteByteGo) is the same path as the list: plan the question, hand pieces to sub-agents, then synthesise and cite.</p>
 <div id="fig-deep-research" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -556,7 +556,7 @@ Figure&nbsp;8: How an LLM uses sub-agents for deep research: plan, tool calls in
 <li><strong>Sub-agents do the work.</strong> Each task goes to a sub-agent with one job. One of them might be asked for the latest Nvidia earnings. It chooses tools: search the web, open a page, or run code on the data. The calls go through a secure layer of APIs and services.</li>
 <li><strong>Put it together.</strong> A synthesiser agent aggregates the results, names the themes, plans an outline, and drops duplicate material. A citation agent links each claim to its source and formats the reference. The result is a cited final output.</li>
 </ol>
-</div></section><section id="guardrails-for-agents" class="level2 appendix unnumbered"><h2 class="anchored quarto-appendix-heading">Guardrails for agents</h2><div class="quarto-appendix-contents">
+</div></section><section id="guardrails-for-agents" class="level3 appendix unnumbered"><h2 class="anchored quarto-appendix-heading">Guardrails for agents</h2><div class="quarto-appendix-contents">
 
 <p><a href="#fig-guardrails" class="quarto-xref">Figure&nbsp;9</a> (ByteByteGo) is the production path those five checks sit on: reject at the gateway, fall back on unsafe input, block an unauthorised tool, and send a high-risk action to a person.</p>
 <div id="fig-guardrails" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1381,9 +1381,9 @@ Figure&nbsp;9: Twelve production guardrails around an agent loop, from authentic
 <span id="cb3-267"><a href="#cb3-267" aria-hidden="true" tabindex="-1"></a>R chapter implements the same ideas inside <span class="in">`ellmer`</span>.</span>
 <span id="cb3-268"><a href="#cb3-268" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-269"><a href="#cb3-269" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-270"><a href="#cb3-270" aria-hidden="true" tabindex="-1"></a><span class="fu"># Perspectives {.appendix .unnumbered}</span></span>
+<span id="cb3-270"><a href="#cb3-270" aria-hidden="true" tabindex="-1"></a><span class="fu">## Perspectives {.appendix .unnumbered}</span></span>
 <span id="cb3-271"><a href="#cb3-271" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-272"><a href="#cb3-272" aria-hidden="true" tabindex="-1"></a><span class="fu">## Deep literature review research with agents {.appendix .unnumbered}</span></span>
+<span id="cb3-272"><a href="#cb3-272" aria-hidden="true" tabindex="-1"></a><span class="fu">### Deep literature review research with agents {.appendix .unnumbered}</span></span>
 <span id="cb3-273"><a href="#cb3-273" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-274"><a href="#cb3-274" aria-hidden="true" tabindex="-1"></a>@fig-deep-research (ByteByteGo) is the same path as the list: plan</span>
 <span id="cb3-275"><a href="#cb3-275" aria-hidden="true" tabindex="-1"></a>the question, hand pieces to sub-agents, then synthesise and cite.</span>
@@ -1406,7 +1406,7 @@ Figure&nbsp;9: Twelve production guardrails around an agent loop, from authentic
 <span id="cb3-292"><a href="#cb3-292" aria-hidden="true" tabindex="-1"></a>   source and formats the reference. The result is a cited final</span>
 <span id="cb3-293"><a href="#cb3-293" aria-hidden="true" tabindex="-1"></a>   output.</span>
 <span id="cb3-294"><a href="#cb3-294" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-295"><a href="#cb3-295" aria-hidden="true" tabindex="-1"></a><span class="fu">## Guardrails for agents {.appendix .unnumbered}</span></span>
+<span id="cb3-295"><a href="#cb3-295" aria-hidden="true" tabindex="-1"></a><span class="fu">### Guardrails for agents {.appendix .unnumbered}</span></span>
 <span id="cb3-296"><a href="#cb3-296" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-297"><a href="#cb3-297" aria-hidden="true" tabindex="-1"></a>@fig-guardrails (ByteByteGo) is the production path those five</span>
 <span id="cb3-298"><a href="#cb3-298" aria-hidden="true" tabindex="-1"></a>checks sit on: reject at the gateway, fall back on unsafe input,</span>

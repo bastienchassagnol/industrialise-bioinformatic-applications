@@ -4,7 +4,14 @@
     "href": "slides/ai-assisted-research/index.html#four-stops-then-four-questions",
     "title": "AI-assisted research and coding",
     "section": "Four stops, then four questions",
-    "text": "Four stops, then four questions\n\nResearch: what a model may not decide\nCoding: spec, context, tests, small edits\nHow this repository wires the model\nQuiz, then what I want the time for\n\nJournal club on Auslander (2026) and Bridgeford et al. (2026)."
+    "text": "Four stops, then four questions\n\nResearch: what a model may not decide\nCoding: spec, context, tests, small edits\nAgents and harnesses, then how this repository wires them\nQuiz, then what I want the time for\n\nJournal club on Auslander (2026) and Bridgeford et al. (2026)."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#section",
+    "href": "slides/ai-assisted-research/index.html#section",
+    "title": "AI-assisted research and coding",
+    "section": "",
+    "text": "The open-access PDF of Auslander (2026), Ten simple rules for responsible use of AI and LLMs in computational biology, PLoS Computational Biology, CC BY 4.0. Scroll to the figure or rule you discuss, then move on."
   },
   {
     "objectID": "slides/ai-assisted-research/index.html#code-can-be-the-paper-so-write-the-boundary-first",
@@ -54,6 +61,13 @@
     "title": "AI-assisted research and coding",
     "section": "A writing agent drafts. You still sign the claims",
     "text": "A writing agent drafts. You still sign the claims\n\n\nSong et al. (2026) drafts .tex from notes, a log, a template, and the venue rules\nThat paper also generates figures. Here that step stays off\nConsistency help comes after your own read (Auslander 2026)\n\n\nPaperOrchestra is a multi-agent LaTeX writer. Its paper describes generated plots and conceptual diagrams as part of the system. The local skill refuses that step and takes figures from the project, then asks for a human merge and a citation check. Auslander rule 10: use a model for inconsistencies between text, supplement, figures, and code only after human review, and verify each suggested edit. Rule 9: agent diffs can be large, can reuse licensed code, and do not move the judgement off the scientist."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#section-1",
+    "href": "slides/ai-assisted-research/index.html#section-1",
+    "title": "AI-assisted research and coding",
+    "section": "",
+    "text": "The open-access PDF of Bridgeford and colleagues (2026), Twelve quick tips for AI-assisted coding in science, PLoS Computational Biology, CC BY 4.0. Scroll to the figure or rule you discuss, then move on."
   },
   {
     "objectID": "slides/ai-assisted-research/index.html#prepare-then-repeat-a-short-loop-then-document",
@@ -119,11 +133,228 @@
     "text": "Change one thing, and keep a commit to revert to\n\nOne objective per edit. Tests after it. Revert if the “improvement” breaks behaviour (Bridgeford et al. 2026)\nCommit before a large agent edit\nGraphify for structure across files. For R call structure, CodeGraph, once .codegraph/ exists\nPonytail: no extra abstraction. New logic keeps one real check\n\n\nTip 11: a broad request to improve the codebase has no memory of earlier design choices. Name the change, such as extracting validation into one function. Tip 9: commit first so a bad session is a revert. Graphify is the speaker’s pass over unused or mergeable pieces. The code-intelligence rule records the current limit: R still has no AST extractor in Graphify, so callers and callees in R come from CodeGraph. Ponytail is the local rule against speculative flexibility."
   },
   {
-    "objectID": "slides/ai-assisted-research/index.html#rules-and-skills-load-for-a-reason",
-    "href": "slides/ai-assisted-research/index.html#rules-and-skills-load-for-a-reason",
+    "objectID": "slides/ai-assisted-research/index.html#an-llm-predicts-the-next-token",
+    "href": "slides/ai-assisted-research/index.html#an-llm-predicts-the-next-token",
     "title": "AI-assisted research and coding",
-    "section": "Rules and skills load for a reason",
-    "text": "Rules and skills load for a reason\n\n\n\n\n\n\nClick a map to enlarge it. Writing, figures, statistics, citations, and ponytail are the rules that change an answer.\n\nThe two SVGs are copies of the ubuntu-genesis bundle maps, drawn in TikZ. Always-on rules include scope, scientific writing, figures, code intelligence, and the token budget. File-triggered rules include the R and Python styles, package checks, visualisation, bibliography, and ponytail. Skills are the longer procedures: reveal.js, deslop, paper-orchestra, graphify, and the visualisation gallery. agent-sync copies this bundle to the home directories and to the cluster account."
+    "section": "An LLM predicts the next token 💬",
+    "text": "An LLM predicts the next token 💬\n\n\nPrompt in, text out. The weights do not change while you chat\nFluent is not the same as true\n\n\nA bare large language model takes the prompt as tokens and predicts the next token from weights learned once, during training. It appends that token and predicts again. There is no retrieval, no tool call, and nothing remembered between two chats. Every layer on the next slides adds machinery around this same predictor; none of them changes how it predicts."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#three-eras-from-autocomplete-to-tool-calls",
+    "href": "slides/ai-assisted-research/index.html#three-eras-from-autocomplete-to-tool-calls",
+    "title": "AI-assisted research and coding",
+    "section": "Three eras, from autocomplete to tool calls 📆",
+    "text": "Three eras, from autocomplete to tool calls 📆\n\nRedrawn from the timeline table of the SIB agents course, MIT licence.\n\nThe SIB course splits the history into three eras by training technique. Pre-training teaches language and facts by next-token prediction. Alignment, with supervised fine-tuning and reinforcement learning from human feedback, turns the predictor into an assistant that follows instructions. Since 2023, models are also trained to emit structured tool calls, which is what a harness needs to run them as agents. The dates are the course’s periods, not release dates of particular models."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#a-harness-turns-a-model-into-an-agent",
+    "href": "slides/ai-assisted-research/index.html#a-harness-turns-a-model-into-an-agent",
+    "title": "AI-assisted research and coding",
+    "section": "A harness turns a model into an agent ⚙️",
+    "text": "A harness turns a model into an agent ⚙️\n\nAfter the SIB agents course, “The agent harness”, MIT licence.\n\nA raw model only predicts text. The harness is everything wrapped around it: the loop, the tools, the context, and the permissions. It decides what files the model can see, which tools it can call and with what rights, how memory persists between turns and sessions, and how long tasks are planned and split. Claude Code, Cursor and the Pi harness we run on the cluster are harnesses. The same model behaves very differently in each."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#mcp-one-protocol-to-plug-tools-in",
+    "href": "slides/ai-assisted-research/index.html#mcp-one-protocol-to-plug-tools-in",
+    "title": "AI-assisted research and coding",
+    "section": "MCP: one protocol to plug tools in 🔌",
+    "text": "MCP: one protocol to plug tools in 🔌\n\n\n\nByteByteGo.\n\n\nFunction calling: the tool runs inside your app\nMCP: the tool lives on a server. The host discovers it and routes the call\nA server exposes tools, resources, and prompts\nThe model sees the name, docstring, and typed arguments. Never the code\n\n\n\nIn both patterns the model chooses a tool and the runtime executes it, then returns the result. The difference is where the function runs and how it is wired. With local function calling, the tool is code in your own application. With the Model Context Protocol, a host such as Claude Code or Cursor speaks one protocol to many servers, which run as a local subprocess over stdio or as a remote HTTP endpoint. Each server exposes tools that act, resources that can be read without side effects, and reusable prompts. The Python lab of this course builds a minimal server."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#rag-fetch-the-context-when-the-question-arrives",
+    "href": "slides/ai-assisted-research/index.html#rag-fetch-the-context-when-the-question-arrives",
+    "title": "AI-assisted research and coding",
+    "section": "RAG: fetch the context when the question arrives 🔍",
+    "text": "RAG: fetch the context when the question arrives 🔍\n\n\nRetrieval changes what is in the prompt. It does not add actions\nChunking decides what the retriever can find\n\n\nRetrieval-augmented generation is a request–response pipeline: the question goes to a retriever, the retriever searches an index built beforehand, and the matching chunks travel with the question to the model. The answer is grounded in those chunks, which is not the same as correct. If the index is stale, the answer is stale; if retrieval misses the passage, the model may still write a fluent gap-filler. That is why citations and chunk inspection belong in any RAG work. RAG by itself cannot send an email or edit a file."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#an-ai-agent-runs-tools-in-a-loop-toward-a-goal",
+    "href": "slides/ai-assisted-research/index.html#an-ai-agent-runs-tools-in-a-loop-toward-a-goal",
+    "title": "AI-assisted research and coding",
+    "section": "An AI agent runs tools in a loop toward a goal 🤖",
+    "text": "An AI agent runs tools in a loop toward a goal 🤖\n\n\nAn LLM agent runs tools in a loop to achieve a goal. SIB agents course\n\n\nThe agent keeps a goal and a task state, plans the next step, acts with a tool, observes the result, and loops until a stopping condition. Hadley Wickham’s minimal definition is a chatbot with at least one read tool and one write tool: listing files and then deleting them is already an agent, and already a security problem. Coding agents add diagnostics from the language server, todo lists for planning, and summarisation when the conversation grows too long."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#agentic-ai-several-agents-one-shared-objective",
+    "href": "slides/ai-assisted-research/index.html#agentic-ai-several-agents-one-shared-objective",
+    "title": "AI-assisted research and coding",
+    "section": "Agentic AI: several agents, one shared objective 👥",
+    "text": "Agentic AI: several agents, one shared objective 👥\n\n\n\nByteByteGo.\n\nExample: a deep literature review\n\nPlan the question, split it into tasks\nSub-agents search, open, and run code\nA synthesiser merges. A citation agent links each claim to a source\n\n\n\nAgentic AI coordinates several agents toward one objective. An orchestrator schedules them; they read and write shared state and call tools. Deep research is the standard example: plan and clarify, hand narrow tasks to sub-agents, then synthesise and cite. Start with a single agent. Move to several only when context or reliability becomes the bottleneck, because coordination has a cost. The citation agent does not remove the need to check the sources; that is the citation gate later in this section."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#same-model-six-harnesses",
+    "href": "slides/ai-assisted-research/index.html#same-model-six-harnesses",
+    "title": "AI-assisted research and coding",
+    "section": "Same model, six harnesses 🪜",
+    "text": "Same model, six harnesses 🪜\n\nAfter the SIB agents course, “The spectrum”, MIT licence.\n\nThis is the SIB table redrawn as a staircase. On the left the vendor or the corpus sets the limits. Self-hosted chat and an LLM wiki hand the choice of model and tools to you. Coding agents act on your machine with bash, MCP servers and skills. Remote agents run on their own, with scheduled jobs and shared drives. We run a Pi harness on the MMG cluster, which puts us on the last step: the most capable and the one that needs the strictest permissions and backups."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#pick-the-interface-then-the-harness",
+    "href": "slides/ai-assisted-research/index.html#pick-the-interface-then-the-harness",
+    "title": "AI-assisted research and coding",
+    "section": "Pick the interface, then the harness 💻",
+    "text": "Pick the interface, then the harness 💻\n\n\n⌨️ CLI ✅ Runs over SSH, on a cluster\n✅ Fits neovim and terminals\n⚠️ Weak for rich reactive views\n\n\n🖥️ Desktop app ✅ Tasks beyond code: writing, research\n✅ Runs apart from the editor\n⚠️ Risks rebuilding a small IDE\n\n\n📝 Inside the IDE ✅ Same diagnostics as you\n✅ Easy to edit what it wrote\n✅ Fits the setup you have\n\n\nQuick picks from the course: tokens for money, Claude Code or Codex. IDE integration, Cursor, Copilot, or Antigravity. Open source, OpenCode.\nSIB agents course, MIT licence. Their picks, not a benchmark.\n\nThe SIB course compares three ways to drive a coding agent. A command-line agent is the one that works on the MMG cluster over SSH. A desktop app separates the agent from the editor and suits writing and research. An agent inside the IDE sees the same linter and language server diagnostics as you. The quick picks are the course authors’ judgement at the time of writing, not a measured comparison; tools move between these categories every few months."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#open-standards-make-a-harness-portable",
+    "href": "slides/ai-assisted-research/index.html#open-standards-make-a-harness-portable",
+    "title": "AI-assisted research and coding",
+    "section": "Open standards make a harness portable 🧩",
+    "text": "Open standards make a harness portable 🧩\n\nAGENTS.md or CLAUDE.md: instructions loaded on every run\nMCP: tools and resources, one protocol\nSkills: instructions and scripts pulled in on need\nSpec-driven development: the spec in Markdown, the agent implements it\n\nAgent-to-agent: A2A. Agent-to-interface: AG-UI. After the SIB agents course.\n\nA harness is only as useful as the context and tools you can plug into it. Because these formats are shared, the same instructions, servers and skills work in Claude Code, Cursor, Codex and the Pi harness. That portability is what lets one bundle serve the laptop and the cluster, which is the next slide."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#claude-code-and-cursor-read-the-same-layers",
+    "href": "slides/ai-assisted-research/index.html#claude-code-and-cursor-read-the-same-layers",
+    "title": "AI-assisted research and coding",
+    "section": "Claude Code and Cursor read the same layers 🗂️",
+    "text": "Claude Code and Cursor read the same layers 🗂️\n\n\nBoth tools read the same five layers, at two scopes: your home directory for every project, and the repository for the team. Claude Code adds a third, personal scope inside a project, CLAUDE.local.md and settings.local.json, which stay out of git. Settings files are strict JSON and list keys merge across files; slash status shows which files loaded. Claude Code reads AGENTS.md when a repository has no CLAUDE.md. The shaded rows are what agent-sync writes, so a rule edited once reaches both tools."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#agents.md-what-the-agent-reads-on-every-run",
+    "href": "slides/ai-assisted-research/index.html#agents.md-what-the-agent-reads-on-every-run",
+    "title": "AI-assisted research and coding",
+    "section": "AGENTS.md: what the agent reads on every run 📝",
+    "text": "AGENTS.md: what the agent reads on every run 📝\n\n\n\nUser level for all projects. Project level at the root\nToo long, vague, or contradictory instructions lower performance\nHere it also names the rule packs to copy\n\narXiv:2602.11988, arXiv:2601.20404, cited by the SIB course.\n\n# Agent orientation\nQuarto website. `docs/` is rendered\nand gitignored.\n\n```yaml\n# read by agent-sync install-project\npacks:\n  - quarto-only\nproject_rules: copy\n```\n\n\nAGENTS.md tells the agent what it needs on every run: what the project is, where things live, and the conventions. The SIB course cites two 2026 preprints reporting that poorly designed instruction files can reduce performance, so the file stays short. In this setup the file carries one extra element: a yaml block that agent-sync reads to decide which rule packs to copy into the repository. The block on the slide is an illustration of the format, with the quarto-only pack."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#skills-load-only-when-they-are-relevant",
+    "href": "slides/ai-assisted-research/index.html#skills-load-only-when-they-are-relevant",
+    "title": "AI-assisted research and coding",
+    "section": "Skills load only when they are relevant 🧰",
+    "text": "Skills load only when they are relevant 🧰\n---\nname: bioinformatics\ndescription: Transcriptomics and proteomics from counts or\n  intensities. R/Bioconductor first. Routes to references/.\n---\n\nOnly the description sits in context. The body loads on need\nA skill runs on your machine. An MCP server can run remotely\n\nAfter the SIB agents course. Browse skills.sh.\n\nA skill is a folder with a Markdown file and YAML frontmatter, optionally with scripts and reference files. The harness keeps only the short description in context and reads the body when it decides the skill is relevant, which saves context but can also fail to trigger. A skill can carry malicious code like any package, and some published skills have stolen credentials: install only what you have read, and pin a version or a commit."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#rules-short-and-loaded-by-a-trigger",
+    "href": "slides/ai-assisted-research/index.html#rules-short-and-loaded-by-a-trigger",
+    "title": "AI-assisted research and coding",
+    "section": "Rules: short, and loaded by a trigger 📏",
+    "text": "Rules: short, and loaded by a trigger 📏\n---\ndescription: Smallest complete change\npaths:\n  - \"**/*.{py,R,r,js,ts,tsx,sh}\"\n  - \"**/{pyproject.toml,DESCRIPTION}\"\n---\n\nAlways loaded: scope, writing, figures, code intelligence, token budget\nLoaded when a matching file is open: R, packages, LaTeX, citations\n\n\nA rule is short and normative. The frontmatter on the slide is ponytail’s: it loads only when a code file is open. Rules without paths load in every session, so they cost context in every turn and are kept to the five that change most answers. A rule says what to do; a skill says how, at length. When a rule grows a procedure, the procedure moves to a skill."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#one-bundle-kept-in-sync-by-hooks",
+    "href": "slides/ai-assisted-research/index.html#one-bundle-kept-in-sync-by-hooks",
+    "title": "AI-assisted research and coding",
+    "section": "One bundle, kept in sync by hooks 🔄",
+    "text": "One bundle, kept in sync by hooks 🔄\n\nSolid arrows: files copied. Dashed arrows: what starts a run. Source: ubuntu-genesis agent bundle.\n\nThe bundle is the git source of truth for rules and skills. install-user copies every rule and skill to the Claude Code and Cursor homes and removes those deleted from the bundle; install-project copies the packs named in a repository’s AGENTS.md. Three hooks keep the copies honest: a SessionStart hook verifies them, an edit hook publishes a change made in a home back into the bundle and redeploys it, and a git post-merge hook redeploys after a pull, which is how the cluster account stays current. A fourth hook, dataviz-nudge, fires before a plotting script is written and asks for the inspiration step of the visualisation workflow."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#the-rules-grouped-by-when-they-load",
+    "href": "slides/ai-assisted-research/index.html#the-rules-grouped-by-when-they-load",
+    "title": "AI-assisted research and coding",
+    "section": "The rules, grouped by when they load",
+    "text": "The rules, grouped by when they load\n\n\n\n\n\nClick to enlarge. The next slides open eight of them.\n\nThe map is a copy of the ubuntu-genesis bundle map, drawn in TikZ. Orange rules load in every session: scope, scientific writing, figures, code intelligence, and the token budget. Blue rules load when a matching file is open: the R and Python styles, package checks, visualisation, bibliography, LaTeX, symbolic verification, and ponytail."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#the-skills-and-the-files-they-read-on-demand",
+    "href": "slides/ai-assisted-research/index.html#the-skills-and-the-files-they-read-on-demand",
+    "title": "AI-assisted research and coding",
+    "section": "The skills, and the files they read on demand",
+    "text": "The skills, and the files they read on demand\n\n\n\n\n\nClick to enlarge. Three of them get a closer look after the rules.\n\nSkills are the longer procedures: reveal.js, deslop, paper-orchestra, graphify, peer review, bioinformatics, and the visualisation gallery. Each main skill sits on top; its reference files and scripts are summarised below it, and the model reads only the one it needs. agent-sync copies this bundle to the home directories and to the cluster account."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#read-less-codegraph-for-code-graphify-for-documents",
+    "href": "slides/ai-assisted-research/index.html#read-less-codegraph-for-code-graphify-for-documents",
+    "title": "AI-assisted research and coding",
+    "section": "Read less: CodeGraph for code, Graphify for documents",
+    "text": "Read less: CodeGraph for code, Graphify for documents\n\n\n\n\n\n\n\n\n\nQuestion\nTool\nIndex\nBuilt\n\n\n\n\nCallers, callees, impact of an edit in source\nCodeGraph, codegraph_explore\n.codegraph/: symbols and call edges\ncodegraph init, then updated live\n\n\nLinks across chapters, vignettes, papers, PDFs\nGraphify, graphify query, path, explain\ngraphify-out/graph.json and a wiki\nAt milestones: a tag, a version bump\n\n\nNeither index exists\nTargeted search, small reads\nNone\nSuggest codegraph init\n\n\n\n\nOne call returns the relevant source and the call path, not a grep-and-read loop\nNever send a code question to Graphify\n\n\nThe code-intelligence rule routes each question to the cheapest index that answers it. CodeGraph is a SQLite graph of symbols and edges: one explore call returns the verbatim source of the symbols involved and the call paths between them, which replaces a chain of grep and file reads. Graphify builds a knowledge graph over mixed documents, so it answers how a vignette, a chapter and a paper connect. It is rebuilt at release milestones only, with no watch mode and no git hook, because a rebuild costs tokens. Both serve the context budget from the coding section: the model reads less to reach the same edit."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#write-less-ponytail-takes-the-first-rung-that-works",
+    "href": "slides/ai-assisted-research/index.html#write-less-ponytail-takes-the-first-rung-that-works",
+    "title": "AI-assisted research and coding",
+    "section": "Write less: ponytail takes the first rung that works",
+    "text": "Write less: ponytail takes the first rung that works\n\n\n\nDoes it need to exist?\nIs it already in this codebase?\nStandard library or platform?\nAn installed dependency?\nOne line a reader gets at a glance?\nOtherwise, the minimum code\n\n\n\n\nNever cut Validation at trust boundaries. Error handling that prevents data loss. Security. Accessibility.\n\n\n\n\nNever unfinished New logic leaves one small test or assert. A shortcut says its limit in a comment.\n\n\n\nPonytail, MIT licence. Loaded when a code file is open.\n\nPonytail is the write-side twin of code intelligence. CodeGraph and Graphify shrink what the model reads; ponytail shrinks what it writes. The ladder is applied in order and the first rung that fully works wins. Lazy applies to the solution, not to the change: every caller, test and fixture the change breaks is still in scope. The reply ends with one or two lines on what was skipped and what risk remains, which is the part that keeps the human in charge of the diff."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#scope-do-what-was-asked-and-say-what-was-skipped",
+    "href": "slides/ai-assisted-research/index.html#scope-do-what-was-asked-and-say-what-was-skipped",
+    "title": "AI-assisted research and coding",
+    "section": "Scope: do what was asked, and say what was skipped",
+    "text": "Scope: do what was asked, and say what was skipped\n\nNo unrelated refactors, features, dependencies, files, or commits\nLabel each claim: verified, inferred, recommended, or uncertain\nNever weaken a test or a safeguard to pass a check\nRaw data is immutable. Plain text over .xlsx. No final2\n\nData organisation after Turner, Data Science Team Training.\n\nThe R and Python project rule is always loaded. Its first half is scope: inspect the repository and follow its conventions before writing, and do not invent files, functions, results or package behaviour. Unstable technical claims are checked against current documentation. The second half is data organisation: one project per directory, raw data never edited by hand, derived data made by scripts, a codebook for important datasets, and dated snake-case names instead of final and final2. Before finishing, the model reads its own diff, runs the narrowest relevant check, and reports any check it could not run."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#r-code-one-root-one-style-one-recorded-session",
+    "href": "slides/ai-assisted-research/index.html#r-code-one-root-one-style-one-recorded-session",
+    "title": "AI-assisted research and coding",
+    "section": "R code: one root, one style, one recorded session",
+    "text": "R code: one root, one style, one recorded session\n\n\n\n\n\n\n\nTopic\nRule\n\n\n\n\nR versions\nKeep the system R. rig adds a version only when renv.lock asks\n\n\nProject root\nhere::here() in scripts and reports. fs for files on that path\n\n\nStyle\nsnake_case, &lt;-, native |&gt;, pkg::fun() in package code\n\n\nTidy evaluation\n{{ }}, .data[[var]], all_of(), := for dynamic names\n\n\nInterfaces\nValidate at the boundary. Actionable stop() messages\n\n\nParallel work\nfurrr with independent random streams. No nested parallelism\n\n\nReproducibility\nSeeds and sessioninfo on outputs. targets for heavy pipelines\n\n\n\n\nThe r-development rule loads when an R file is open. It applies only where the repository is silent. Each row is a mistake models make by default: setwd() instead of a project root, paste() inside error messages, T and F, or a parallel map with a shared random stream that makes results depend on the number of workers. Resampling and tuning go to mlr3, which is covered by the statistical-modelling rule."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#r-packages-the-cran-cookbook-written-as-rules",
+    "href": "slides/ai-assisted-research/index.html#r-packages-the-cran-cookbook-written-as-rules",
+    "title": "AI-assisted research and coding",
+    "section": "R packages: the CRAN Cookbook, written as rules",
+    "text": "R packages: the CRAN Cookbook, written as rules\n\n\ndevtools::document()\ndevtools::test()\ndevtools::check()\npkgcheck::pkgcheck()\nrcmdcheck::rcmdcheck(args = c(\n  \"--as-cran\", \"--no-manual\"\n))\n\n\n\n\nAvoid\nPrefer\n\n\n\n\nT, F\nTRUE, FALSE\n\n\nset.seed(1) in a function\nA seed = NULL argument\n\n\nprint() in a function\nmessage(), or verbose\n\n\ntempfile(), no clean-up\nwithr::local_tempfile()\n\n\ninstall.packages() in examples\nrequireNamespace()\n\n\nEvery core in tests\nAt most two\n\n\n\n\nCRAN Cookbook, code issues. Loaded when DESCRIPTION or tests/ is open.\n\nThe r-package-development rule turns CRAN incoming comments into rules the model meets before submission. Green GitHub Actions are not enough: the rule asks for pkgcheck, an as-cran rcmdcheck, and R-hub or win-builder logs. Tests use testthat edition 3, one test file per source file, and withr for seeds and temporary files. Roxygen: a documented function is exported; noRd is only for functions with nothing to document. In CI, system libraries come from setup-r-dependencies, not from a hand-written apt list."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#citations-come-from-zotero-not-from-the-model",
+    "href": "slides/ai-assisted-research/index.html#citations-come-from-zotero-not-from-the-model",
+    "title": "AI-assisted research and coding",
+    "section": "Citations come from Zotero, not from the model",
+    "text": "Citations come from Zotero, not from the model\n\nAdd the paper in Zotero. Its native citation key is the key\nExport the .bib. bib_enrich.py fills missing fields only\nbibtex-tidy sorts and normalises the file\nzotc files the keys used in a .qmd into one leaf collection\nSoftware goes to packages.bib, from citation()\n\n\nThe documentation-bibliography rule makes the Zotero library the single source of truth. The model never writes a BibTeX entry, a citation key or a DOI from memory. The enrichment script queries public metadata and fills only what is missing, with a score threshold, and leaves verified fields alone. zotcurate runs the other direction: it extracts the keys a document actually cites and files them into the right Zotero collection, dry run first. Software citations come from the package’s own citation metadata and live in a separate file."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#latex-one-lualatex-run-figures-built-svg-first",
+    "href": "slides/ai-assisted-research/index.html#latex-one-lualatex-run-figures-built-svg-first",
+    "title": "AI-assisted research and coding",
+    "section": "LaTeX: one LuaLaTeX run, figures built SVG first",
+    "text": "LaTeX: one LuaLaTeX run, figures built SVG first\n\n\nfontspec, no inputenc. Numbered equation with \\label, no $$\nFloats [tbp] with \\centering. minted for code. glossaries for acronyms\nA nine-point audit before submission\n\n\nThe latex-scientific rule fixes the engine, the preamble layout, the maths environments and the float habits, and ends with an audit the model runs on the whole manuscript. The figure is the build every schematic in this deck went through. The editable SVG keeps labels as text for Inkscape; the portable SVG outlines every glyph so it renders anywhere; the PDF for a journal is made from the portable SVG. dvisvgm and keeping maths as text were tested and rejected: some Greek letters came out wrong."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#an-equation-is-verified-by-an-engine-not-by-the-model",
+    "href": "slides/ai-assisted-research/index.html#an-equation-is-verified-by-an-engine-not-by-the-model",
+    "title": "AI-assisted research and coding",
+    "section": "An equation is verified by an engine, not by the model",
+    "text": "An equation is verified by an engine, not by the model\n\nDerive, do not copy. One draft said rank 5; the engine returned 4.\nNeuro-symbolic loop after SymCode, arXiv:2510.25975.\n\nThe symbolic-verification rule applies to every new, rearranged or copied equation that is then used. Each equation gets a label and a ledger id, and a SymPy script that recomputes the quantity from first principles. Checks run in order: exact simplification, series to the stated order, rational sampling as a fallback that is never called a proof, then high-precision numerics. Flag means the engine confirmed a deviation from the source, such as a dropped term; the text reports it with the page instead of silently fixing it. Pure algebra goes to Lean 4 with Mathlib: the build must pass, no sorry, and only the three standard axioms."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#data-visualisation-a-workflow-before-a-palette",
+    "href": "slides/ai-assisted-research/index.html#data-visualisation-a-workflow-before-a-palette",
+    "title": "AI-assisted research and coding",
+    "section": "Data visualisation: a workflow before a palette",
+    "text": "Data visualisation: a workflow before a palette\n\n\nR only: ggplot2, ggdist, ggiraph. SVG first, through svglite\ntheme_slide() and Noto Sans on every figure\nThe dataviz-nudge hook asks for the inspiration step\n\nAfter holtzy/dataviz-skills, MIT licence.\n\nThe data-visualisation skill is a router: fourteen reference files, one per task, and the model reads only the one it needs. The inspiration step searches curated galleries for form and annotation, not code. The chart chooser starts from the data type and the purpose: distribution, correlation, ranking, part of a whole, evolution, or flow. Production uses the house theme and SVG output; a PDF for LaTeX is made from the SVG. The last automated step is the roast skill, which walks every caveat before a human decides."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#holtzs-caveats-61-cards-55-kept-nine-checks",
+    "href": "slides/ai-assisted-research/index.html#holtzs-caveats-61-cards-55-kept-nine-checks",
+    "title": "AI-assisted research and coding",
+    "section": "Holtz’s caveats: 61 cards, 55 kept, nine checks",
+    "text": "Holtz’s caveats: 61 cards, 55 kept, nine checks\n\n\n\n\n\n\n\nCheck\nExample cards\n\n\n\n\nScales and types\nFull axis (#01). No dual axis (#05), 3D (#06) or pie (#13). Show n (#10)\n\n\nBars\nRanked (#50). One colour (#18). Lollipop when bars are long (#12)\n\n\nScatter\nDeliberate aspect ratio (#58). Overplotting (#61). Size by area (#52)\n\n\nLines\nNo spaghetti (#53). Readable dates (#59)\n\n\nColour\nSequential for numbers (#22). No rainbow (#25). Diverging midpoint (#26)\n\n\nLabels\nHorizontal (#40). Direct, not a legend (#41). Annotate (#44)\n\n\nLayout\nAligned (#28). Two fonts (#29). A title that states the finding (#33)\n\n\nSeveral panels\nSame colours (#46). Shared axes (#47). UpSet past three sets (#56)\n\n\nHeatmaps\nClustered order (#60)\n\n\n\nYan Holtz, dataviz caveats, data-to-viz.com. The six map cards are left out.\n\nHoltz’s caveat collection has 61 cards. The skill keeps 55 and drops the six map cards, because this practice draws no maps. They are grouped into nine checks, and the data-visualisation rule repeats the nine as a publishing checklist with the card numbers. The numbering is Holtz’s, so a reviewer can look up the original card."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#section-2",
+    "href": "slides/ai-assisted-research/index.html#section-2",
+    "title": "AI-assisted research and coding",
+    "section": "",
+    "text": "Live page: Yan Holtz’s caveat collection on data-to-viz.com. Scroll it during the talk to show one card in full, then move on."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#each-caveat-is-an-avoid-and-a-prefer",
+    "href": "slides/ai-assisted-research/index.html#each-caveat-is-an-avoid-and-a-prefer",
+    "title": "AI-assisted research and coding",
+    "section": "Each caveat is an avoid and a prefer",
+    "text": "Each caveat is an avoid and a prefer\n\n\nFull scale (#01)\n# avoid: a cut axis inflates the gap\nggplot(d, aes(g, v)) + geom_col() +\n  coord_cartesian(ylim = c(50, 100))\n# prefer: bars start at zero\nggplot(d, aes(g, v)) + geom_col() +\n  scale_y_continuous(\n    limits = c(0, NA)\n  )\n\nDiverging midpoint (#26)\n# avoid: rainbow on centred data\n# prefer: light midpoint at zero\nlibrary(colorspace)\nggplot(z, aes(x, y, fill = v)) +\n  geom_tile() +\n  scale_fill_continuous_diverging(\n    palette = \"Blue-Red\", mid = 0\n  )\n\n\nroast-my-chart flags each match, skips a check only with a reason, and lists what it could not check\n\n\nEvery card in the caveats file carries a ggplot2 snippet in two halves. That format is what lets a model check a chart mechanically: it can match the avoid pattern in the code or in the rendered pixels. The roast skill renders the code when it can, describes the chart before judging it, then walks all nine checks. Caveats that need the rendered image, such as overplotting or contrast, are listed as unverified when only code is supplied."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#peer-review-passes-through-the-same-citation-gate",
+    "href": "slides/ai-assisted-research/index.html#peer-review-passes-through-the-same-citation-gate",
+    "title": "AI-assisted research and coding",
+    "section": "Peer review passes through the same citation gate",
+    "text": "Peer review passes through the same citation gate\n\nThe manuscript under review never leaves the machine. Only public literature queries do.\n\nThe peer-review skill reuses the bibliography rule from the other side of the desk. When writing, a reference exists only if it is in Zotero. When reviewing, a missing citation can be suggested only if a search in the session returned it; anything from model memory is tagged as not from search. Confidentiality is stricter than for your own work: the manuscript, unpublished results and patient data are parsed locally and are never uploaded to a web tool, and search queries do not quote unpublished text."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#a-review-starts-from-a-claimevidence-matrix",
+    "href": "slides/ai-assisted-research/index.html#a-review-starts-from-a-claimevidence-matrix",
+    "title": "AI-assisted research and coding",
+    "section": "A review starts from a claim–evidence matrix",
+    "text": "A review starts from a claim–evidence matrix\n\n\n\n\n\n\n\n\n\nClaim, quoted with location\nEvidence offered\nAdequate?\nComment\n\n\n\n\n“…” (Abstract, l. 4)\nFig. 2B, Table 3\nPartly\nEffect shown in one cohort only\n\n\n\n\nPath A: Open ScholarPeer, open databases, no key\nPath B: Firecrawl Research, only when A returns too little\nThe output is a draft for you, never an editorial decision\n\nopen-scholar-peer, MIT licence. Matrix adapted from K-Dense-AI/scientific-agent-skills.\n\nThe row in the table is the template from the skill, not a real review. Each headline claim is listed with its location and the figure, table or analysis that supports it, before any comment is written. The design checklist then covers the unit of replication, power, confounding and batch, multiplicity, leakage and reproducibility, using the statistical-modelling rule. Two reminders from the skill: a complete reporting checklist does not make a design sound, and a non-significant test is not evidence of equivalence. Each comment states the location, the problem, why it matters, and what would resolve it."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#bioinformatics-counts-in-samples-as-replicates",
+    "href": "slides/ai-assisted-research/index.html#bioinformatics-counts-in-samples-as-replicates",
+    "title": "AI-assisted research and coding",
+    "section": "Bioinformatics: counts in, samples as replicates",
+    "text": "Bioinformatics: counts in, samples as replicates\n\n\n\nStart from counts. Record the aligner and the annotation release\nThe replicate is the biological sample. Pseudobulk cells and spots\nWrite the design matrix first. Batch must not track condition\nControl the FDR. Report tested, significant, and filtered\n\n\n\n\n\nData\nFirst choice\n\n\n\n\nBulk RNA-seq\nDESeq2, edgeR, limma\n\n\nSingle cell\nOSCA, scran, muscat\n\n\nSpatial\nSpatialExperiment, nnSVG\n\n\nProteomics\nQFeatures, limma\n\n\nEnrichment\nclusterProfiler\n\n\nIntegration, velocity\nPython: scvi-tools, scVelo\n\n\n\n\nAdapted from K-Dense-AI/scientific-agent-skills (MIT, BSD-3-Clause), rewritten for R.\n\nThe bioinformatics skill starts where alignment and quantification end. Its shared rules are the ones a model breaks most often: testing cells or spots as if they were replicates, fitting before checking that batch and condition are not confounded, and passing TPM to DESeq2. R and Bioconductor come first. Python is used only for deep-learning models and RNA velocity, in a pinned uv environment, with a round-trip check whenever an object crosses between R and Python. Figures go back to the data-visualisation skill."
   },
   {
     "objectID": "slides/ai-assisted-research/index.html#the-model-sits-inside-a-loop-you-already-run",
@@ -166,6 +397,20 @@
     "title": "AI-assisted research and coding",
     "section": "Use the time on the hard reading",
     "text": "Use the time on the hard reading\n\n\n\nGenerated sketch.\n\nThis is a position, not a result.\n\nDo not produce more papers, and do not treat speed as the aim\nBridge a gap between fields. Read the theoretical book\nKeep a paper-side review of the code and of the simulation choices\nThe setup does not replace the scientist\n\n\n\nThe closing slide is the speaker’s view of what the tools are for. The four claims are not attributed to Auslander, Bridgeford, or Song. The picture is a generated illustration of that division of labour."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#take-away-do",
+    "href": "slides/ai-assisted-research/index.html#take-away-do",
+    "title": "AI-assisted research and coding",
+    "section": "Take-away: do ✅",
+    "text": "Take-away: do ✅\n\n\n🛠️ Set up Define the problem and the tests. Types and linters on. Commit before a big change. Keep backups.\n\n\n🎯 Give a target “Make these three failing tests pass without changing the tests.”\n\n\n✂️ Keep prompts small One endpoint, one function, one fix. Not “build me a complete API”.\n\n\n📋 Give context Paste the actual error. Copy fast-moving docs into the repository.\n\n\nAfter the SIB agents course, “Do” slides, MIT licence.\n\nThe four “do” slides of the SIB course, condensed. A failing test is an unambiguous target the agent can check by itself. A small prompt keeps the diff reviewable. The real error message and the current documentation replace guesses from the model’s training data, which stops at its knowledge cutoff."
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#take-away-do-not",
+    "href": "slides/ai-assisted-research/index.html#take-away-do-not",
+    "title": "AI-assisted research and coding",
+    "section": "Take-away: do not ⛔",
+    "text": "Take-away: do not ⛔\n\n\n🙈 Over-delegate Read the code, run the tests, review security. The agent sounds confident when it is wrong. You are the last line of defence.\n\n\n💣 Let it act irreversibly alone Dropping a table, pushing to production, deleting files: a human approves. Grant only what the task needs. Keep offline backups.\n\n\n🔮 Treat it as an oracle Check biology against UniProt, Ensembl, or PubMed. Prefer tools with live data. No source, no conclusion.\n\n\nAfter the SIB agents course, “Don’t” slides, MIT licence.\n\nThe three “don’t” slides of the SIB course. The second one is the reason for the permission prompts in Claude Code and for never running with permission checks switched off before you know every tool the agent will call. The third one is the bibliography rule of this deck seen from the user side: a claim without a source is a starting point, not a conclusion."
   },
   {
     "objectID": "slides/ai-assisted-research/index.html#references",
@@ -353,50 +598,43 @@
     "objectID": "theory/tools-vs-agents.html#sec-llm-stack",
     "href": "theory/tools-vs-agents.html#sec-llm-stack",
     "title": "MCP, RAG, and AI agents",
-    "section": "0.1 From LLM to agentic AI",
-    "text": "0.1 From LLM to agentic AI\nThe stack is easier to remember as four layers than as product names. Figure 2 (ByteByteGo) shows how each layer adds machinery beyond the previous one.\n\n\n\n\n\n\nFigure 2: LLM, RAG, AI agent, and agentic AI architectures (ByteByteGo).\n\n\n\nLLM. The model takes a user prompt and generates a response from learned parameters, predicting tokens one at a time. There is no external retrieval and no tool loop — only prompt in, text out.\nRAG. The user query goes to a retriever before the LLM. The retriever fetches relevant chunks from an indexed knowledge base and passes them with the query. The answer is grounded in that context, but grounding does not guarantee correctness if the index or retrieval step fails.\nAI agent. The system has a goal and tracks task state. It can plan, call tools, observe results, and repeat until the goal is met. That feedback loop is what separates an agent from a single chat reply.\nAgentic AI. One or more agents coordinate toward a shared objective through planning, tool use, and feedback. An orchestration layer schedules agents and workflows; they read and write shared state and call tools in the environment.\n\n\n\n\n\n\nNoteSingle agent or several\n\n\n\nSingle-agent system. One reasoning LLM that plans, picks a tool, and loops on its own until the task is done. Use a single agent when:\n\nthe task is a clear, linear sequence\none agent can hold the whole problem in its head\nyou want something simple to build and easy to debug\n\nMulti-agent system. An orchestrator that splits a task into subtasks and routes each one to a specialised agent. Use multi-agent when:\n\nsubtasks can run in parallel\none agent writes and another independently verifies the work\nthe problem is too big for one agent to coordinate alone\n\nSingle agents are cheaper and easier to build, but they hit a ceiling on complex work. Multi-agent systems are more capable and more reliable, but they add coordination cost. Start with a single agent. Move to multi-agent only when context or reliability become the bottleneck.\n\n\nFigure 3 (ByteByteGo) draws the same split: one control loop above, an orchestrator and specialist agents below.\n\n\n\n\n\n\nFigure 3: Single-agent architecture (one reasoning loop and one tool) versus multi-agent architecture (orchestrator, research agents, writer, and verifier) (ByteByteGo)."
+    "section": "1 From LLM to agentic AI",
+    "text": "1 From LLM to agentic AI\nThe stack is easier to remember as four layers than as product names. Figure 2 (ByteByteGo) shows how each layer adds machinery beyond the previous one.\n\n\n\n\n\n\nFigure 2: LLM, RAG, AI agent, and agentic AI architectures (ByteByteGo).\n\n\n\nLLM. The model takes a user prompt and generates a response from learned parameters, predicting tokens one at a time. There is no external retrieval and no tool loop — only prompt in, text out.\nRAG. The user query goes to a retriever before the LLM. The retriever fetches relevant chunks from an indexed knowledge base and passes them with the query. The answer is grounded in that context, but grounding does not guarantee correctness if the index or retrieval step fails.\nAI agent. The system has a goal and tracks task state. It can plan, call tools, observe results, and repeat until the goal is met. That feedback loop is what separates an agent from a single chat reply.\nAgentic AI. One or more agents coordinate toward a shared objective through planning, tool use, and feedback. An orchestration layer schedules agents and workflows; they read and write shared state and call tools in the environment.\n\n\n\n\n\n\nNoteSingle agent or several\n\n\n\nSingle-agent system. One reasoning LLM that plans, picks a tool, and loops on its own until the task is done. Use a single agent when:\n\nthe task is a clear, linear sequence\none agent can hold the whole problem in its head\nyou want something simple to build and easy to debug\n\nMulti-agent system. An orchestrator that splits a task into subtasks and routes each one to a specialised agent. Use multi-agent when:\n\nsubtasks can run in parallel\none agent writes and another independently verifies the work\nthe problem is too big for one agent to coordinate alone\n\nSingle agents are cheaper and easier to build, but they hit a ceiling on complex work. Multi-agent systems are more capable and more reliable, but they add coordination cost. Start with a single agent. Move to multi-agent only when context or reliability become the bottleneck.\n\n\nFigure 3 (ByteByteGo) draws the same split: one control loop above, an orchestrator and specialist agents below.\n\n\n\n\n\n\nFigure 3: Single-agent architecture (one reasoning loop and one tool) versus multi-agent architecture (orchestrator, research agents, writer, and verifier) (ByteByteGo)."
   },
   {
     "objectID": "theory/tools-vs-agents.html#sec-mcp-vs-fc",
     "href": "theory/tools-vs-agents.html#sec-mcp-vs-fc",
     "title": "MCP, RAG, and AI agents",
-    "section": "0.2 Tool access: function calling versus MCP",
-    "text": "0.2 Tool access: function calling versus MCP\nBoth patterns let an LLM choose a tool and let the runtime execute it, then return results so the model can finish the answer. The difference is where the function runs and how it is wired.\n\n\n\n\n\n\nFigure 4: Function calling (local functions on the user’s machine) versus MCP (remote servers).\n\n\n\nIn local function calling, tools are implemented in your application (or notebook). The runtime executes them on the user’s machine and passes structured results back to the LLM.\nIn MCP, tools can live on a remote server. The host follows the MCP protocol: discover tools, route calls, and return results across process or network boundaries — the pattern in Section 0.3 and the Python basic MCP server lab."
+    "section": "2 Tool access: function calling versus MCP",
+    "text": "2 Tool access: function calling versus MCP\nBoth patterns let an LLM choose a tool and let the runtime execute it, then return results so the model can finish the answer. The difference is where the function runs and how it is wired.\n\n\n\n\n\n\nFigure 4: Function calling (local functions on the user’s machine) versus MCP (remote servers).\n\n\n\nIn local function calling, tools are implemented in your application (or notebook). The runtime executes them on the user’s machine and passes structured results back to the LLM.\nIn MCP, tools can live on a remote server. The host follows the MCP protocol: discover tools, route calls, and return results across process or network boundaries — the pattern in Section 3 and the Python basic MCP server lab."
   },
   {
     "objectID": "theory/tools-vs-agents.html#sec-mcp",
     "href": "theory/tools-vs-agents.html#sec-mcp",
     "title": "MCP, RAG, and AI agents",
-    "section": "0.3 MCP: a standard way to plug tools in",
-    "text": "0.3 MCP: a standard way to plug tools in\nMCP is an open standard protocol. It connects AI models to external tools and data sources. These can be APIs, databases, or apps like Gmail, Slack, or GitHub. So instead of you writing the integration or doing the integration for each of these applications separately, MCP basically gives you a standard way to connect to these systems.\nIn Figure 1 the host (Claude Desktop, an IDE, an agent app) is an MCP client. It speaks one protocol to many MCP servers. Each server then does the proprietary work: call GitHub, query Postgres, read a folder.\nThat is why MCP shows up in this course after “tool calling” in Python. A tool is a function plus metadata. MCP is how that function is discovered and invoked across process boundaries, instead of being hard-wired into one notebook.\nSee the official specification at modelcontextprotocol.io. A minimal server lives in python/basic-mcp-server/.\n\n%%{init: {'theme': 'sandstone'}}%%\nflowchart TD\n  H[\"MCP host: IDE, desktop, agent\"] --&gt; C[\"MCP client\"]\n  C --&gt;|\"MCP protocol\"| SA[\"Server A: APIs\"]\n  C --&gt; SB[\"Server B: database\"]\n  C --&gt; SC[\"Server C: files\"]\n\n\n\n\n\n\n\n\n\nFigure 5: One protocol, many servers: hosts stay interchangeable; integrations live behind MCP servers."
+    "section": "3 MCP: a standard way to plug tools in",
+    "text": "3 MCP: a standard way to plug tools in\nMCP is an open standard protocol. It connects AI models to external tools and data sources. These can be APIs, databases, or apps like Gmail, Slack, or GitHub. So instead of you writing the integration or doing the integration for each of these applications separately, MCP basically gives you a standard way to connect to these systems.\nIn Figure 1 the host (Claude Desktop, an IDE, an agent app) is an MCP client. It speaks one protocol to many MCP servers. Each server then does the proprietary work: call GitHub, query Postgres, read a folder.\nThat is why MCP shows up in this course after “tool calling” in Python. A tool is a function plus metadata. MCP is how that function is discovered and invoked across process boundaries, instead of being hard-wired into one notebook.\nSee the official specification at modelcontextprotocol.io. A minimal server lives in python/basic-mcp-server/.\n\n%%{init: {'theme': 'sandstone'}}%%\nflowchart TD\n  H[\"MCP host: IDE, desktop, agent\"] --&gt; C[\"MCP client\"]\n  C --&gt;|\"MCP protocol\"| SA[\"Server A: APIs\"]\n  C --&gt; SB[\"Server B: database\"]\n  C --&gt; SC[\"Server C: files\"]\n\n\n\n\n\n\n\n\n\nFigure 5: One protocol, many servers: hosts stay interchangeable; integrations live behind MCP servers."
   },
   {
     "objectID": "theory/tools-vs-agents.html#sec-rag",
     "href": "theory/tools-vs-agents.html#sec-rag",
     "title": "MCP, RAG, and AI agents",
-    "section": "0.4 RAG: fetch context when the question arrives",
-    "text": "0.4 RAG: fetch context when the question arrives\nIn RAG, the model pulls the fresh information when a query comes. And this is why the model does not have to make stuff up on its own, but instead it fetches the fresh information from external data sources, like docs, PDFs, and databases, to give the most up-to-date answer to the prompt.\nThe numbered path in the middle of Figure 1 is a request–response pipeline:\n\nThe user asks a question.\nA retriever searches an index (embeddings, lexical search, or both).\nRelevant chunks come back from the knowledge base.\nQuestion plus chunks go to the LLM.\nThe LLM writes an answer grounded in that context.\n\n\n0.4.1 Chunking large documents\nStep 2 only works if sources were split into chunks when the index was built. Boundaries matter as much as embedding model choice: too large and the retriever dilutes the answer; too small and you lose the sentence that carried the definition. Figure 6 (ByteByteGo) lists eight strategies — there is no one-size-fits-all.\n\n\n\n\n\n\nFigure 6: Eight chunking strategies for RAG: fixed-size, recursive, document-based, semantic, LLM-based, agentic, late chunking, and hierarchical (ByteByteGo).\n\n\n\nFixed-size. Cuts text every fixed number of tokens, with a small overlap.\nRecursive. Splits on paragraphs first, falling back to lines then words and characters only when a piece is still too big.\nDocument-based. Splits wherever the document already marks a break — a heading, a chapter, an HTML tag — so a Markdown file can become one chunk per section on its own.\nSemantic. Embeds each sentence, checks its similarity to the one before it, and starts a new chunk when that similarity drops. This finds real topic shifts instead of guessing by length.\nLLM-based. Asks an LLM to rewrite the text as standalone propositions, one idea per line, and turns each into a chunk — high quality but expensive across a large corpus.\nAgentic. An AI agent reads each document, decides what it is (code, contract, table), and picks the chunking method for that file instead of one rule for everything.\nLate chunking. Runs the full document through an embedding model, then applies normal split boundaries and mean-pools within each boundary to create chunk embeddings.\nHierarchical. Breaks the document into layers — sections, paragraphs, then sentences — and indexes them with parent–child links so retrieval can zoom in or out.\n\n\n\n\n\n\nNote 1: Customising chunking in Cursor and Claude Code\n\n\n\nIn the IDE, much “RAG” is @-attached context: you point the agent at files or folders instead of querying a separate vector store. The host still has to fit that material into the token budget, so you customise how the agent reads attached corpora:\n\nName document roles (course theory, API spec, lab script) and which paths are canonical.\nPrefer document-based or hierarchical reading for structured Markdown: headings first, then the paragraph that answers the question.\nReserve fixed-size or recursive splits for offline indexing (PDF dumps, scraped HTML) in the Python labs.\nWhen attachments are huge, ask for a narrower @ scope before the model guesses from a partial view.\n\nSkill or rule? Use a project rule (.cursor/rules/…) for stable defaults: where docs live, how to prioritise @ context, and when to request a smaller attachment. Rules stay short and apply whenever you work in the repo. Use a project skill (.cursor/skills/…) when chunking is a repeatable workflow — choose a strategy per file type, run pre-processing scripts, rebuild embeddings, smoke-test retrieval. Skills suit multi-step procedures; rules suit everyday habits. For teaching with mostly @-driven context, start with a rule; add a skill once you automate offline indexing outside the chat.\n\n\nRAG does not, by itself, let the model send an email or delete a file. It changes what is in the prompt. If the index is stale, the answer is stale. If retrieval misses the right passage, the model may still invent a fluent gap-filler — which is why citations and chunk inspection belong in any serious RAG lab."
+    "section": "4 RAG: fetch context when the question arrives",
+    "text": "4 RAG: fetch context when the question arrives\nIn RAG, the model pulls the fresh information when a query comes. And this is why the model does not have to make stuff up on its own, but instead it fetches the fresh information from external data sources, like docs, PDFs, and databases, to give the most up-to-date answer to the prompt.\nThe numbered path in the middle of Figure 1 is a request–response pipeline:\n\nThe user asks a question.\nA retriever searches an index (embeddings, lexical search, or both).\nRelevant chunks come back from the knowledge base.\nQuestion plus chunks go to the LLM.\nThe LLM writes an answer grounded in that context.\n\n\n4.1 Chunking large documents\nStep 2 only works if sources were split into chunks when the index was built. Boundaries matter as much as embedding model choice: too large and the retriever dilutes the answer; too small and you lose the sentence that carried the definition. Figure 6 (ByteByteGo) lists eight strategies — there is no one-size-fits-all.\n\n\n\n\n\n\nFigure 6: Eight chunking strategies for RAG: fixed-size, recursive, document-based, semantic, LLM-based, agentic, late chunking, and hierarchical (ByteByteGo).\n\n\n\nFixed-size. Cuts text every fixed number of tokens, with a small overlap.\nRecursive. Splits on paragraphs first, falling back to lines then words and characters only when a piece is still too big.\nDocument-based. Splits wherever the document already marks a break — a heading, a chapter, an HTML tag — so a Markdown file can become one chunk per section on its own.\nSemantic. Embeds each sentence, checks its similarity to the one before it, and starts a new chunk when that similarity drops. This finds real topic shifts instead of guessing by length.\nLLM-based. Asks an LLM to rewrite the text as standalone propositions, one idea per line, and turns each into a chunk — high quality but expensive across a large corpus.\nAgentic. An AI agent reads each document, decides what it is (code, contract, table), and picks the chunking method for that file instead of one rule for everything.\nLate chunking. Runs the full document through an embedding model, then applies normal split boundaries and mean-pools within each boundary to create chunk embeddings.\nHierarchical. Breaks the document into layers — sections, paragraphs, then sentences — and indexes them with parent–child links so retrieval can zoom in or out.\n\n\n\n\n\n\nNote 1: Customising chunking in Cursor and Claude Code\n\n\n\nIn the IDE, much “RAG” is @-attached context: you point the agent at files or folders instead of querying a separate vector store. The host still has to fit that material into the token budget, so you customise how the agent reads attached corpora:\n\nName document roles (course theory, API spec, lab script) and which paths are canonical.\nPrefer document-based or hierarchical reading for structured Markdown: headings first, then the paragraph that answers the question.\nReserve fixed-size or recursive splits for offline indexing (PDF dumps, scraped HTML) in the Python labs.\nWhen attachments are huge, ask for a narrower @ scope before the model guesses from a partial view.\n\nSkill or rule? Use a project rule (.cursor/rules/…) for stable defaults: where docs live, how to prioritise @ context, and when to request a smaller attachment. Rules stay short and apply whenever you work in the repo. Use a project skill (.cursor/skills/…) when chunking is a repeatable workflow — choose a strategy per file type, run pre-processing scripts, rebuild embeddings, smoke-test retrieval. Skills suit multi-step procedures; rules suit everyday habits. For teaching with mostly @-driven context, start with a rule; add a skill once you automate offline indexing outside the chat.\n\n\nRAG does not, by itself, let the model send an email or delete a file. It changes what is in the prompt. If the index is stale, the answer is stale. If retrieval misses the right passage, the model may still invent a fluent gap-filler — which is why citations and chunk inspection belong in any serious RAG lab."
   },
   {
     "objectID": "theory/tools-vs-agents.html#sec-agents",
     "href": "theory/tools-vs-agents.html#sec-agents",
     "title": "MCP, RAG, and AI agents",
-    "section": "0.5 Agents: pursue a goal, not a single reply",
-    "text": "0.5 Agents: pursue a goal, not a single reply\nAn AI agent is kind of an AI system where the agent performs the task autonomously and takes the decisions. And then making sure everything is working fine, instead of a chatbot, which is really a request-response.\nThe right-hand column of Figure 1 is a loop: goal → plan → act → observe → re-plan, until a stopping condition. The “act” step is tool use against APIs, files, apps, databases, or memory.\nHadley Wickham’s one-line definition is enough for the R lab: an agent is a chatbot with at least one read tool and one write tool (A no bullshit guide to LLMs). Listing files then deleting CSVs is already an agent — and already a security problem. Treat “YOLO” file deletion as a teaching example, not a production pattern.\n\n%%{init: {'theme': 'sandstone'}}%%\nflowchart LR\n  G[\"Goal\"] --&gt; P[\"Plan\"]\n  P --&gt; A[\"Act with tools\"]\n  A --&gt; O[\"Observe\"]\n  O --&gt; R{\"Done?\"}\n  R --&gt;|no| P\n  R --&gt;|yes| X[\"Result\"]\n\n\n\n\n\n\n\n\n\nFigure 7: Agent control loop: choose an action, observe the environment, update the plan.\n\n\n\n\n\n\n0.5.1 How to choose\n\n\n\n\n\n\n\nNeed\nPattern\n\n\n\n\nThe answer lives in your documents\nRAG\n\n\nThe model must call many existing apps\nMCP (or equivalent tool gateway)\n\n\nThe task needs several steps and checks\nAgent loop\n\n\nOne shot: classify, extract, rewrite\nPlain chat (maybe structured output)\n\n\n\nCompose rather than pick a camp. A coding agent in Cursor is an agent host that speaks MCP to servers; it may also RAG over the repository. A RAG chatbot with no tools is still just request–response.\nThe Python chapters implement a tool and an MCP server. The R chapter implements the same ideas inside ellmer."
+    "section": "5 Agents: pursue a goal, not a single reply",
+    "text": "5 Agents: pursue a goal, not a single reply\nAn AI agent is kind of an AI system where the agent performs the task autonomously and takes the decisions. And then making sure everything is working fine, instead of a chatbot, which is really a request-response.\nThe right-hand column of Figure 1 is a loop: goal → plan → act → observe → re-plan, until a stopping condition. The “act” step is tool use against APIs, files, apps, databases, or memory.\nHadley Wickham’s one-line definition is enough for the R lab: an agent is a chatbot with at least one read tool and one write tool (A no bullshit guide to LLMs). Listing files then deleting CSVs is already an agent — and already a security problem. Treat “YOLO” file deletion as a teaching example, not a production pattern.\n\n%%{init: {'theme': 'sandstone'}}%%\nflowchart LR\n  G[\"Goal\"] --&gt; P[\"Plan\"]\n  P --&gt; A[\"Act with tools\"]\n  A --&gt; O[\"Observe\"]\n  O --&gt; R{\"Done?\"}\n  R --&gt;|no| P\n  R --&gt;|yes| X[\"Result\"]\n\n\n\n\n\n\n\n\n\nFigure 7: Agent control loop: choose an action, observe the environment, update the plan.\n\n\n\n\n\n\n5.1 How to choose\n\n\n\n\n\n\n\nNeed\nPattern\n\n\n\n\nThe answer lives in your documents\nRAG\n\n\nThe model must call many existing apps\nMCP (or equivalent tool gateway)\n\n\nThe task needs several steps and checks\nAgent loop\n\n\nOne shot: classify, extract, rewrite\nPlain chat (maybe structured output)\n\n\n\nCompose rather than pick a camp. A coding agent in Cursor is an agent host that speaks MCP to servers; it may also RAG over the repository. A RAG chatbot with no tools is still just request–response.\nThe Python chapters implement a tool and an MCP server. The R chapter implements the same ideas inside ellmer."
   },
   {
-    "objectID": "theory/tools-vs-agents.html#deep-literature-review-research-with-agents",
-    "href": "theory/tools-vs-agents.html#deep-literature-review-research-with-agents",
+    "objectID": "theory/tools-vs-agents.html#perspectives",
+    "href": "theory/tools-vs-agents.html#perspectives",
     "title": "MCP, RAG, and AI agents",
-    "section": "Deep literature review research with agents",
-    "text": "Deep literature review research with agents\n\nFigure 8 (ByteByteGo) is the same path as the list: plan the question, hand pieces to sub-agents, then synthesise and cite.\n\n\n\n\n\n\nFigure 8: How an LLM uses sub-agents for deep research: plan, tool calls in a sandbox, then a synthesiser and a citation agent (ByteByteGo).\n\n\n\n\nUnderstand the question and make a plan. It starts with the query, for example “Analyse the competitive landscape of AI agents in 2026.” The system does not dive in blindly. It may ask clarifying questions, then generate a plan and break the question into smaller tasks.\nSub-agents do the work. Each task goes to a sub-agent with one job. One of them might be asked for the latest Nvidia earnings. It chooses tools: search the web, open a page, or run code on the data. The calls go through a secure layer of APIs and services.\nPut it together. A synthesiser agent aggregates the results, names the themes, plans an outline, and drops duplicate material. A citation agent links each claim to its source and formats the reference. The result is a cited final output."
-  },
-  {
-    "objectID": "theory/tools-vs-agents.html#guardrails-for-agents",
-    "href": "theory/tools-vs-agents.html#guardrails-for-agents",
-    "title": "MCP, RAG, and AI agents",
-    "section": "Guardrails for agents",
-    "text": "Guardrails for agents\n\nFigure 9 (ByteByteGo) is the production path those five checks sit on: reject at the gateway, fall back on unsafe input, block an unauthorised tool, and send a high-risk action to a person.\n\n\n\n\n\n\nFigure 9: Twelve production guardrails around an agent loop, from authentication to output checks, with audit logs (ByteByteGo).\n\n\n\n\nInput screening. Every user request is scanned for prompt injection, sensitive data, and off-scope topics before the model sees it. Unsafe inputs return a fallback message.\nContext verification. Retrieved passages are checked for relevance, and the text passed into the prompt is sanitised, so a retrieved page cannot rewrite the instructions.\nResponse generation. The LLM reasons only over verified context.\nOutput validation. Every response is checked for groundedness, format, and safety before it leaves the system. Failures trigger up to two retries, then a safe fallback.\nOperational controls. A final layer enforces limits, logs every call, and routes low-confidence or high-risk actions to humans."
+    "section": "Perspectives",
+    "text": "Perspectives"
   },
   {
     "objectID": "index.html",
