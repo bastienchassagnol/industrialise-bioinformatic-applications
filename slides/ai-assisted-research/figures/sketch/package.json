@@ -1,0 +1,12 @@
+{
+  "name": "deck-sketches",
+  "private": true,
+  "type": "module",
+  "description": "Excalidraw-style figures for the AI-assisted research deck, drawn with rough.js.",
+  "dependencies": {
+    "roughjs": "4.6.6"
+  },
+  "scripts": {
+    "build": "for f in fig-harness-levels fig-agent-files; do node $f.mjs ../$f-edit.svg && inkscape ../$f-edit.svg --export-text-to-path --export-plain-svg -o ../$f.svg; done"
+  }
+}

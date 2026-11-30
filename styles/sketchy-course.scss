@@ -10,6 +10,12 @@ $font-weight-base: 500;
 $font-size-base: 1.1rem;
 $headings-color: #212529;
 
+// Sketchy pairs a white navbar with white link text, so the tabs only
+// showed on hover. Dark text on the light bar, green on hover and active.
+$navbar-bg: #ffffff;
+$navbar-fg: #212529;
+$navbar-hl: $primary;
+
 /*-- scss:rules --*/
 .navbar {
   border-bottom: 2px solid #333;

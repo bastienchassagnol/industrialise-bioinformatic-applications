@@ -22,3 +22,16 @@ Elsewhere in this repository the rule is unchanged.
    photorealism. Say in the alt text that the picture is generated.
    Never generate a data plot, a statistical display, a micrograph, or
    anything offered as evidence. Auslander rule 1 still applies to results.
+
+## Emoji and preview links in `slides/ai-assisted-research/`
+
+- **Emoji:** the deck sets `from: markdown+emoji`. Write GitHub
+  shortcodes (`:robot:`, `:white_check_mark:`), never pasted Unicode;
+  the list is the
+  [emoji cheat sheet](https://gist.github.com/rxaviers/7360908). One
+  emoji per slide title or card heading at most; none in figures, code,
+  or alt text. Check the render: an unknown shortcode stays as literal
+  text.
+- **Preview links:** `preview-links: true` opens links in an iframe. Sites
+  that refuse framing (GitHub, arXiv, Mintlify docs, PLoS) get
+  `{preview-link="false"}` after the link.

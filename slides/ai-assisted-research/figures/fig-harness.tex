@@ -1,0 +1,17 @@
+% The harness wraps the model. Position only: nothing flows.
+\documentclass[border=8pt]{standalone}
+\input{tikz-setup.tex}
+\begin{document}
+\begin{tikzpicture}
+  \node[tealbox, text width=34mm, minimum height=20mm] (m) {\textbf{LLM}\\[1mm] predicts text};
+  \node[box, above=7mm of m, text width=62mm] (f) {\textbf{Files and context} it can see};
+  \node[box, right=7mm of m, text width=40mm] (t) {\textbf{Tools} and their permissions};
+  \node[box, below=7mm of m, text width=62mm] (mem) {\textbf{Memory} across turns and sessions};
+  \node[box, left=7mm of m, text width=40mm] (l) {\textbf{Long tasks}: plans, todos, sub-agents};
+  \begin{scope}[on background layer]
+    \node[draw=ink, line width=1.4pt, rounded corners=6pt, fill=paper, inner sep=5mm,
+      fit=(f)(t)(mem)(l), label={[font=\bfseries, text=ink, anchor=south west]north west:Harness}] {};
+  \end{scope}
+  \node[warnbox, below=12mm of mem, text width=110mm] {Same model, different harness, different capabilities.};
+\end{tikzpicture}
+\end{document}

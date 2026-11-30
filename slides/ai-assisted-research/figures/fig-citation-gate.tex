@@ -1,0 +1,23 @@
+% Writing and reviewing share one gate on references. Arrows are document flow.
+\documentclass[border=8pt]{standalone}
+\input{tikz-setup.tex}
+\begin{document}
+\begin{tikzpicture}[node distance=5mm]
+  \node[tag, text width=22mm, font=\small\bfseries] (lw) {Writing};
+  \node[box, text width=28mm, right=of lw] (z) {Zotero\\ library};
+  \node[box, text width=28mm, right=of z] (k) {citation key,\\ curated \texttt{.bib}};
+  \node[tag, text width=22mm, font=\small\bfseries, below=16mm of lw] (lr) {Reviewing};
+  \node[box, text width=28mm, right=of lr] (m) {manuscript,\\ parsed locally};
+  \node[box, text width=28mm, right=of m] (s) {claim--evidence\\ matrix, search};
+  \node[tealbox, text width=38mm, right=10mm of k, yshift=-12mm] (g)
+    {\textbf{Gate}\\[1mm] cite only what Zotero\\ or a logged search\\ returned};
+  \node[box, text width=26mm, right=8mm of g] (out) {\texttt{@key} or\\ review comment};
+  \draw[arr] (z) -- (k);
+  \draw[arr] (m) -- (s);
+  \draw[arr] (k.east) -- (g.north west);
+  \draw[arr] (s.east) -- (g.south west);
+  \draw[arr] (g) -- (out);
+  \node[warnbox, anchor=north west, text width=150mm] at ($(m.south west)+(0,-7mm)$)
+    {The model's memory is a lead to check, not a reference.};
+\end{tikzpicture}
+\end{document}

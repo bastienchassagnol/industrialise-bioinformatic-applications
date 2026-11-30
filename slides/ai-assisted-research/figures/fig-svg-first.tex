@@ -1,0 +1,18 @@
+% TikZ figure build, SVG first. Arrows are build order.
+\documentclass[border=8pt]{standalone}
+\input{tikz-setup.tex}
+\begin{document}
+\begin{tikzpicture}[node distance=4mm]
+  \node[tealbox, text width=26mm] (a) {\textbf{\texttt{name.tex}}\\[1mm] standalone,\\ the source};
+  \node[box, text width=26mm, right=of a] (b) {\textbf{PDF}\\[1mm] one\\ LuaLaTeX run};
+  \node[box, text width=26mm, right=of b] (c) {\textbf{Editable SVG}\\[1mm] labels as\\ live text};
+  \node[box, text width=26mm, right=of c] (d) {\textbf{Portable SVG}\\[1mm] all glyphs\\ as outlines};
+  \node[box, text width=26mm, right=of d] (e) {\textbf{Final PDF}\\[1mm] for the\\ manuscript};
+  \draw[arr] (a) -- (b);
+  \draw[arr] (b) -- (c);
+  \node[tag, text width=90mm, below=5mm of b.south east, anchor=north west, xshift=-30mm]
+    {\texttt{qpdf} and \texttt{sed} rename the maths font,\\ so Inkscape keeps labels as text and outlines maths.};
+  \draw[arr] (c) -- (d);
+  \draw[arr] (d) -- (e);
+\end{tikzpicture}
+\end{document}

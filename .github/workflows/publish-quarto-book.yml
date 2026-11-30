@@ -20,6 +20,7 @@ on:
       - "reproducibility/**"
       - "styles/**"
       - "figures/**"
+      - "slides/**"
       - "_extensions/**"
       - ".github/workflows/publish-quarto-book.yml"
 

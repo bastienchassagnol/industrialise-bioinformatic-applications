@@ -1,0 +1,20 @@
+% Retrieval-augmented generation. Arrows are data flow for one question.
+\documentclass[border=8pt]{standalone}
+\input{tikz-setup.tex}
+\begin{document}
+\begin{tikzpicture}[node distance=8mm]
+  \node[box, text width=26mm] (q) {\textbf{Question}};
+  \node[tealbox, text width=30mm, right=of q] (r) {\textbf{Retriever}\\[1mm] searches\\ the index};
+  \node[box, text width=32mm, right=of r] (c) {\textbf{Chunks}\\[1mm] the passages\\ that match};
+  \node[tealbox, text width=30mm, right=of c] (m) {\textbf{LLM}\\[1mm] question\\ plus chunks};
+  \node[box, text width=28mm, right=of m] (a) {\textbf{Answer}\\[1mm] grounded,\\ with sources};
+  \node[box, text width=46mm, below=10mm of r] (kb) {\textbf{Index}, built beforehand\\ docs, PDFs, databases};
+  \draw[arr] (q) -- (r);
+  \draw[arr] (r) -- (c);
+  \draw[arr] (c) -- (m);
+  \draw[arr] (m) -- (a);
+  \draw[arr] (kb) -- (r);
+  \draw[arr] (q.north) -- ++(0,13mm) -| (m.north);
+  \node[warnbox, right=10mm of kb, text width=82mm] {A stale index gives a stale answer. A missed passage invites a fluent guess.};
+\end{tikzpicture}
+\end{document}

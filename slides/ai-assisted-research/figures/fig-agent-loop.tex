@@ -1,0 +1,22 @@
+% Agent control loop. Arrows are the order of steps.
+\documentclass[border=8pt]{standalone}
+\input{tikz-setup.tex}
+\usetikzlibrary{shapes.geometric}
+\begin{document}
+\begin{tikzpicture}[node distance=9mm]
+  \node[box, text width=24mm] (g) {\textbf{Goal}};
+  \node[box, text width=26mm, right=of g] (p) {\textbf{Plan}\\[1mm] next step,\\ todo list};
+  \node[tealbox, text width=28mm, right=of p] (a) {\textbf{Act}\\[1mm] call a tool};
+  \node[box, text width=26mm, right=of a] (o) {\textbf{Observe}\\[1mm] output,\\ errors, tests};
+  \node[draw=ink, line width=0.9pt, diamond, aspect=1.6, inner sep=1pt, right=of o, align=center, fill=white] (d) {Done?};
+  \node[box, text width=22mm, right=of d] (x) {\textbf{Result}};
+  \node[box, text width=58mm, below=9mm of a] (tools) {bash, files, APIs, MCP servers, sub-agents};
+  \draw[arr] (g) -- (p);
+  \draw[arr] (p) -- (a);
+  \draw[arr] (a) -- (o);
+  \draw[arr] (o) -- (d);
+  \draw[arr] (d) -- node[tag, above, text width=8mm] {yes} (x);
+  \draw[arr] (d.north) -- ++(0,9mm) -| node[tag, pos=0.25, above] {no: re-plan} (p.north);
+  \draw[arr, <->] (a) -- (tools);
+\end{tikzpicture}
+\end{document}

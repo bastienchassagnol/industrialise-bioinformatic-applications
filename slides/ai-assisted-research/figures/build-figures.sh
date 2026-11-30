@@ -3,7 +3,10 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-for tex in fig-*.tex; do
+# Pass file names to rebuild only those; the default rebuilds every figure.
+files=("$@")
+[ ${#files[@]} -eq 0 ] && files=(fig-*.tex)
+for tex in "${files[@]}"; do
   stem="${tex%.tex}"
   lualatex -interaction=nonstopmode -halt-on-error "$tex"
   qpdf --qdf --object-streams=disable "${stem}.pdf" "${stem}-qdf.pdf"

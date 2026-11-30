@@ -58,10 +58,13 @@ tests/testthat/simulations/
 # my folders
 # Track Quarto slide sources; ignore bulky legacy decks and render output
 slides/**/*.pdf
+# Open-access papers shown as iframe backgrounds in the AI-assisted research deck
+!slides/ai-assisted-research/papers/*.pdf
 slides/**/*.pptx
 slides/**/*.docx
 slides/**/*.html
 slides/.quarto/
+slides/ai-assisted-research/figures/sketch/node_modules/
 data/raw-data/
 # Rendered website (CI publishes the gh-pages branch; do not commit docs/)
 docs

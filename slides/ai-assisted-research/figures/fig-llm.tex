@@ -1,0 +1,16 @@
+% A bare LLM: prompt in, one token at a time, text out. Arrows are data flow.
+\documentclass[border=8pt]{standalone}
+\input{tikz-setup.tex}
+\begin{document}
+\begin{tikzpicture}[node distance=9mm]
+  \node[box] (p) {\textbf{Prompt}\\[1mm] your question,\\ as tokens};
+  \node[tealbox, right=of p] (m) {\textbf{LLM}\\[1mm] fixed weights,\\ learned once};
+  \node[box, right=of m] (t) {\textbf{Next token}\\[1mm] the most likely\\ continuation};
+  \node[box, right=of t] (o) {\textbf{Text}\\[1mm] a fluent\\ answer};
+  \draw[arr] (p) -- (m);
+  \draw[arr] (m) -- (t);
+  \draw[arr] (t) -- (o);
+  \draw[arr] (t.north) -- ++(0,8mm) -| node[tag, pos=0.25, above] {append it, predict again} (m.north);
+  \node[warnbox, below=9mm of m.south east, text width=95mm] {No retrieval, no tools, no memory between chats.};
+\end{tikzpicture}
+\end{document}

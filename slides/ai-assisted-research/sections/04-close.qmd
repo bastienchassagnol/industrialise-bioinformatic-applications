@@ -48,6 +48,56 @@ This is a position, not a result.
 The closing slide is the speaker's view of what the tools are for. The four claims are not attributed to Auslander, Bridgeford, or Song. The picture is a generated illustration of that division of labour.
 :::
 
+## Take-away: do :white_check_mark:
+
+::: {.cards}
+::: {.card}
+**:hammer_and_wrench: Set up**
+Define the problem and the tests. Types and linters on. Commit before a big change. Keep backups.
+:::
+::: {.card}
+**:dart: Give a target**
+"Make these three failing tests pass without changing the tests."
+:::
+::: {.card}
+**:scissors: Keep prompts small**
+One endpoint, one function, one fix. Not "build me a complete API".
+:::
+::: {.card}
+**:clipboard: Give context**
+Paste the actual error. Copy fast-moving docs into the repository.
+:::
+:::
+
+[After the [SIB agents course](https://sib-swiss.github.io/llm-biodata-training/?p=agents), "Do" slides, MIT licence.]{.credit}
+
+::: {.notes}
+The four "do" slides of the SIB course, condensed. A failing test is an unambiguous target the agent can check by itself. A small prompt keeps the diff reviewable. The real error message and the current documentation replace guesses from the model's training data, which stops at its knowledge cutoff.
+:::
+
+## Take-away: do not :no_entry:
+
+::: {.cards}
+::: {.card}
+**:see_no_evil: Over-delegate**
+Read the code, run the tests, review security. The agent sounds confident when it is wrong. You are the last line of defence.
+:::
+::: {.card}
+**:bomb: Let it act irreversibly alone**
+Dropping a table, pushing to production, deleting files: a human approves. Grant only what the task needs. Keep offline backups.
+:::
+::: {.card}
+**:crystal_ball: Treat it as an oracle**
+Check biology against UniProt, Ensembl, or PubMed. Prefer tools with live data. No source, no conclusion.
+:::
+:::
+
+[After the [SIB agents course](https://sib-swiss.github.io/llm-biodata-training/?p=agents), "Don't" slides, MIT licence.]{.credit}
+
+::: {.notes}
+The three "don't" slides of the SIB course. The second one is the reason for the permission prompts in Claude Code and for never running with permission checks switched off before you know every tool the agent will call. The third one is the bibliography rule of this deck seen from the user side: a claim without a source is a starting point, not a conclusion.
+:::
+
 ## References {.smaller}
 
 ::: {#refs}

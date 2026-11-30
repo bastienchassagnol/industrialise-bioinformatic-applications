@@ -1,0 +1,18 @@
+% data-visualisation workflow, then a human gate. Arrows are order of work.
+\documentclass[border=8pt]{standalone}
+\input{tikz-setup.tex}
+\begin{document}
+\begin{tikzpicture}[node distance=4mm]
+  \node[box, text width=24mm] (a) {\textbf{Inspiration}\\[1mm] gallery\\ search};
+  \node[box, text width=24mm, right=of a] (b) {\textbf{Chooser}\\[1mm] data type\\ and purpose};
+  \node[box, text width=24mm, right=of b] (c) {\textbf{ggplot2}\\[1mm] house\\ theme};
+  \node[box, text width=24mm, right=of c] (d) {\textbf{Checklist}\\[1mm] Holtz\\ caveats};
+  \node[box, text width=24mm, right=of d] (e) {\textbf{Roast}\\[1mm] every card,\\ flag or skip};
+  \node[tealbox, text width=24mm, right=8mm of e] (h) {\textbf{You}\\[1mm] fix, then\\ publish};
+  \draw[arr] (a) -- (b);
+  \draw[arr] (b) -- (c);
+  \draw[arr] (c) -- (d);
+  \draw[arr] (d) -- (e);
+  \draw[arr] (e) -- (h);
+\end{tikzpicture}
+\end{document}

@@ -1,18 +1,570 @@
-## Rules and skills load for a reason
+## An LLM predicts the next token :speech_balloon:
+
+![](figures/fig-llm.svg){width=92% fig-alt="A prompt enters the LLM, which has fixed weights. The model outputs the most likely next token, appends it, and predicts again, until a fluent answer comes out. A note says: no retrieval, no tools, no memory between chats."}
+
+::: incremental
+- Prompt in, text out. The weights do not change while you chat
+- Fluent is not the same as true
+:::
+
+::: {.notes}
+A bare large language model takes the prompt as tokens and predicts the next token from weights learned once, during training. It appends that token and predicts again. There is no retrieval, no tool call, and nothing remembered between two chats. Every layer on the next slides adds machinery around this same predictor; none of them changes how it predicts.
+:::
+
+## Three eras, from autocomplete to tool calls :calendar:
+
+![](figures/fig-timeline.svg){width=95% fig-alt="Timeline from 2018 to 2026. Pre-training, 2018 to 2022: next-token prediction on books and the web, like advanced autocomplete. Alignment, 2022 to 2023: supervised fine-tuning and RLHF, answers instructions. Tool use, 2023 to today: function calling and agentic fine-tuning, writes a tool call when it hits a limit."}
+
+[Redrawn from the timeline table of the [SIB agents course](https://sib-swiss.github.io/llm-biodata-training/?p=agents), MIT licence.]{.credit}
+
+::: {.notes}
+The SIB course splits the history into three eras by training technique. Pre-training teaches language and facts by next-token prediction. Alignment, with supervised fine-tuning and reinforcement learning from human feedback, turns the predictor into an assistant that follows instructions. Since 2023, models are also trained to emit structured tool calls, which is what a harness needs to run them as agents. The dates are the course's periods, not release dates of particular models.
+:::
+
+## A harness turns a model into an agent :gear:
+
+![](figures/fig-harness.svg){width=68% fig-alt="An LLM box sits inside a larger box labelled harness. Around the model: files and context it can see, tools and their permissions, memory across turns and sessions, and long tasks with plans, todos and sub-agents. A note says: same model, different harness, different capabilities."}
+
+[After the [SIB agents course](https://sib-swiss.github.io/llm-biodata-training/?p=agents), "The agent harness", MIT licence.]{.credit}
+
+::: {.notes}
+A raw model only predicts text. The harness is everything wrapped around it: the loop, the tools, the context, and the permissions. It decides what files the model can see, which tools it can call and with what rights, how memory persists between turns and sessions, and how long tasks are planned and split. Claude Code, Cursor and the Pi harness we run on the cluster are harnesses. The same model behaves very differently in each.
+:::
+
+## MCP: one protocol to plug tools in :electric_plug:
 
 ::::: {.columns}
-::: {.column width="50%"}
-[![](images/rules-map.svg){width=100% fig-alt="Map of the agent rules, grouped by when they load."}](images/rules-map.svg)
+::: {.column width="52%"}
+![](../../figures/bytebytego-mcp-vs-function-calling.jpg){.lightbox width=100% fig-alt="ByteByteGo diagram. Function calling runs local functions on the user's machine. MCP routes tool calls to remote servers through one protocol."}
+
+[ByteByteGo.]{.credit}
 :::
-::: {.column width="50%"}
-[![](images/skills-map.svg){width=100% fig-alt="Map of the agent skills and their reference files."}](images/skills-map.svg)
+::: {.column width="48%"}
+::: incremental
+- **Function calling:** the tool runs inside your app
+- **MCP:** the tool lives on a server. The host discovers it and routes the call
+- A server exposes tools, resources, and prompts
+- The model sees the name, docstring, and typed arguments. Never the code
+:::
 :::
 :::::
 
-Click a map to enlarge it. Writing, figures, statistics, citations, and ponytail are the rules that change an answer.
+::: {.notes}
+In both patterns the model chooses a tool and the runtime executes it, then returns the result. The difference is where the function runs and how it is wired. With local function calling, the tool is code in your own application. With the Model Context Protocol, a host such as Claude Code or Cursor speaks one protocol to many servers, which run as a local subprocess over stdio or as a remote HTTP endpoint. Each server exposes tools that act, resources that can be read without side effects, and reusable prompts. The Python lab of this course builds a minimal server.
+:::
+
+## RAG: fetch the context when the question arrives :mag:
+
+![](figures/fig-rag.svg){width=95% fig-alt="The question goes to a retriever that searches an index built beforehand from docs, PDFs and databases. Matching chunks go to the LLM with the question, which writes an answer grounded in the chunks. A note says a stale index gives a stale answer and a missed passage invites a fluent guess."}
+
+::: incremental
+- Retrieval changes what is in the prompt. It does not add actions
+- Chunking decides what the retriever can find
+:::
 
 ::: {.notes}
-The two SVGs are copies of the ubuntu-genesis bundle maps, drawn in TikZ. Always-on rules include scope, scientific writing, figures, code intelligence, and the token budget. File-triggered rules include the R and Python styles, package checks, visualisation, bibliography, and ponytail. Skills are the longer procedures: reveal.js, deslop, paper-orchestra, graphify, and the visualisation gallery. agent-sync copies this bundle to the home directories and to the cluster account.
+Retrieval-augmented generation is a request–response pipeline: the question goes to a retriever, the retriever searches an index built beforehand, and the matching chunks travel with the question to the model. The answer is grounded in those chunks, which is not the same as correct. If the index is stale, the answer is stale; if retrieval misses the passage, the model may still write a fluent gap-filler. That is why citations and chunk inspection belong in any RAG work. RAG by itself cannot send an email or edit a file.
+:::
+
+## An AI agent runs tools in a loop toward a goal :robot:
+
+![](figures/fig-agent-loop.svg){width=95% fig-alt="Goal, then plan, then act by calling a tool such as bash, files, APIs, MCP servers or sub-agents, then observe the output, errors and tests. If not done, re-plan; if done, return the result."}
+
+> An LLM agent runs tools in a loop to achieve a goal. [SIB agents course]{.credit}
+
+::: {.notes}
+The agent keeps a goal and a task state, plans the next step, acts with a tool, observes the result, and loops until a stopping condition. Hadley Wickham's minimal definition is a chatbot with at least one read tool and one write tool: listing files and then deleting them is already an agent, and already a security problem. Coding agents add diagnostics from the language server, todo lists for planning, and summarisation when the conversation grows too long.
+:::
+
+## Agentic AI: several agents, one shared objective :busts_in_silhouette:
+
+::::: {.columns}
+::: {.column width="55%"}
+![](../../figures/deep-research-agents.jpg){.lightbox width=100% fig-alt="ByteByteGo diagram of deep research. A lead agent plans, sub-agents call tools in a sandbox, then a synthesiser and a citation agent produce the cited output."}
+
+[ByteByteGo.]{.credit}
+:::
+::: {.column width="45%"}
+Example: a deep literature review
+
+::: incremental
+1. Plan the question, split it into tasks
+2. Sub-agents search, open, and run code
+3. A synthesiser merges. A citation agent links each claim to a source
+:::
+:::
+:::::
+
+::: {.notes}
+Agentic AI coordinates several agents toward one objective. An orchestrator schedules them; they read and write shared state and call tools. Deep research is the standard example: plan and clarify, hand narrow tasks to sub-agents, then synthesise and cite. Start with a single agent. Move to several only when context or reliability becomes the bottleneck, because coordination has a cost. The citation agent does not remove the need to check the sources; that is the citation gate later in this section.
+:::
+
+## Same model, six harnesses :ladder:
+
+![](figures/fig-harness-levels.svg){.lightbox width=100% fig-alt="Hand-drawn style infographic, drawn with rough.js, not generated. Six blocks rise from left to right: NotebookLM, chat webapps, self-hosted chat, LLM wiki, coding agents, and remote agents. Each says what the model sees, what it does, and who holds the controls, from locked to a corpus up to runs on its own. A callout on remote agents says: ours, a Pi harness on the remote MMG cluster. An arrow along the bottom reads more control, more capability, and more risk."}
+
+[After the [SIB agents course](https://sib-swiss.github.io/llm-biodata-training/?p=agents), "The spectrum", MIT licence.]{.credit}
+
+::: {.notes}
+This is the SIB table redrawn as a staircase. On the left the vendor or the corpus sets the limits. Self-hosted chat and an LLM wiki hand the choice of model and tools to you. Coding agents act on your machine with bash, MCP servers and skills. Remote agents run on their own, with scheduled jobs and shared drives. We run a Pi harness on the MMG cluster, which puts us on the last step: the most capable and the one that needs the strictest permissions and backups.
+:::
+
+## Pick the interface, then the harness :computer:
+
+::: {.cards}
+::: {.card}
+**:keyboard: CLI**
+:white_check_mark: Runs over SSH, on a cluster
+
+:white_check_mark: Fits neovim and terminals
+
+:warning: Weak for rich reactive views
+:::
+::: {.card}
+**:desktop_computer: Desktop app**
+:white_check_mark: Tasks beyond code: writing, research
+
+:white_check_mark: Runs apart from the editor
+
+:warning: Risks rebuilding a small IDE
+:::
+::: {.card}
+**:memo: Inside the IDE**
+:white_check_mark: Same diagnostics as you
+
+:white_check_mark: Easy to edit what it wrote
+
+:white_check_mark: Fits the setup you have
+:::
+:::
+
+Quick picks from the course: tokens for money, Claude Code or Codex. IDE integration, Cursor, Copilot, or Antigravity. Open source, OpenCode.
+
+[[SIB agents course](https://sib-swiss.github.io/llm-biodata-training/?p=agents), MIT licence. Their picks, not a benchmark.]{.credit}
+
+::: {.notes}
+The SIB course compares three ways to drive a coding agent. A command-line agent is the one that works on the MMG cluster over SSH. A desktop app separates the agent from the editor and suits writing and research. An agent inside the IDE sees the same linter and language server diagnostics as you. The quick picks are the course authors' judgement at the time of writing, not a measured comparison; tools move between these categories every few months.
+:::
+
+## Open standards make a harness portable :jigsaw:
+
+::: incremental
+- [AGENTS.md](https://agents.md/) or CLAUDE.md: instructions loaded on every run
+- [MCP](https://modelcontextprotocol.io){preview-link="false"}: tools and resources, one protocol
+- [Skills](https://agentskills.io){preview-link="false"}: instructions and scripts pulled in on need
+- [Spec-driven development](https://github.com/github/spec-kit){preview-link="false"}: the spec in Markdown, the agent implements it
+:::
+
+[Agent-to-agent: [A2A](https://a2a-protocol.org/latest/). Agent-to-interface: [AG-UI](https://ag-ui.com){preview-link="false"}. After the [SIB agents course](https://sib-swiss.github.io/llm-biodata-training/?p=agents).]{.credit}
+
+::: {.notes}
+A harness is only as useful as the context and tools you can plug into it. Because these formats are shared, the same instructions, servers and skills work in Claude Code, Cursor, Codex and the Pi harness. That portability is what lets one bundle serve the laptop and the cluster, which is the next slide.
+:::
+
+## Claude Code and Cursor read the same layers :card_index_dividers:
+
+![](figures/fig-agent-files.svg){.lightbox width=88% fig-alt="Hand-drawn style table, drawn with rough.js. One bundle in git, ubuntu-genesis, is copied by agent-sync to Claude Code and Cursor. Rows: instructions, rules, skills, hooks and MCP servers. For each tool, a home path for every project and a repository path for this project. The rules and skills rows are shaded: agent-sync writes them."}
+
+::: {.notes}
+Both tools read the same five layers, at two scopes: your home directory for every project, and the repository for the team. Claude Code adds a third, personal scope inside a project, CLAUDE.local.md and settings.local.json, which stay out of git. Settings files are strict JSON and list keys merge across files; slash status shows which files loaded. Claude Code reads AGENTS.md when a repository has no CLAUDE.md. The shaded rows are what agent-sync writes, so a rule edited once reaches both tools.
+:::
+
+## AGENTS.md: what the agent reads on every run :memo:
+
+::::: {.columns}
+::: {.column width="50%"}
+::: incremental
+- User level for all projects. Project level at the root
+- Too long, vague, or contradictory instructions lower performance
+- Here it also names the rule packs to copy
+:::
+
+[[arXiv:2602.11988](https://arxiv.org/abs/2602.11988){preview-link="false"}, [arXiv:2601.20404](https://arxiv.org/abs/2601.20404){preview-link="false"}, cited by the SIB course.]{.credit}
+:::
+::: {.column width="50%"}
+````markdown
+# Agent orientation
+Quarto website. `docs/` is rendered
+and gitignored.
+
+```yaml
+# read by agent-sync install-project
+packs:
+  - quarto-only
+project_rules: copy
+```
+````
+:::
+:::::
+
+::: {.notes}
+AGENTS.md tells the agent what it needs on every run: what the project is, where things live, and the conventions. The SIB course cites two 2026 preprints reporting that poorly designed instruction files can reduce performance, so the file stays short. In this setup the file carries one extra element: a yaml block that agent-sync reads to decide which rule packs to copy into the repository. The block on the slide is an illustration of the format, with the quarto-only pack.
+:::
+
+## Skills load only when they are relevant :toolbox:
+
+```markdown
+---
+name: bioinformatics
+description: Transcriptomics and proteomics from counts or
+  intensities. R/Bioconductor first. Routes to references/.
+---
+```
+
+::: incremental
+- Only the description sits in context. The body loads on need
+- A skill runs on your machine. An MCP server can run remotely
+:::
+
+[After the [SIB agents course](https://sib-swiss.github.io/llm-biodata-training/?p=agents). Browse [skills.sh](https://skills.sh){preview-link="false"}.]{.credit}
+
+::: {.notes}
+A skill is a folder with a Markdown file and YAML frontmatter, optionally with scripts and reference files. The harness keeps only the short description in context and reads the body when it decides the skill is relevant, which saves context but can also fail to trigger. A skill can carry malicious code like any package, and some published skills have stolen credentials: install only what you have read, and pin a version or a commit.
+:::
+
+## Rules: short, and loaded by a trigger :straight_ruler:
+
+```yaml
+---
+description: Smallest complete change
+paths:
+  - "**/*.{py,R,r,js,ts,tsx,sh}"
+  - "**/{pyproject.toml,DESCRIPTION}"
+---
+```
+
+::: incremental
+- Always loaded: scope, writing, figures, code intelligence, token budget
+- Loaded when a matching file is open: R, packages, LaTeX, citations
+:::
+
+::: {.notes}
+A rule is short and normative. The frontmatter on the slide is ponytail's: it loads only when a code file is open. Rules without paths load in every session, so they cost context in every turn and are kept to the five that change most answers. A rule says what to do; a skill says how, at length. When a rule grows a procedure, the procedure moves to a skill.
+:::
+
+## One bundle, kept in sync by hooks :arrows_counterclockwise:
+
+![](figures/fig-agent-sync.svg){width=95% fig-alt="The bundle in git, ubuntu-genesis, feeds agent-sync.sh, which copies rules and skills to the laptop homes, to project rules named in AGENTS.md, and to the MMG cluster home. Publish sends an edit made in a home back to git. Dashed triggers: SessionStart runs verify, editing a rule runs publish then redeploy, git pull runs the post-merge hook, and PreToolUse before a plot runs dataviz-nudge, which asks for the inspiration step."}
+
+[Solid arrows: files copied. Dashed arrows: what starts a run. Source: [ubuntu-genesis agent bundle](https://bastienchassagnol.github.io/ubuntu-genesis/software.html#sec-agent-bundle).]{.credit}
+
+::: {.notes}
+The bundle is the git source of truth for rules and skills. install-user copies every rule and skill to the Claude Code and Cursor homes and removes those deleted from the bundle; install-project copies the packs named in a repository's AGENTS.md. Three hooks keep the copies honest: a SessionStart hook verifies them, an edit hook publishes a change made in a home back into the bundle and redeploys it, and a git post-merge hook redeploys after a pull, which is how the cluster account stays current. A fourth hook, dataviz-nudge, fires before a plotting script is written and asks for the inspiration step of the visualisation workflow.
+:::
+
+## The rules, grouped by when they load {.center}
+
+![](images/rules-map.svg){.lightbox width=92% fig-align="center" fig-alt="Map of the agent rules, grouped by when they load."}
+
+Click to enlarge. The next slides open eight of them.
+
+::: {.notes}
+The map is a copy of the ubuntu-genesis bundle map, drawn in TikZ. Orange rules load in every session: scope, scientific writing, figures, code intelligence, and the token budget. Blue rules load when a matching file is open: the R and Python styles, package checks, visualisation, bibliography, LaTeX, symbolic verification, and ponytail.
+:::
+
+## The skills, and the files they read on demand {.center}
+
+![](images/skills-map.svg){.lightbox width=92% fig-align="center" fig-alt="Map of the agent skills and their reference files."}
+
+Click to enlarge. Three of them get a closer look after the rules.
+
+::: {.notes}
+Skills are the longer procedures: reveal.js, deslop, paper-orchestra, graphify, peer review, bioinformatics, and the visualisation gallery. Each main skill sits on top; its reference files and scripts are summarised below it, and the model reads only the one it needs. agent-sync copies this bundle to the home directories and to the cluster account.
+:::
+
+## Read less: CodeGraph for code, Graphify for documents
+
+| Question | Tool | Index | Built |
+| --- | --- | --- | --- |
+| Callers, callees, impact of an edit in source | CodeGraph, `codegraph_explore` | `.codegraph/`: symbols and call edges | `codegraph init`, then updated live |
+| Links across chapters, vignettes, papers, PDFs | Graphify, `graphify query`, `path`, `explain` | `graphify-out/graph.json` and a wiki | At milestones: a tag, a version bump |
+| Neither index exists | Targeted search, small reads | None | Suggest `codegraph init` |
+
+::: incremental
+- One call returns the relevant source and the call path, not a grep-and-read loop
+- Never send a code question to Graphify
+:::
+
+::: {.notes}
+The code-intelligence rule routes each question to the cheapest index that answers it. CodeGraph is a SQLite graph of symbols and edges: one explore call returns the verbatim source of the symbols involved and the call paths between them, which replaces a chain of grep and file reads. Graphify builds a knowledge graph over mixed documents, so it answers how a vignette, a chapter and a paper connect. It is rebuilt at release milestones only, with no watch mode and no git hook, because a rebuild costs tokens. Both serve the context budget from the coding section: the model reads less to reach the same edit.
+:::
+
+## Write less: ponytail takes the first rung that works
+
+::::: {.columns}
+::: {.column width="55%"}
+::: incremental
+1. Does it need to exist?
+2. Is it already in this codebase?
+3. Standard library or platform?
+4. An installed dependency?
+5. One line a reader gets at a glance?
+6. Otherwise, the minimum code
+:::
+:::
+::: {.column width="45%"}
+::: {.cards}
+::: {.card}
+**Never cut**
+Validation at trust boundaries. Error handling that prevents data loss. Security. Accessibility.
+:::
+:::
+::: {.cards}
+::: {.card}
+**Never unfinished**
+New logic leaves one small test or assert. A shortcut says its limit in a comment.
+:::
+:::
+:::
+:::::
+
+[[Ponytail](https://github.com/DietrichGebert/ponytail){preview-link="false"}, MIT licence. Loaded when a code file is open.]{.credit}
+
+::: {.notes}
+Ponytail is the write-side twin of code intelligence. CodeGraph and Graphify shrink what the model reads; ponytail shrinks what it writes. The ladder is applied in order and the first rung that fully works wins. Lazy applies to the solution, not to the change: every caller, test and fixture the change breaks is still in scope. The reply ends with one or two lines on what was skipped and what risk remains, which is the part that keeps the human in charge of the diff.
+:::
+
+## Scope: do what was asked, and say what was skipped
+
+::: incremental
+- No unrelated refactors, features, dependencies, files, or commits
+- Label each claim: verified, inferred, recommended, or uncertain
+- Never weaken a test or a safeguard to pass a check
+- Raw data is immutable. Plain text over `.xlsx`. No `final2`
+:::
+
+[Data organisation after [Turner, Data Science Team Training](https://dstt.stephenturner.us/dataorg.html#additional-best-practices).]{.credit}
+
+::: {.notes}
+The R and Python project rule is always loaded. Its first half is scope: inspect the repository and follow its conventions before writing, and do not invent files, functions, results or package behaviour. Unstable technical claims are checked against current documentation. The second half is data organisation: one project per directory, raw data never edited by hand, derived data made by scripts, a codebook for important datasets, and dated snake-case names instead of final and final2. Before finishing, the model reads its own diff, runs the narrowest relevant check, and reports any check it could not run.
+:::
+
+## R code: one root, one style, one recorded session
+
+| Topic | Rule |
+| --- | --- |
+| R versions | Keep the system R. `rig` adds a version only when `renv.lock` asks |
+| Project root | `here::here()` in scripts and reports. `fs` for files on that path |
+| Style | `snake_case`, `<-`, native `|>`, `pkg::fun()` in package code |
+| Tidy evaluation | `{{{ }}}`, `.data[[var]]`, `all_of()`, `:=` for dynamic names |
+| Interfaces | Validate at the boundary. Actionable `stop()` messages |
+| Parallel work | `furrr` with independent random streams. No nested parallelism |
+| Reproducibility | Seeds and `sessioninfo` on outputs. `targets` for heavy pipelines |
+
+::: {.notes}
+The r-development rule loads when an R file is open. It applies only where the repository is silent. Each row is a mistake models make by default: `setwd()` instead of a project root, `paste()` inside error messages, `T` and `F`, or a parallel map with a shared random stream that makes results depend on the number of workers. Resampling and tuning go to mlr3, which is covered by the statistical-modelling rule.
+:::
+
+## R packages: the CRAN Cookbook, written as rules
+
+::::: {.columns}
+::: {.column width="46%"}
+```r
+devtools::document()
+devtools::test()
+devtools::check()
+pkgcheck::pkgcheck()
+rcmdcheck::rcmdcheck(args = c(
+  "--as-cran", "--no-manual"
+))
+```
+:::
+::: {.column width="54%"}
+| Avoid | Prefer |
+| --- | --- |
+| `T`, `F` | `TRUE`, `FALSE` |
+| `set.seed(1)` in a function | A `seed = NULL` argument |
+| `print()` in a function | `message()`, or `verbose` |
+| `tempfile()`, no clean-up | `withr::local_tempfile()` |
+| `install.packages()` in examples | `requireNamespace()` |
+| Every core in tests | At most two |
+:::
+:::::
+
+[[CRAN Cookbook, code issues](https://contributor.r-project.org/cran-cookbook/code_issues.html). Loaded when `DESCRIPTION` or `tests/` is open.]{.credit}
+
+::: {.notes}
+The r-package-development rule turns CRAN incoming comments into rules the model meets before submission. Green GitHub Actions are not enough: the rule asks for pkgcheck, an as-cran rcmdcheck, and R-hub or win-builder logs. Tests use testthat edition 3, one test file per source file, and withr for seeds and temporary files. Roxygen: a documented function is exported; noRd is only for functions with nothing to document. In CI, system libraries come from setup-r-dependencies, not from a hand-written apt list.
+:::
+
+## Citations come from Zotero, not from the model
+
+::: incremental
+1. Add the paper in Zotero. Its native citation key is the key
+2. Export the `.bib`. `bib_enrich.py` fills missing fields only
+3. `bibtex-tidy` sorts and normalises the file
+4. `zotc` files the keys used in a `.qmd` into one leaf collection
+5. Software goes to `packages.bib`, from `citation()`
+:::
+
+::: {.notes}
+The documentation-bibliography rule makes the Zotero library the single source of truth. The model never writes a BibTeX entry, a citation key or a DOI from memory. The enrichment script queries public metadata and fills only what is missing, with a score threshold, and leaves verified fields alone. zotcurate runs the other direction: it extracts the keys a document actually cites and files them into the right Zotero collection, dry run first. Software citations come from the package's own citation metadata and live in a separate file.
+:::
+
+## LaTeX: one LuaLaTeX run, figures built SVG first
+
+![](figures/fig-svg-first.svg){width=95% fig-alt="A standalone TikZ source compiles to a PDF, then to an editable SVG with live labels, then a portable SVG with outlined glyphs, then the final PDF. A note says qpdf and sed rename the maths font so Inkscape keeps labels as text."}
+
+::: incremental
+- `fontspec`, no `inputenc`. Numbered `equation` with `\label`, no `$$`
+- Floats `[tbp]` with `\centering`. `minted` for code. `glossaries` for acronyms
+- A nine-point audit before submission
+:::
+
+::: {.notes}
+The latex-scientific rule fixes the engine, the preamble layout, the maths environments and the float habits, and ends with an audit the model runs on the whole manuscript. The figure is the build every schematic in this deck went through. The editable SVG keeps labels as text for Inkscape; the portable SVG outlines every glyph so it renders anywhere; the PDF for a journal is made from the portable SVG. dvisvgm and keeping maths as text were tested and rejected: some Greek letters came out wrong.
+:::
+
+## An equation is verified by an engine, not by the model
+
+![](figures/fig-symbolic-loop.svg){width=92% fig-alt="The model derives the claim and writes the check. SymPy, mpmath or Lean decides. The ledger records pass, fail or flag. The text says verified on pass or flag. A fail returns to the model to rewrite the claim. A note says a check that re-types the paper's formula proves nothing."}
+
+Derive, do not copy. One draft said rank 5; the engine returned 4.
+
+[Neuro-symbolic loop after SymCode, [arXiv:2510.25975](https://arxiv.org/abs/2510.25975){preview-link="false"}.]{.credit}
+
+::: {.notes}
+The symbolic-verification rule applies to every new, rearranged or copied equation that is then used. Each equation gets a label and a ledger id, and a SymPy script that recomputes the quantity from first principles. Checks run in order: exact simplification, series to the stated order, rational sampling as a fallback that is never called a proof, then high-precision numerics. Flag means the engine confirmed a deviation from the source, such as a dropped term; the text reports it with the page instead of silently fixing it. Pure algebra goes to Lean 4 with Mathlib: the build must pass, no sorry, and only the three standard axioms.
+:::
+
+## Data visualisation: a workflow before a palette
+
+![](figures/fig-dataviz-flow.svg){width=95% fig-alt="Six steps from left to right: inspiration from a gallery search, a chart chosen from data type and purpose, ggplot2 with the house theme, the Holtz caveat checklist, the roast that flags or skips every card, then you fix and publish."}
+
+::: incremental
+- R only: `ggplot2`, `ggdist`, `ggiraph`. SVG first, through `svglite`
+- `theme_slide()` and Noto Sans on every figure
+- The `dataviz-nudge` hook asks for the inspiration step
+:::
+
+[After [holtzy/dataviz-skills](https://github.com/holtzy/dataviz-skills){preview-link="false"}, MIT licence.]{.credit}
+
+::: {.notes}
+The data-visualisation skill is a router: fourteen reference files, one per task, and the model reads only the one it needs. The inspiration step searches curated galleries for form and annotation, not code. The chart chooser starts from the data type and the purpose: distribution, correlation, ranking, part of a whole, evolution, or flow. Production uses the house theme and SVG output; a PDF for LaTeX is made from the SVG. The last automated step is the roast skill, which walks every caveat before a human decides.
+:::
+
+## Holtz's caveats: 61 cards, 55 kept, nine checks
+
+| Check | Example cards |
+| --- | --- |
+| Scales and types | Full axis (#01). No dual axis (#05), 3D (#06) or pie (#13). Show n (#10) |
+| Bars | Ranked (#50). One colour (#18). Lollipop when bars are long (#12) |
+| Scatter | Deliberate aspect ratio (#58). Overplotting (#61). Size by area (#52) |
+| Lines | No spaghetti (#53). Readable dates (#59) |
+| Colour | Sequential for numbers (#22). No rainbow (#25). Diverging midpoint (#26) |
+| Labels | Horizontal (#40). Direct, not a legend (#41). Annotate (#44) |
+| Layout | Aligned (#28). Two fonts (#29). A title that states the finding (#33) |
+| Several panels | Same colours (#46). Shared axes (#47). UpSet past three sets (#56) |
+| Heatmaps | Clustered order (#60) |
+
+[Yan Holtz, dataviz caveats, [data-to-viz.com](https://www.data-to-viz.com). The six map cards are left out.]{.credit}
+
+::: {.notes}
+Holtz's caveat collection has 61 cards. The skill keeps 55 and drops the six map cards, because this practice draws no maps. They are grouped into nine checks, and the data-visualisation rule repeats the nine as a publishing checklist with the card numbers. The numbering is Holtz's, so a reviewer can look up the original card.
+:::
+
+## {background-iframe="https://www.data-to-viz.com/caveats.html" background-interactive="true"}
+
+::: {.notes}
+Live page: Yan Holtz's caveat collection on data-to-viz.com. Scroll it during the talk to show one card in full, then move on.
+:::
+
+## Each caveat is an avoid and a prefer
+
+::::: {.columns}
+::: {.column width="50%"}
+Full scale (#01)
+
+```r
+# avoid: a cut axis inflates the gap
+ggplot(d, aes(g, v)) + geom_col() +
+  coord_cartesian(ylim = c(50, 100))
+# prefer: bars start at zero
+ggplot(d, aes(g, v)) + geom_col() +
+  scale_y_continuous(
+    limits = c(0, NA)
+  )
+```
+:::
+::: {.column width="50%"}
+Diverging midpoint (#26)
+
+```r
+# avoid: rainbow on centred data
+# prefer: light midpoint at zero
+library(colorspace)
+ggplot(z, aes(x, y, fill = v)) +
+  geom_tile() +
+  scale_fill_continuous_diverging(
+    palette = "Blue-Red", mid = 0
+  )
+```
+:::
+:::::
+
+::: incremental
+- `roast-my-chart` flags each match, skips a check only with a reason, and lists what it could not check
+:::
+
+::: {.notes}
+Every card in the caveats file carries a ggplot2 snippet in two halves. That format is what lets a model check a chart mechanically: it can match the avoid pattern in the code or in the rendered pixels. The roast skill renders the code when it can, describes the chart before judging it, then walks all nine checks. Caveats that need the rendered image, such as overplotting or contrast, are listed as unverified when only code is supplied.
+:::
+
+## Peer review passes through the same citation gate
+
+![](figures/fig-citation-gate.svg){width=92% fig-alt="Two rows meet at one gate. Writing goes from the Zotero library to a citation key and a curated bib file. Reviewing goes from a manuscript parsed locally to a claim-evidence matrix and a search. The gate says cite only what Zotero or a logged search returned. Its output is a citation key or a review comment. A note says the model's memory is a lead to check, not a reference."}
+
+The manuscript under review never leaves the machine. Only public literature queries do.
+
+::: {.notes}
+The peer-review skill reuses the bibliography rule from the other side of the desk. When writing, a reference exists only if it is in Zotero. When reviewing, a missing citation can be suggested only if a search in the session returned it; anything from model memory is tagged as not from search. Confidentiality is stricter than for your own work: the manuscript, unpublished results and patient data are parsed locally and are never uploaded to a web tool, and search queries do not quote unpublished text.
+:::
+
+## A review starts from a claim–evidence matrix
+
+| Claim, quoted with location | Evidence offered | Adequate? | Comment |
+| --- | --- | --- | --- |
+| "…" (Abstract, l. 4) | Fig. 2B, Table 3 | Partly | Effect shown in one cohort only |
+
+::: incremental
+- Path A: Open ScholarPeer, open databases, no key
+- Path B: Firecrawl Research, only when A returns too little
+- The output is a draft for you, never an editorial decision
+:::
+
+[[open-scholar-peer](https://github.com/amirkiarafiei/open-scholar-peer){preview-link="false"}, MIT licence. Matrix adapted from [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills){preview-link="false"}.]{.credit}
+
+::: {.notes}
+The row in the table is the template from the skill, not a real review. Each headline claim is listed with its location and the figure, table or analysis that supports it, before any comment is written. The design checklist then covers the unit of replication, power, confounding and batch, multiplicity, leakage and reproducibility, using the statistical-modelling rule. Two reminders from the skill: a complete reporting checklist does not make a design sound, and a non-significant test is not evidence of equivalence. Each comment states the location, the problem, why it matters, and what would resolve it.
+:::
+
+## Bioinformatics: counts in, samples as replicates
+
+::::: {.columns}
+::: {.column width="52%"}
+::: incremental
+- Start from counts. Record the aligner and the annotation release
+- The replicate is the biological sample. Pseudobulk cells and spots
+- Write the design matrix first. Batch must not track condition
+- Control the FDR. Report tested, significant, and filtered
+:::
+:::
+::: {.column width="48%"}
+| Data | First choice |
+| --- | --- |
+| Bulk RNA-seq | `DESeq2`, `edgeR`, `limma` |
+| Single cell | OSCA, `scran`, `muscat` |
+| Spatial | `SpatialExperiment`, `nnSVG` |
+| Proteomics | `QFeatures`, `limma` |
+| Enrichment | `clusterProfiler` |
+| Integration, velocity | Python: `scvi-tools`, `scVelo` |
+:::
+:::::
+
+[Adapted from [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills){preview-link="false"} (MIT, BSD-3-Clause), rewritten for R.]{.credit}
+
+::: {.notes}
+The bioinformatics skill starts where alignment and quantification end. Its shared rules are the ones a model breaks most often: testing cells or spots as if they were replicates, fitting before checking that batch and condition are not confounded, and passing TPM to DESeq2. R and Bioconductor come first. Python is used only for deep-learning models and RNA velocity, in a pinned uv environment, with a round-trip check whenever an object crosses between R and Python. Figures go back to the data-visualisation skill.
 :::
 
 ## The model sits inside a loop you already run

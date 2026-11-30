@@ -1,0 +1,17 @@
+% Neuro-symbolic check of an equation. Arrows are the order of work.
+\documentclass[border=8pt]{standalone}
+\input{tikz-setup.tex}
+\begin{document}
+\begin{tikzpicture}[node distance=7mm]
+  \node[box] (model) {\textbf{Model}\\[1mm] derives the claim,\\ writes the check};
+  \node[tealbox, right=of model] (engine) {\textbf{Engine decides}\\[1mm] SymPy, mpmath,\\ Lean 4};
+  \node[box, right=of engine] (ledger) {\textbf{Ledger}\\[1mm] pass, fail,\\ or flag};
+  \node[box, right=of ledger] (text) {\textbf{Text}\\[1mm] says ``verified''\\ on pass or flag};
+  \draw[arr] (model) -- (engine);
+  \draw[arr] (engine) -- (ledger);
+  \draw[arr] (ledger) -- (text);
+  \draw[arr] (ledger.south) -- ++(0,-7mm) -| node[tag, pos=0.25, below] {fail: rewrite the claim} (model.south);
+  \node[warnbox, below=15mm of engine, xshift=19mm, text width=100mm]
+    {A check that re-types the paper's formula proves nothing.};
+\end{tikzpicture}
+\end{document}

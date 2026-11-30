@@ -1,0 +1,24 @@
+% Three eras of LLM training, after the SIB agents course. Horizontal axis is time.
+\documentclass[border=8pt]{standalone}
+\input{tikz-setup.tex}
+\begin{document}
+\begin{tikzpicture}[x=25mm, y=1mm]
+  \draw[line width=1.2pt, draw=ink, -{Stealth[length=3mm]}] (0,0) -- (8.5,0);
+  \foreach \yr [count=\i from 0] in {2018,...,2026} {
+    \draw[line width=1pt, draw=ink] (\i,-1.5) -- (\i,1.5);
+    \node[font=\small, below=2mm] at (\i,0) {\yr};
+  }
+  \fill[teal!35] (0,2.5) rectangle (4,6.5);
+  \fill[peach!55] (4,2.5) rectangle (5,6.5);
+  \fill[ink!35] (5,2.5) rectangle (8.3,6.5);
+  \node[box, anchor=south west, text width=78mm] at (0,12)
+    {\textbf{1. Pre-training}, 2018--2022\\[1mm] Self-supervised next-token prediction on books and the web.\\ Behaves like advanced autocomplete.};
+  \node[box, anchor=north, text width=62mm] at (4.5,-11)
+    {\textbf{2. Alignment}, 2022--2023\\[1mm] Supervised fine-tuning and RLHF.\\ Answers instructions directly.};
+  \node[tealbox, anchor=south east, text width=80mm] at (8.3,12)
+    {\textbf{3. Tool use}, 2023--today\\[1mm] Function calling and agentic fine-tuning.\\ Writes a tool call when it hits a limit.};
+  \draw[line width=0.9pt, draw=ink] (2,6.5) -- (2,12);
+  \draw[line width=0.9pt, draw=ink] (4.5,2.5) -- (4.5,-11);
+  \draw[line width=0.9pt, draw=ink] (6.6,6.5) -- (6.6,12);
+\end{tikzpicture}
+\end{document}

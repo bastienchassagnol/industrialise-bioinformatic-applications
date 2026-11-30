@@ -263,9 +263,9 @@ The Python chapters implement a **tool** and an **MCP server**. The
 R chapter implements the same ideas inside `ellmer`.
 
 
-# Perspectives {.appendix .unnumbered}
+## Perspectives {.appendix .unnumbered}
 
-## Deep literature review research with agents {.appendix .unnumbered}
+### Deep literature review research with agents {.appendix .unnumbered}
 
 @fig-deep-research (ByteByteGo) is the same path as the list: plan
 the question, hand pieces to sub-agents, then synthesise and cite.
@@ -288,7 +288,7 @@ the question, hand pieces to sub-agents, then synthesise and cite.
    source and formats the reference. The result is a cited final
    output.
 
-## Guardrails for agents {.appendix .unnumbered}
+### Guardrails for agents {.appendix .unnumbered}
 
 @fig-guardrails (ByteByteGo) is the production path those five
 checks sit on: reject at the gateway, fall back on unsafe input,

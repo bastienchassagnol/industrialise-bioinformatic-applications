@@ -1,3 +1,9 @@
+## {background-iframe="papers/bridgeford-2026.pdf#view=FitH" background-interactive="true"}
+
+::: {.notes}
+The open-access PDF of Bridgeford and colleagues (2026), Twelve quick tips for AI-assisted coding in science, PLoS Computational Biology, CC BY 4.0. Scroll to the figure or rule you discuss, then move on.
+:::
+
 ## Prepare, then repeat a short loop, then document
 
 ![](figures/fig-coding-flow.svg){width=92% fig-alt="Redraw of Bridgeford and colleagues Figure 1. Panel A prepares background, problem, tool, and phases. Panel B repeats context, tests, watching, and review, with a return from review to context. Panel C refines and documents."}

@@ -8,13 +8,17 @@ toc: false
 number-sections: false
 slide-level: 2
 bibliography: references.bib
+from: markdown+emoji
+resources:
+  - papers/*.pdf
 citeproc: true
 title-slide-attributes:
   data-background-color: "#003660"
 format:
   revealjs:
     theme: [default, styles.scss]
-    slide-number: true
+    slide-number: h.v
+    navigation-mode: vertical
     embed-resources: true
     transition: fade
     lightbox: true
@@ -40,31 +44,31 @@ revealjs-plugins:
 ::: incremental
 1. Research: what a model may not decide
 2. Coding: spec, context, tests, small edits
-3. How this repository wires the model
+3. Agents and harnesses, then how this repository wires them
 4. Quiz, then what I want the time for
 :::
 
 [Journal club on Auslander (2026) and Bridgeford et al. (2026).]{.credit}
 
-# Research {background-color="#003660" .light-section}
+# Research :microscope: {background-color="#003660" .light-section}
 
 Assistance is allowed. Delegation of the claim is not.
 
 {{< include sections/01-research.qmd >}}
 
-# Coding {background-color="#003660" .light-section}
+# Coding :keyboard: {background-color="#003660" .light-section}
 
 Prepare, then loop, then write the code down.
 
 {{< include sections/02-coding.qmd >}}
 
-# This setup {background-color="#003660" .light-section}
+# Agents and this setup :robot: {background-color="#003660" .light-section}
 
-Rules, skills, tests, and a pinned environment.
+Definitions first. Then the harness, the rules, and the skills.
 
 {{< include sections/03-setup.qmd >}}
 
-# Quiz {background-color="#003660" .light-section}
+# Quiz and take-aways :bulb: {background-color="#003660" .light-section}
 
 Press `c` to check. Press `q` to reset.
 

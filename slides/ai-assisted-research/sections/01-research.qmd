@@ -1,3 +1,9 @@
+## {background-iframe="papers/auslander-2026.pdf#view=FitH" background-interactive="true"}
+
+::: {.notes}
+The open-access PDF of Auslander (2026), Ten simple rules for responsible use of AI and LLMs in computational biology, PLoS Computational Biology, CC BY 4.0. Scroll to the figure or rule you discuss, then move on.
+:::
+
 ## Code can be the paper, so write the boundary first
 
 ![](figures/fig-grey-zone.svg){width=78% fig-alt="Two boxes. A wet-lab AI image of a gel is treated as fraud. An AI-written computational analysis can be the paper. Caption: write the boundary down before the prompt."}
