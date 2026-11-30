@@ -13,7 +13,8 @@ The site uses a top navigation bar, one menu per theme, in the Quarto **website*
 3.  **Python.** Tool calling, a minimal MCP server, [Claude Code](python/claude-code.llms.md) in that same tree, then [tabular foundation models](python/tabular-foundation-models.llms.md).
 4.  **R.** A condensed `ellmer` workshop, adapted from Hadley Wickham’s [A no bullshit guide to LLMs](https://tidydesign.substack.com/p/a-no-bullshit-guide-to-llms) (useR! 2025 / Tidy Design, 2026), then R versus Python.
 5.  **Prompts.** A [prompt library](prompts/index.llms.md) you can filter by category (slides, mathematics, research).
-6.  **Reproducibility.** The [testing pyramid](reproducibility/index.llms.md), then [Kubernetes](reproducibility/kubernetes.llms.md). GitHub Actions, Nextflow, and Snakemake are named and still to be written.
+6.  **Talk.** [AI-assisted research and coding](slides/ai-assisted-research/index.llms.md), a 30-slide seminar on what to delegate to a model.
+7.  **Reproducibility.** The [testing pyramid](reproducibility/index.llms.md), then [Kubernetes](reproducibility/kubernetes.llms.md). GitHub Actions, Nextflow, and Snakemake are named and still to be written.
 
 Live API calls are **not** evaluated at render time. Copy the chunks into your own session after you have set a provider key.
 
@@ -49,6 +50,7 @@ Requirements: [Quarto](https://quarto.org/) 1.8 or newer. Executable pages are f
 ├── tools/                  # hosted ChatGPT / GPT Store
 ├── prompts/                # reusable prompts (listing)
 ├── reproducibility/        # tests, Kubernetes, CI, workflows
+├── slides/                 # reveal.js seminar on AI-assisted research
 ├── config/
 │   ├── skills/             # e.g. $maths-dollar
 │   └── prompts/            # reusable system prompts

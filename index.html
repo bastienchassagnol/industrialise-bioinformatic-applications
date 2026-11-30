@@ -211,6 +211,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="./prompts/index.html"> 
 <span class="menu-text">Prompts</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./slides/ai-assisted-research/index.html"> 
+<span class="menu-text">Talk</span></a>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reproducibility" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Reproducibility</span>
@@ -291,6 +295,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Python.</strong> Tool calling, a minimal MCP server, <a href="./python/claude-code.html">Claude Code</a> in that same tree, then <a href="./python/tabular-foundation-models.html">tabular foundation models</a>.</li>
 <li><strong>R.</strong> A condensed <code>ellmer</code> workshop, adapted from Hadley Wickham’s <a href="https://tidydesign.substack.com/p/a-no-bullshit-guide-to-llms">A no bullshit guide to LLMs</a> (useR! 2025 / Tidy Design, 2026), then R versus Python.</li>
 <li><strong>Prompts.</strong> A <a href="./prompts/index.html">prompt library</a> you can filter by category (slides, mathematics, research).</li>
+<li><strong>Talk.</strong> <a href="./slides/ai-assisted-research/index.html">AI-assisted research and coding</a>, a 30-slide seminar on what to delegate to a model.</li>
 <li><strong>Reproducibility.</strong> The <a href="./reproducibility/index.html">testing pyramid</a>, then <a href="./reproducibility/kubernetes.html">Kubernetes</a>. GitHub Actions, Nextflow, and Snakemake are named and still to be written.</li>
 </ol>
 <p>Live API calls are <strong>not</strong> evaluated at render time. Copy the chunks into your own session after you have set a provider key.</p>
@@ -333,6 +338,7 @@ Figure&nbsp;1: Course pipeline: theory, hosted tools, then two implementation tr
 ├── tools/                  # hosted ChatGPT / GPT Store
 ├── prompts/                # reusable prompts (listing)
 ├── reproducibility/        # tests, Kubernetes, CI, workflows
+├── slides/                 # reveal.js seminar on AI-assisted research
 ├── config/
 │   ├── skills/             # e.g. $maths-dollar
 │   └── prompts/            # reusable system prompts
@@ -919,62 +925,65 @@ Figure&nbsp;1: Course pipeline: theory, hosted tools, then two implementation tr
 <span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>   (useR! 2025 / Tidy Design, 2026), then R versus Python.</span>
 <span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Prompts.** A <span class="co">[</span><span class="ot">prompt library</span><span class="co">](prompts/index.qmd)</span> you can filter</span>
 <span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>   by category (slides, mathematics, research).</span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>**Reproducibility.** The</span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>   <span class="co">[</span><span class="ot">testing pyramid</span><span class="co">](reproducibility/index.qmd)</span>, then</span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>   <span class="co">[</span><span class="ot">Kubernetes</span><span class="co">](reproducibility/kubernetes.qmd)</span>. GitHub Actions,</span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>   Nextflow, and Snakemake are named and still to be written.</span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>Live API calls are **not** evaluated at render time. Copy the chunks</span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>into your own session after you have set a provider key.</span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="in">```{mermaid}</span></span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>%%| label: fig-course-pipeline</span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>%%| fig-cap: <span class="ot">"</span><span class="st">Course pipeline: theory, hosted tools, then two implementation tracks.</span><span class="ot">"</span></span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>%<span class="dt">%</span>{init: {<span class="ot">'</span><span class="ss">theme</span><span class="ot">'</span>: <span class="ot">'</span><span class="ss">sandstone</span><span class="ot">'</span>}}%%</span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>flowchart TD</span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>  T[<span class="ot">"</span><span class="st">Theory: how LLMs work</span><span class="ot">"</span>] --&gt; P[<span class="ot">"</span><span class="st">Patterns: RAG, MCP, agents</span><span class="ot">"</span>]</span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>  P --&gt; H[<span class="ot">"</span><span class="st">Hosted tools: GPTs and skills</span><span class="ot">"</span>]</span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>  H --&gt; Py[<span class="ot">"</span><span class="st">Python: tools, MCP, TFMs</span><span class="ot">"</span>]</span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>  H --&gt; R[<span class="ot">"</span><span class="st">R: ellmer chat, structure, tools</span><span class="ot">"</span>]</span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>  Py --&gt; C[<span class="ot">"</span><span class="st">R versus Python</span><span class="ot">"</span>]</span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>  R --&gt; C</span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="fu">## Build locally {#sec-build}</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>**Talk.** <span class="co">[</span><span class="ot">AI-assisted research and coding</span><span class="co">](slides/ai-assisted-research/index.qmd)</span>,</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>   a 30-slide seminar on what to delegate to a model.</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>**Reproducibility.** The</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>   <span class="co">[</span><span class="ot">testing pyramid</span><span class="co">](reproducibility/index.qmd)</span>, then</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>   <span class="co">[</span><span class="ot">Kubernetes</span><span class="co">](reproducibility/kubernetes.qmd)</span>. GitHub Actions,</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>   Nextflow, and Snakemake are named and still to be written.</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>Live API calls are **not** evaluated at render time. Copy the chunks</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>into your own session after you have set a provider key.</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="in">```{mermaid}</span></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>%%| label: fig-course-pipeline</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>%%| fig-cap: <span class="ot">"</span><span class="st">Course pipeline: theory, hosted tools, then two implementation tracks.</span><span class="ot">"</span></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>%<span class="dt">%</span>{init: {<span class="ot">'</span><span class="ss">theme</span><span class="ot">'</span>: <span class="ot">'</span><span class="ss">sandstone</span><span class="ot">'</span>}}%%</span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>flowchart TD</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>  T[<span class="ot">"</span><span class="st">Theory: how LLMs work</span><span class="ot">"</span>] --&gt; P[<span class="ot">"</span><span class="st">Patterns: RAG, MCP, agents</span><span class="ot">"</span>]</span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>  P --&gt; H[<span class="ot">"</span><span class="st">Hosted tools: GPTs and skills</span><span class="ot">"</span>]</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>  H --&gt; Py[<span class="ot">"</span><span class="st">Python: tools, MCP, TFMs</span><span class="ot">"</span>]</span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>  H --&gt; R[<span class="ot">"</span><span class="st">R: ellmer chat, structure, tools</span><span class="ot">"</span>]</span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>  Py --&gt; C[<span class="ot">"</span><span class="st">R versus Python</span><span class="ot">"</span>]</span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>  R --&gt; C</span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>From the repository root:</span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a><span class="fu">## Build locally {#sec-build}</span></span>
 <span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render          <span class="co"># HTML under docs/; refreshes _freeze/</span></span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> preview         <span class="co"># live HTML preview</span></span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>Requirements: <span class="co">[</span><span class="ot">Quarto</span><span class="co">](https://quarto.org/)</span> 1.8 or newer. Executable</span>
-<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>pages are frozen locally (<span class="in">`_freeze/`</span>, committed) so CI does not</span>
-<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>install <span class="in">`uv`</span>, <span class="in">`renv`</span>, or a TeX distribution. Lab scripts themselves:</span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a><span class="in">`uv sync`</span> and <span class="in">`renv::restore()`</span> on your machine only.</span>
-<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a><span class="fu">## Repository map {#sec-map}</span></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>From the repository root:</span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render          <span class="co"># HTML under docs/; refreshes _freeze/</span></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> preview         <span class="co"># live HTML preview</span></span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>Requirements: <span class="co">[</span><span class="ot">Quarto</span><span class="co">](https://quarto.org/)</span> 1.8 or newer. Executable</span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>pages are frozen locally (<span class="in">`_freeze/`</span>, committed) so CI does not</span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>install <span class="in">`uv`</span>, <span class="in">`renv`</span>, or a TeX distribution. Lab scripts themselves:</span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a><span class="in">`uv sync`</span> and <span class="in">`renv::restore()`</span> on your machine only.</span>
 <span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a><span class="in">.</span></span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a><span class="in">├── theory/                 # conceptual pages</span></span>
-<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a><span class="in">├── tools/                  # hosted ChatGPT / GPT Store</span></span>
-<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a><span class="in">├── prompts/                # reusable prompts (listing)</span></span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a><span class="in">├── reproducibility/        # tests, Kubernetes, CI, workflows</span></span>
-<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a><span class="in">├── config/</span></span>
-<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── skills/             # e.g. $maths-dollar</span></span>
-<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a><span class="in">│   └── prompts/            # reusable system prompts</span></span>
-<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a><span class="in">├── python/</span></span>
-<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── claude-code.qmd     # Claude Code in this tree</span></span>
-<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── llm-tool-calling/   # lab: provider SDK + tools</span></span>
-<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a><span class="in">│   └── basic-mcp-server/   # lab: tiny MCP server</span></span>
-<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a><span class="in">├── R/</span></span>
-<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="in">│   └── llm-integration/    # lab: ellmer scripts</span></span>
-<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a><span class="in">├── figures/                # shared images</span></span>
-<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a><span class="in">├── _freeze/                # local computation cache (commit this)</span></span>
-<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a><span class="in">└── docs/                   # rendered HTML (gitignored)</span></span>
-<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a><span class="fu">## Repository map {#sec-map}</span></span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a><span class="in">.</span></span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a><span class="in">├── theory/                 # conceptual pages</span></span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a><span class="in">├── tools/                  # hosted ChatGPT / GPT Store</span></span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a><span class="in">├── prompts/                # reusable prompts (listing)</span></span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a><span class="in">├── reproducibility/        # tests, Kubernetes, CI, workflows</span></span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a><span class="in">├── slides/                 # reveal.js seminar on AI-assisted research</span></span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a><span class="in">├── config/</span></span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── skills/             # e.g. $maths-dollar</span></span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a><span class="in">│   └── prompts/            # reusable system prompts</span></span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a><span class="in">├── python/</span></span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── claude-code.qmd     # Claude Code in this tree</span></span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── llm-tool-calling/   # lab: provider SDK + tools</span></span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a><span class="in">│   └── basic-mcp-server/   # lab: tiny MCP server</span></span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a><span class="in">├── R/</span></span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a><span class="in">│   └── llm-integration/    # lab: ellmer scripts</span></span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a><span class="in">├── figures/                # shared images</span></span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a><span class="in">├── _freeze/                # local computation cache (commit this)</span></span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a><span class="in">└── docs/                   # rendered HTML (gitignored)</span></span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
