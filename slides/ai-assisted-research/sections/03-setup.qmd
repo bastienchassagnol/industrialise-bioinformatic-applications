@@ -2,10 +2,8 @@
 
 ![](figures/fig-llm.svg){width=92% fig-alt="A prompt enters the LLM, which has fixed weights. The model outputs the most likely next token, appends it, and predicts again, until a fluent answer comes out. A note says: no retrieval, no tools, no memory between chats."}
 
-::: incremental
 - Prompt in, text out. The weights do not change while you chat
 - Fluent is not the same as true
-:::
 
 ::: {.notes}
 A bare large language model takes the prompt as tokens and predicts the next token from weights learned once, during training. It appends that token and predicts again. There is no retrieval, no tool call, and nothing remembered between two chats. Every layer on the next slides adds machinery around this same predictor; none of them changes how it predicts.
@@ -40,12 +38,10 @@ A raw model only predicts text. The harness is everything wrapped around it: the
 [ByteByteGo.]{.credit}
 :::
 ::: {.column width="48%"}
-::: incremental
 - **Function calling:** the tool runs inside your app
 - **MCP:** the tool lives on a server. The host discovers it and routes the call
 - A server exposes tools, resources, and prompts
 - The model sees the name, docstring, and typed arguments. Never the code
-:::
 :::
 :::::
 
@@ -57,10 +53,8 @@ In both patterns the model chooses a tool and the runtime executes it, then retu
 
 ![](figures/fig-rag.svg){width=95% fig-alt="The question goes to a retriever that searches an index built beforehand from docs, PDFs and databases. Matching chunks go to the LLM with the question, which writes an answer grounded in the chunks. A note says a stale index gives a stale answer and a missed passage invites a fluent guess."}
 
-::: incremental
 - Retrieval changes what is in the prompt. It does not add actions
 - Chunking decides what the retriever can find
-:::
 
 ::: {.notes}
 Retrieval-augmented generation is a request–response pipeline: the question goes to a retriever, the retriever searches an index built beforehand, and the matching chunks travel with the question to the model. The answer is grounded in those chunks, which is not the same as correct. If the index is stale, the answer is stale; if retrieval misses the passage, the model may still write a fluent gap-filler. That is why citations and chunk inspection belong in any RAG work. RAG by itself cannot send an email or edit a file.
@@ -87,11 +81,9 @@ The agent keeps a goal and a task state, plans the next step, acts with a tool, 
 ::: {.column width="45%"}
 Example: a deep literature review
 
-::: incremental
 1. Plan the question, split it into tasks
 2. Sub-agents search, open, and run code
 3. A synthesiser merges. A citation agent links each claim to a source
-:::
 :::
 :::::
 
@@ -148,12 +140,10 @@ The SIB course compares three ways to drive a coding agent. A command-line agent
 
 ## Open standards make a harness portable :jigsaw:
 
-::: incremental
 - [AGENTS.md](https://agents.md/) or CLAUDE.md: instructions loaded on every run
 - [MCP](https://modelcontextprotocol.io){preview-link="false"}: tools and resources, one protocol
 - [Skills](https://agentskills.io){preview-link="false"}: instructions and scripts pulled in on need
 - [Spec-driven development](https://github.com/github/spec-kit){preview-link="false"}: the spec in Markdown, the agent implements it
-:::
 
 [Agent-to-agent: [A2A](https://a2a-protocol.org/latest/). Agent-to-interface: [AG-UI](https://ag-ui.com){preview-link="false"}. After the [SIB agents course](https://sib-swiss.github.io/llm-biodata-training/?p=agents).]{.credit}
 
@@ -173,11 +163,9 @@ Both tools read the same five layers, at two scopes: your home directory for eve
 
 ::::: {.columns}
 ::: {.column width="50%"}
-::: incremental
 - User level for all projects. Project level at the root
 - Too long, vague, or contradictory instructions lower performance
 - Here it also names the rule packs to copy
-:::
 
 [[arXiv:2602.11988](https://arxiv.org/abs/2602.11988){preview-link="false"}, [arXiv:2601.20404](https://arxiv.org/abs/2601.20404){preview-link="false"}, cited by the SIB course.]{.credit}
 :::
@@ -211,10 +199,8 @@ description: Transcriptomics and proteomics from counts or
 ---
 ```
 
-::: incremental
 - Only the description sits in context. The body loads on need
 - A skill runs on your machine. An MCP server can run remotely
-:::
 
 [After the [SIB agents course](https://sib-swiss.github.io/llm-biodata-training/?p=agents). Browse [skills.sh](https://skills.sh){preview-link="false"}.]{.credit}
 
@@ -233,10 +219,8 @@ paths:
 ---
 ```
 
-::: incremental
 - Always loaded: scope, writing, figures, code intelligence, token budget
 - Loaded when a matching file is open: R, packages, LaTeX, citations
-:::
 
 ::: {.notes}
 A rule is short and normative. The frontmatter on the slide is ponytail's: it loads only when a code file is open. Rules without paths load in every session, so they cost context in every turn and are kept to the five that change most answers. A rule says what to do; a skill says how, at length. When a rule grows a procedure, the procedure moves to a skill.
@@ -280,10 +264,8 @@ Skills are the longer procedures: reveal.js, deslop, paper-orchestra, graphify, 
 | Links across chapters, vignettes, papers, PDFs | Graphify, `graphify query`, `path`, `explain` | `graphify-out/graph.json` and a wiki | At milestones: a tag, a version bump |
 | Neither index exists | Targeted search, small reads | None | Suggest `codegraph init` |
 
-::: incremental
 - One call returns the relevant source and the call path, not a grep-and-read loop
 - Never send a code question to Graphify
-:::
 
 ::: {.notes}
 The code-intelligence rule routes each question to the cheapest index that answers it. CodeGraph is a SQLite graph of symbols and edges: one explore call returns the verbatim source of the symbols involved and the call paths between them, which replaces a chain of grep and file reads. Graphify builds a knowledge graph over mixed documents, so it answers how a vignette, a chapter and a paper connect. It is rebuilt at release milestones only, with no watch mode and no git hook, because a rebuild costs tokens. Both serve the context budget from the coding section: the model reads less to reach the same edit.
@@ -293,14 +275,12 @@ The code-intelligence rule routes each question to the cheapest index that answe
 
 ::::: {.columns}
 ::: {.column width="55%"}
-::: incremental
 1. Does it need to exist?
 2. Is it already in this codebase?
 3. Standard library or platform?
 4. An installed dependency?
 5. One line a reader gets at a glance?
 6. Otherwise, the minimum code
-:::
 :::
 ::: {.column width="45%"}
 ::: {.cards}
@@ -326,12 +306,10 @@ Ponytail is the write-side twin of code intelligence. CodeGraph and Graphify shr
 
 ## Scope: do what was asked, and say what was skipped
 
-::: incremental
 - No unrelated refactors, features, dependencies, files, or commits
 - Label each claim: verified, inferred, recommended, or uncertain
 - Never weaken a test or a safeguard to pass a check
 - Raw data is immutable. Plain text over `.xlsx`. No `final2`
-:::
 
 [Data organisation after [Turner, Data Science Team Training](https://dstt.stephenturner.us/dataorg.html#additional-best-practices).]{.credit}
 
@@ -389,13 +367,11 @@ The r-package-development rule turns CRAN incoming comments into rules the model
 
 ## Citations come from Zotero, not from the model
 
-::: incremental
 1. Add the paper in Zotero. Its native citation key is the key
 2. Export the `.bib`. `bib_enrich.py` fills missing fields only
 3. `bibtex-tidy` sorts and normalises the file
 4. `zotc` files the keys used in a `.qmd` into one leaf collection
 5. Software goes to `packages.bib`, from `citation()`
-:::
 
 ::: {.notes}
 The documentation-bibliography rule makes the Zotero library the single source of truth. The model never writes a BibTeX entry, a citation key or a DOI from memory. The enrichment script queries public metadata and fills only what is missing, with a score threshold, and leaves verified fields alone. zotcurate runs the other direction: it extracts the keys a document actually cites and files them into the right Zotero collection, dry run first. Software citations come from the package's own citation metadata and live in a separate file.
@@ -405,11 +381,9 @@ The documentation-bibliography rule makes the Zotero library the single source o
 
 ![](figures/fig-svg-first.svg){width=95% fig-alt="A standalone TikZ source compiles to a PDF, then to an editable SVG with live labels, then a portable SVG with outlined glyphs, then the final PDF. A note says qpdf and sed rename the maths font so Inkscape keeps labels as text."}
 
-::: incremental
 - `fontspec`, no `inputenc`. Numbered `equation` with `\label`, no `$$`
 - Floats `[tbp]` with `\centering`. `minted` for code. `glossaries` for acronyms
 - A nine-point audit before submission
-:::
 
 ::: {.notes}
 The latex-scientific rule fixes the engine, the preamble layout, the maths environments and the float habits, and ends with an audit the model runs on the whole manuscript. The figure is the build every schematic in this deck went through. The editable SVG keeps labels as text for Inkscape; the portable SVG outlines every glyph so it renders anywhere; the PDF for a journal is made from the portable SVG. dvisvgm and keeping maths as text were tested and rejected: some Greek letters came out wrong.
@@ -431,11 +405,9 @@ The symbolic-verification rule applies to every new, rearranged or copied equati
 
 ![](figures/fig-dataviz-flow.svg){width=95% fig-alt="Six steps from left to right: inspiration from a gallery search, a chart chosen from data type and purpose, ggplot2 with the house theme, the Holtz caveat checklist, the roast that flags or skips every card, then you fix and publish."}
 
-::: incremental
 - R only: `ggplot2`, `ggdist`, `ggiraph`. SVG first, through `svglite`
 - `theme_slide()` and Noto Sans on every figure
 - The `dataviz-nudge` hook asks for the inspiration step
-:::
 
 [After [holtzy/dataviz-skills](https://github.com/holtzy/dataviz-skills){preview-link="false"}, MIT licence.]{.credit}
 
@@ -502,9 +474,7 @@ ggplot(z, aes(x, y, fill = v)) +
 :::
 :::::
 
-::: incremental
 - `roast-my-chart` flags each match, skips a check only with a reason, and lists what it could not check
-:::
 
 ::: {.notes}
 Every card in the caveats file carries a ggplot2 snippet in two halves. That format is what lets a model check a chart mechanically: it can match the avoid pattern in the code or in the rendered pixels. The roast skill renders the code when it can, describes the chart before judging it, then walks all nine checks. Caveats that need the rendered image, such as overplotting or contrast, are listed as unverified when only code is supplied.
@@ -526,11 +496,9 @@ The peer-review skill reuses the bibliography rule from the other side of the de
 | --- | --- | --- | --- |
 | "…" (Abstract, l. 4) | Fig. 2B, Table 3 | Partly | Effect shown in one cohort only |
 
-::: incremental
 - Path A: Open ScholarPeer, open databases, no key
 - Path B: Firecrawl Research, only when A returns too little
 - The output is a draft for you, never an editorial decision
-:::
 
 [[open-scholar-peer](https://github.com/amirkiarafiei/open-scholar-peer){preview-link="false"}, MIT licence. Matrix adapted from [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills){preview-link="false"}.]{.credit}
 
@@ -542,12 +510,10 @@ The row in the table is the template from the skill, not a real review. Each hea
 
 ::::: {.columns}
 ::: {.column width="52%"}
-::: incremental
 - Start from counts. Record the aligner and the annotation release
 - The replicate is the biological sample. Pseudobulk cells and spots
 - Write the design matrix first. Batch must not track condition
 - Control the FDR. Report tested, significant, and filtered
-:::
 :::
 ::: {.column width="48%"}
 | Data | First choice |
@@ -569,12 +535,10 @@ The bioinformatics skill starts where alignment and quantification end. Its shar
 
 ## The model sits inside a loop you already run
 
-::: incremental
 - Plan mode for a large change. A skill for the kind of task
 - `testthat` for package behaviour. One check for new logic
 - GitHub Actions publishes this site, and runs the package checks elsewhere
 - Layout: `R/`, `tests/testthat/`, `vignettes/`. `data/raw/` is not edited
-:::
 
 ::: {.notes}
 This slide is practice, not a paper. Plan mode is how a large edit is specified before files change. Skills hold the procedures that would not fit in a rule. testthat is the regression suite. The repository layout is the template a new project starts from, so the model is not inventing a second structure. agent-sync is what makes the laptop and the cluster read the same rules.

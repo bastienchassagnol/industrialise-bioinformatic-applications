@@ -8,10 +8,8 @@ The open-access PDF of Auslander (2026), Ten simple rules for responsible use of
 
 ![](figures/fig-grey-zone.svg){width=78% fig-alt="Two boxes. A wet-lab AI image of a gel is treated as fraud. An AI-written computational analysis can be the paper. Caption: write the boundary down before the prompt."}
 
-::: incremental
 - @auslanderTenSimpleRules2026: the output can be the analysis itself
 - A gel image and a script are not the same kind of object
-:::
 
 ::: {.notes}
 Auslander argues that computational biology has a grey zone experimental fields do not. An AI microscopy image is widely rejected. AI-written code, an analysis, or a figure script can be a legitimate part of the paper. The practical response is an explicit boundary, written before the session, between assistance and delegation.

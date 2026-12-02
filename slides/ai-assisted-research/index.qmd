@@ -41,12 +41,10 @@ revealjs-plugins:
 
 ## Four stops, then four questions
 
-::: incremental
 1. Research: what a model may not decide
 2. Coding: spec, context, tests, small edits
 3. Agents and harnesses, then how this repository wires them
 4. Quiz, then what I want the time for
-:::
 
 [Journal club on Auslander (2026) and Bridgeford et al. (2026).]{.credit}
 

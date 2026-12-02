@@ -59,12 +59,10 @@ Tip 5: put the phase's requirements in files the next session reloads, restate t
 
 ## A test the model rewrote is not a test
 
-::: incremental
 - Paper tests pass because the inputs, or the test, were invented to fit [@bridgefordTwelveQuickTips2026]
 - Write the test first, so the model has to meet it
 - A bug you have seen becomes a regression test
 - Check inputs early: gene ids, sample labels, missing metadata
-:::
 
 ::: {.notes}
 Tip 6 names two hollow tests: the agent edits your test so the implementation passes, or it writes a test whose fixtures never exercise the logic. Tip 7: behavioural tests before the implementation, and a new test for every bug. Auslander rule 5 adds the domain failures worth generating tests for, and the same warning: read the generated test. The journal club puts input checks at the start, not after a suspicious result.
@@ -72,12 +70,10 @@ Tip 6 names two hollow tests: the agent edits your test so the implementation pa
 
 ## Cover the behaviour that can be wrong
 
-::: incremental
 - Boundaries, malformed input, numerical stability, and the core path [@bridgefordTwelveQuickTips2026]
 - GitHub Actions and pre-commit, so the check is not only on your laptop
 - For a statistical package: the [rOpenSci author guide](https://devguide.ropensci.org/softwarereview_author.html) and the [statistical standards](https://stats-devguide.ropensci.org/standards.html)
 - `pkgcheck` is the automated gate used in this practice
-:::
 
 ::: {.notes}
 Tip 8: ask for the cases you did not think of, then read them. A coverage percentage is not the goal. The rOpenSci links are the software-review author guide and the statistical standards. pkgcheck is the speaker's automated check, not a requirement stated in Bridgeford.
@@ -85,11 +81,9 @@ Tip 8: ask for the cases you did not think of, then read them. A coverage percen
 
 ## One notation, one dictionary, one README
 
-::: incremental
 - Say which model and which context files you used [@bridgefordTwelveQuickTips2026]
 - Docstrings on public functions. A README. One worked example
 - Practice here: a shared notation file, and a dictionary of colours, shapes, and variable names
-:::
 
 ::: {.notes}
 Tip 12's checklist is longer than this slide: workflow, code comments for methodological choices, a pinned environment, a README, and a runnable example. The notation file and the metadata dictionary are the speaker's way of keeping names and graphical encodings stable across the code and the paper. They are not in the twelve tips.
@@ -97,11 +91,9 @@ Tip 12's checklist is longer than this slide: workflow, code comments for method
 
 ## Pin the environment, and run it somewhere else
 
-::: incremental
 - R: `renv`, or `DESCRIPTION` for a package
 - Python: `pyproject.toml`, locked with `uv`
 - The chat is stochastic. The archived code is the object that has to rerun [@bridgefordTwelveQuickTips2026]
-:::
 
 ::: {.notes}
 Tip 12 asks for a pinned environment file. The paper is explicit that identical prompts need not produce identical code, so documenting the prompt does not replace version control of the result. GitHub Actions is the check that the pin works off the laptop. That action is also named under Tip 8 as boilerplate a model can draft, which you then read.
@@ -109,12 +101,10 @@ Tip 12 asks for a pinned environment file. The paper is explicit that identical 
 
 ## Change one thing, and keep a commit to revert to
 
-::: incremental
 - One objective per edit. Tests after it. Revert if the "improvement" breaks behaviour [@bridgefordTwelveQuickTips2026]
 - Commit before a large agent edit
 - Graphify for structure across files. For R call structure, CodeGraph, once `.codegraph/` exists
 - Ponytail: no extra abstraction. New logic keeps one real check
-:::
 
 ::: {.notes}
 Tip 11: a broad request to improve the codebase has no memory of earlier design choices. Name the change, such as extracting validation into one function. Tip 9: commit first so a bad session is a revert. Graphify is the speaker's pass over unused or mergeable pieces. The code-intelligence rule records the current limit: R still has no AST extractor in Graphify, so callers and callees in R come from CodeGraph. Ponytail is the local rule against speculative flexibility.
