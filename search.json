@@ -14,53 +14,53 @@
     "text": "The open-access PDF of Auslander (2026), Ten simple rules for responsible use of AI and LLMs in computational biology, PLoS Computational Biology, CC BY 4.0. Scroll to the figure or rule you discuss, then move on."
   },
   {
-    "objectID": "slides/ai-assisted-research/index.html#code-can-be-the-paper-so-write-the-boundary-first",
-    "href": "slides/ai-assisted-research/index.html#code-can-be-the-paper-so-write-the-boundary-first",
+    "objectID": "slides/ai-assisted-research/index.html#introduction.-code-can-be-the-paper-so-write-the-boundary-first",
+    "href": "slides/ai-assisted-research/index.html#introduction.-code-can-be-the-paper-so-write-the-boundary-first",
     "title": "AI-assisted research and coding",
-    "section": "Code can be the paper, so write the boundary first",
-    "text": "Code can be the paper, so write the boundary first\n\n\nAuslander (2026): the output can be the analysis itself\nA gel image and a script are not the same kind of object\n\n\nAuslander argues that computational biology has a grey zone experimental fields do not. An AI microscopy image is widely rejected. AI-written code, an analysis, or a figure script can be a legitimate part of the paper. The practical response is an explicit boundary, written before the session, between assistance and delegation."
+    "section": "Introduction. Code can be the paper, so write the boundary first",
+    "text": "Introduction. Code can be the paper, so write the boundary first\n\n\nAuslander (2026): the output can be the analysis itself\nA gel image and a script are not the same kind of object\n\n\nAuslander argues that computational biology has a grey zone experimental fields do not. An AI microscopy image is widely rejected. AI-written code, an analysis, or a figure script can be a legitimate part of the paper. The practical response is an explicit boundary, written before the session, between assistance and delegation."
   },
   {
-    "objectID": "slides/ai-assisted-research/index.html#plots-come-from-a-script-not-from-a-prompt",
-    "href": "slides/ai-assisted-research/index.html#plots-come-from-a-script-not-from-a-prompt",
+    "objectID": "slides/ai-assisted-research/index.html#rule-1.-plots-come-from-a-script-not-from-a-prompt",
+    "href": "slides/ai-assisted-research/index.html#rule-1.-plots-come-from-a-script-not-from-a-prompt",
     "title": "AI-assisted research and coding",
-    "section": "Plots come from a script, not from a prompt",
-    "text": "Plots come from a script, not from a prompt\n\n\n\nGenerated sketch. Not a result.\n\nForbidden prompts (Auslander 2026):\n\nmake the curves look more different\ndrop outliers to clarify the trend\nsmooth, rescale, or recolour to persuade\n\nAllowed: debug the plot code. Rebuild a schematic in TikZ or SVG.\n\n\nRule 1 forbids generative edits of primary data and of publication figures, including prompts that only look cosmetic: rescaling, recolouring, changing a normalisation, or combining samples to emphasise a pattern. The journal-club practice is to regenerate a summary as editable TikZ or SVG. A logo is a fair generative use. The picture on this slide is a generated illustration of that ban, not a data display."
+    "section": "Rule 1. Plots come from a script, not from a prompt",
+    "text": "Rule 1. Plots come from a script, not from a prompt\n\n\n\nGenerated sketch. Not a result.\n\nForbidden prompts (Auslander 2026):\n\nmake the curves look more different\ndrop outliers to clarify the trend\nsmooth, rescale, or recolour to persuade\n\nAllowed: debug the plot code. Rebuild a schematic in TikZ or SVG.\n\n\nRule 1 forbids generative edits of primary data and of publication figures, including prompts that only look cosmetic: rescaling, recolouring, changing a normalisation, or combining samples to emphasise a pattern. The journal-club practice is to regenerate a summary as editable TikZ or SVG. A logo is a fair generative use. The picture on this slide is a generated illustration of that ban, not a data display."
   },
   {
-    "objectID": "slides/ai-assisted-research/index.html#choose-the-test-before-you-look",
-    "href": "slides/ai-assisted-research/index.html#choose-the-test-before-you-look",
+    "objectID": "slides/ai-assisted-research/index.html#rule-2.-choose-the-test-before-you-look",
+    "href": "slides/ai-assisted-research/index.html#rule-2.-choose-the-test-before-you-look",
     "title": "AI-assisted research and coding",
-    "section": "Choose the test before you look",
-    "text": "Choose the test before you look\n\n\nNo p-value, interval, or coefficient from the chat (Auslander 2026)\nCheck a derivative with numDeriv or SymPy, not with the model’s say-so\n\n\nRule 2 allows a model to explain a method and to suggest a strategy, which the researcher then checks against a textbook or a package manual. Letting it pick the test lowers the cost of trying transformations, outcomes, and outlier rules until something is significant. The journal-club order is the generative model and its assumptions first, then a planned sensitivity analysis, then inference: Wald, Rao, and a generalised chi-squared interval, with numerical coverage and the boundary cases. That order is a working practice, not a sentence in Auslander."
+    "section": "Rule 2. Choose the test before you look",
+    "text": "Rule 2. Choose the test before you look\n\n\nNo p-value, interval, or coefficient from the chat (Auslander 2026)\nCheck a derivative with numDeriv or SymPy, not with the model’s say-so\n\n\nRule 2 allows a model to explain a method and to suggest a strategy, which the researcher then checks against a textbook or a package manual. Letting it pick the test lowers the cost of trying transformations, outcomes, and outlier rules until something is significant. The journal-club order is the generative model and its assumptions first, then a planned sensitivity analysis, then inference: Wald, Rao, and a generalised chi-squared interval, with numerical coverage and the boundary cases. That order is a working practice, not a sentence in Auslander."
   },
   {
-    "objectID": "slides/ai-assisted-research/index.html#a-hint-is-not-a-citation",
-    "href": "slides/ai-assisted-research/index.html#a-hint-is-not-a-citation",
+    "objectID": "slides/ai-assisted-research/index.html#rule-7.-a-hint-is-not-a-citation",
+    "href": "slides/ai-assisted-research/index.html#rule-7.-a-hint-is-not-a-citation",
     "title": "AI-assisted research and coding",
-    "section": "A hint is not a citation",
-    "text": "A hint is not a citation\n\n\nUse the model to line up methods, shared caveats, and name clashes\nBiological claims are checked in the papers and the databases (Auslander 2026)\n\n\nRule 7 allows pattern-finding on de-identified public data, and help with aliases. It forbids treating those suggestions as evidence, and it forbids quantitative output during that exploration. The journal club uses the same pass to compare a new tool with what already exists, including the shared caveats, and then to benchmark. The comparison is written from the sources, not from the chat."
+    "section": "Rule 7. A hint is not a citation",
+    "text": "Rule 7. A hint is not a citation\n\n\nUse the model to line up methods, shared caveats, and name clashes\nBiological claims are checked in the papers and the databases (Auslander 2026)\n\n\nRule 7 allows pattern-finding on de-identified public data, and help with aliases. It forbids treating those suggestions as evidence, and it forbids quantitative output during that exploration. The journal club uses the same pass to compare a new tool with what already exists, including the shared caveats, and then to benchmark. The comparison is written from the sources, not from the chat."
   },
   {
-    "objectID": "slides/ai-assisted-research/index.html#an-exploration-branch-is-not-a-release",
-    "href": "slides/ai-assisted-research/index.html#an-exploration-branch-is-not-a-release",
+    "objectID": "slides/ai-assisted-research/index.html#rules-3-and-4.-an-exploration-branch-is-not-a-release",
+    "href": "slides/ai-assisted-research/index.html#rules-3-and-4.-an-exploration-branch-is-not-a-release",
     "title": "AI-assisted research and coding",
-    "section": "An exploration branch is not a release",
-    "text": "An exploration branch is not a release\n\n\n\nGenerated sketch.\n\n\nExplore several designs. Freeze one.\nThe release has git, tests, pre-commit, and CI\nYou can rebuild the algorithm without the model (Auslander 2026)\n\n\n\nRules 3 and 4: speed is acceptable when the researcher could have derived the core logic, and when every line that carries a conclusion has been checked. Vibe coding, accepting a script because the plot looks right, is rejected. The journal club softens one point: memorising syntax is not the bar. Understanding every claim is. Earlier tools were already unreproducible. The split is exploration versus a tagged release."
+    "section": "Rules 3 and 4. An exploration branch is not a release",
+    "text": "Rules 3 and 4. An exploration branch is not a release\n\n\n\nGenerated sketch.\n\n\nExplore several designs. Freeze one.\nThe release has git, tests, pre-commit, and CI\nYou can rebuild the algorithm without the model (Auslander 2026)\n\n\n\nRules 3 and 4: speed is acceptable when the researcher could have derived the core logic, and when every line that carries a conclusion has been checked. Vibe coding, accepting a script because the plot looks right, is rejected. The journal club softens one point: memorising syntax is not the bar. Understanding every claim is. Earlier tools were already unreproducible. The split is exploration versus a tagged release."
   },
   {
-    "objectID": "slides/ai-assisted-research/index.html#identifiable-data-stays-off-a-public-model",
-    "href": "slides/ai-assisted-research/index.html#identifiable-data-stays-off-a-public-model",
+    "objectID": "slides/ai-assisted-research/index.html#rule-8.-identifiable-data-stays-off-a-public-model",
+    "href": "slides/ai-assisted-research/index.html#rule-8.-identifiable-data-stays-off-a-public-model",
     "title": "AI-assisted research and coding",
-    "section": "Identifiable data stays off a public model",
-    "text": "Identifiable data stays off a public model\n\n\nProtect No raw sequence, clinical record, or identifiable table in a public model.\n\n\nObtain permission Unpublished results, code, and ideas need the collaborators’ authorisation.\n\n\nUse responsibly Low-risk tasks only. Treat every input as persistent.\n\n\nJournal club: a proper synthetic set, or a local model. Not a pasted extract. (Auslander 2026)\n\nRule 8’s three labels are quoted in shortened form. The paper’s point is that a privacy setting in the product does not make the input ephemeral. The journal-club alternatives are synthetic data from a serious anonymisation procedure, or a model that runs locally. “Proper” is doing the work there: a naive shuffle is not anonymisation."
+    "section": "Rule 8. Identifiable data stays off a public model",
+    "text": "Rule 8. Identifiable data stays off a public model\n\n\nProtect No raw sequence, clinical record, or identifiable table in a public model.\n\n\nObtain permission Unpublished results, code, and ideas need the collaborators’ authorisation.\n\n\nUse responsibly Low-risk tasks only. Treat every input as persistent.\n\n\nJournal club: a proper synthetic set, or a local model. Not a pasted extract. (Auslander 2026)\n\nRule 8’s three labels are quoted in shortened form. The paper’s point is that a privacy setting in the product does not make the input ephemeral. The journal-club alternatives are synthetic data from a serious anonymisation procedure, or a model that runs locally. “Proper” is doing the work there: a naive shuffle is not anonymisation."
   },
   {
-    "objectID": "slides/ai-assisted-research/index.html#a-writing-agent-drafts.-you-still-sign-the-claims",
-    "href": "slides/ai-assisted-research/index.html#a-writing-agent-drafts.-you-still-sign-the-claims",
+    "objectID": "slides/ai-assisted-research/index.html#rules-9-and-10.-a-writing-agent-drafts.-you-still-sign-the-claims",
+    "href": "slides/ai-assisted-research/index.html#rules-9-and-10.-a-writing-agent-drafts.-you-still-sign-the-claims",
     "title": "AI-assisted research and coding",
-    "section": "A writing agent drafts. You still sign the claims",
-    "text": "A writing agent drafts. You still sign the claims\n\n\nSong et al. (2026) drafts .tex from notes, a log, a template, and the venue rules\nThat paper also generates figures. Here that step stays off\nConsistency help comes after your own read (Auslander 2026)\n\n\nPaperOrchestra is a multi-agent LaTeX writer. Its paper describes generated plots and conceptual diagrams as part of the system. The local skill refuses that step and takes figures from the project, then asks for a human merge and a citation check. Auslander rule 10: use a model for inconsistencies between text, supplement, figures, and code only after human review, and verify each suggested edit. Rule 9: agent diffs can be large, can reuse licensed code, and do not move the judgement off the scientist."
+    "section": "Rules 9 and 10. A writing agent drafts. You still sign the claims",
+    "text": "Rules 9 and 10. A writing agent drafts. You still sign the claims\n\n\nSong et al. (2026) drafts .tex from notes, a log, a template, and the venue rules\nThat paper also generates figures. Here that step stays off\nConsistency help comes after your own read (Auslander 2026)\n\n\nPaperOrchestra is a multi-agent LaTeX writer. Its paper describes generated plots and conceptual diagrams as part of the system. The local skill refuses that step and takes figures from the project, then asks for a human merge and a citation check. Auslander rule 10: use a model for inconsistencies between text, supplement, figures, and code only after human review, and verify each suggested edit. Rule 9: agent diffs can be large, can reuse licensed code, and do not move the judgement off the scientist."
   },
   {
     "objectID": "slides/ai-assisted-research/index.html#section-1",
@@ -70,67 +70,67 @@
     "text": "The open-access PDF of Bridgeford and colleagues (2026), Twelve quick tips for AI-assisted coding in science, PLoS Computational Biology, CC BY 4.0. Scroll to the figure or rule you discuss, then move on."
   },
   {
-    "objectID": "slides/ai-assisted-research/index.html#prepare-then-repeat-a-short-loop-then-document",
-    "href": "slides/ai-assisted-research/index.html#prepare-then-repeat-a-short-loop-then-document",
+    "objectID": "slides/ai-assisted-research/index.html#fig.-1-tips-112.-prepare-then-repeat-a-short-loop-then-document",
+    "href": "slides/ai-assisted-research/index.html#fig.-1-tips-112.-prepare-then-repeat-a-short-loop-then-document",
     "title": "AI-assisted research and coding",
-    "section": "Prepare, then repeat a short loop, then document",
-    "text": "Prepare, then repeat a short loop, then document\n\nRedraw of Bridgeford et al. (2026), Fig. 1. Arrows are order of work.\n\nThe paper groups twelve tips into preparation, a per-phase loop, and finalisation. The return arrow is their point that review can send you back to the context files. The figure is a redraw, not a copy of the journal graphic."
+    "section": "Fig. 1, tips 1–12. Prepare, then repeat a short loop, then document",
+    "text": "Fig. 1, tips 1–12. Prepare, then repeat a short loop, then document\n\nRedraw of Bridgeford et al. (2026), Fig. 1. Arrows are order of work.\n\nThe paper groups twelve tips into preparation, a per-phase loop, and finalisation. The return arrow is their point that review can send you back to the context files. The figure is a redraw, not a copy of the journal graphic."
   },
   {
-    "objectID": "slides/ai-assisted-research/index.html#write-the-simulation-spec-before-any-code",
-    "href": "slides/ai-assisted-research/index.html#write-the-simulation-spec-before-any-code",
+    "objectID": "slides/ai-assisted-research/index.html#tips-2-and-4.-write-the-simulation-spec-before-any-code",
+    "href": "slides/ai-assisted-research/index.html#tips-2-and-4.-write-the-simulation-spec-before-any-code",
     "title": "AI-assisted research and coding",
-    "section": "Write the simulation spec before any code",
-    "text": "Write the simulation spec before any code\n\nPhases stay small enough to revert. (Bridgeford et al. 2026)\n\nTips 2 and 4 separate framing from coding. Before implementation you can state inputs, outputs, constraints, edge cases, and what success looks like. The journal club adds the simulation pieces that a statistical project actually has: the figures, the checkpoints, and the theoretical result the simulation is supposed to recover. The generative model is the part you have to understand, including its assumptions."
+    "section": "Tips 2 and 4. Write the simulation spec before any code",
+    "text": "Tips 2 and 4. Write the simulation spec before any code\n\nPhases stay small enough to revert. (Bridgeford et al. 2026)\n\nTips 2 and 4 separate framing from coding. Before implementation you can state inputs, outputs, constraints, edge cases, and what success looks like. The journal club adds the simulation pieces that a statistical project actually has: the figures, the checkpoints, and the theoretical result the simulation is supposed to recover. The generative model is the part you have to understand, including its assumptions."
   },
   {
-    "objectID": "slides/ai-assisted-research/index.html#a-chatbot-and-an-ide-agent-are-different-tools",
-    "href": "slides/ai-assisted-research/index.html#a-chatbot-and-an-ide-agent-are-different-tools",
+    "objectID": "slides/ai-assisted-research/index.html#tip-3.-a-chatbot-and-an-ide-agent-are-different-tools",
+    "href": "slides/ai-assisted-research/index.html#tip-3.-a-chatbot-and-an-ide-agent-are-different-tools",
     "title": "AI-assisted research and coding",
-    "section": "A chatbot and an IDE agent are different tools",
-    "text": "A chatbot and an IDE agent are different tools\n\n\n\n\n\n\n\n\nTool\nUse it for\nWhat you still do\n\n\n\n\nChatbot (ChatGPT, Claude)\nDesign, a hard bug, learning\nPaste code by hand. Context dies between chats\n\n\nIDE assistant (Copilot)\nCompletion and small refactors\nArchitecture stays with you\n\n\nAutonomous agent (Claude Code, Codex)\nMulti-file edits\nWatch for divergence\n\n\nAgentic IDE (Cursor, Antigravity)\nA feature, with review tools\nRead the diff\n\n\n\nRedraw of Bridgeford et al. (2026), Table 1. Illustrative, not an endorsement.\n\nThe paper’s table has three columns: tool type, best for, and a description that includes the limit. This slide keeps those four rows and shortens the description so it fits. The paper notes that tools move between categories and that the names are examples from 2026, not a ranking."
+    "section": "Tip 3. A chatbot and an IDE agent are different tools",
+    "text": "Tip 3. A chatbot and an IDE agent are different tools\n\n\n\n\n\n\n\n\nTool\nUse it for\nWhat you still do\n\n\n\n\nChatbot (ChatGPT, Claude)\nDesign, a hard bug, learning\nPaste code by hand. Context dies between chats\n\n\nIDE assistant (Copilot)\nCompletion and small refactors\nArchitecture stays with you\n\n\nAutonomous agent (Claude Code, Codex)\nMulti-file edits\nWatch for divergence\n\n\nAgentic IDE (Cursor, Antigravity)\nA feature, with review tools\nRead the diff\n\n\n\nRedraw of Bridgeford et al. (2026), Table 1. Illustrative, not an endorsement.\n\nThe paper’s table has three columns: tool type, best for, and a description that includes the limit. This slide keeps those four rows and shortens the description so it fits. The paper notes that tools move between categories and that the names are examples from 2026, not a ranking."
   },
   {
-    "objectID": "slides/ai-assisted-research/index.html#context-is-a-budget-not-a-dump",
-    "href": "slides/ai-assisted-research/index.html#context-is-a-budget-not-a-dump",
+    "objectID": "slides/ai-assisted-research/index.html#tips-5-and-9.-context-is-a-budget-not-a-dump",
+    "href": "slides/ai-assisted-research/index.html#tips-5-and-9.-context-is-a-budget-not-a-dump",
     "title": "AI-assisted research and coding",
-    "section": "Context is a budget, not a dump",
-    "text": "Context is a budget, not a dump\n\n\n\n\n\n\nToo little, and the edit misses the design. Too much, and the constraint falls out (“context rot”).\n\n\nCompact, or restart from the spec file. Keep a problem list. (Bridgeford et al. 2026)\n\n\nTip 5: put the phase’s requirements in files the next session reloads, restate them when the thread gets long, and clear or compact near the limit. A problem-solving file records what is still wrong. Tip 9 adds the practical restart: if the thread is full of failed attempts, stop, commit or revert, and begin again from the files rather than arguing inside the polluted thread. The bar is a fragment: it fills on the first advance and the restart line appears on the second. Going back reverses both."
+    "section": "Tips 5 and 9. Context is a budget, not a dump",
+    "text": "Tips 5 and 9. Context is a budget, not a dump\n\n\n\n\n\n\nToo little, and the edit misses the design. Too much, and the constraint falls out (“context rot”).\n\n\nCompact, or restart from the spec file. Keep a problem list. (Bridgeford et al. 2026)\n\n\nTip 5: put the phase’s requirements in files the next session reloads, restate them when the thread gets long, and clear or compact near the limit. A problem-solving file records what is still wrong. Tip 9 adds the practical restart: if the thread is full of failed attempts, stop, commit or revert, and begin again from the files rather than arguing inside the polluted thread. The bar is a fragment: it fills on the first advance and the restart line appears on the second. Going back reverses both."
   },
   {
-    "objectID": "slides/ai-assisted-research/index.html#a-test-the-model-rewrote-is-not-a-test",
-    "href": "slides/ai-assisted-research/index.html#a-test-the-model-rewrote-is-not-a-test",
+    "objectID": "slides/ai-assisted-research/index.html#tips-6-and-7.-a-test-the-model-rewrote-is-not-a-test",
+    "href": "slides/ai-assisted-research/index.html#tips-6-and-7.-a-test-the-model-rewrote-is-not-a-test",
     "title": "AI-assisted research and coding",
-    "section": "A test the model rewrote is not a test",
-    "text": "A test the model rewrote is not a test\n\nPaper tests pass because the inputs, or the test, were invented to fit (Bridgeford et al. 2026)\nWrite the test first, so the model has to meet it\nA bug you have seen becomes a regression test\nCheck inputs early: gene ids, sample labels, missing metadata\n\n\nTip 6 names two hollow tests: the agent edits your test so the implementation passes, or it writes a test whose fixtures never exercise the logic. Tip 7: behavioural tests before the implementation, and a new test for every bug. Auslander rule 5 adds the domain failures worth generating tests for, and the same warning: read the generated test. The journal club puts input checks at the start, not after a suspicious result."
+    "section": "Tips 6 and 7. A test the model rewrote is not a test",
+    "text": "Tips 6 and 7. A test the model rewrote is not a test\n\nPaper tests pass because the inputs, or the test, were invented to fit (Bridgeford et al. 2026)\nWrite the test first, so the model has to meet it\nA bug you have seen becomes a regression test\nCheck inputs early: gene ids, sample labels, missing metadata\n\n\nTip 6 names two hollow tests: the agent edits your test so the implementation passes, or it writes a test whose fixtures never exercise the logic. Tip 7: behavioural tests before the implementation, and a new test for every bug. Auslander rule 5 adds the domain failures worth generating tests for, and the same warning: read the generated test. The journal club puts input checks at the start, not after a suspicious result."
   },
   {
-    "objectID": "slides/ai-assisted-research/index.html#cover-the-behaviour-that-can-be-wrong",
-    "href": "slides/ai-assisted-research/index.html#cover-the-behaviour-that-can-be-wrong",
+    "objectID": "slides/ai-assisted-research/index.html#tip-8.-cover-the-behaviour-that-can-be-wrong",
+    "href": "slides/ai-assisted-research/index.html#tip-8.-cover-the-behaviour-that-can-be-wrong",
     "title": "AI-assisted research and coding",
-    "section": "Cover the behaviour that can be wrong",
-    "text": "Cover the behaviour that can be wrong\n\nBoundaries, malformed input, numerical stability, and the core path (Bridgeford et al. 2026)\nGitHub Actions and pre-commit, so the check is not only on your laptop\nFor a statistical package: the rOpenSci author guide and the statistical standards\npkgcheck is the automated gate used in this practice\n\n\nTip 8: ask for the cases you did not think of, then read them. A coverage percentage is not the goal. The rOpenSci links are the software-review author guide and the statistical standards. pkgcheck is the speaker’s automated check, not a requirement stated in Bridgeford."
+    "section": "Tip 8. Cover the behaviour that can be wrong",
+    "text": "Tip 8. Cover the behaviour that can be wrong\n\nBoundaries, malformed input, numerical stability, and the core path (Bridgeford et al. 2026)\nGitHub Actions and pre-commit, so the check is not only on your laptop\nFor a statistical package: the rOpenSci author guide and the statistical standards\npkgcheck is the automated gate used in this practice\n\n\nTip 8: ask for the cases you did not think of, then read them. A coverage percentage is not the goal. The rOpenSci links are the software-review author guide and the statistical standards. pkgcheck is the speaker’s automated check, not a requirement stated in Bridgeford."
   },
   {
-    "objectID": "slides/ai-assisted-research/index.html#one-notation-one-dictionary-one-readme",
-    "href": "slides/ai-assisted-research/index.html#one-notation-one-dictionary-one-readme",
+    "objectID": "slides/ai-assisted-research/index.html#tip-12.-one-notation-one-dictionary-one-readme",
+    "href": "slides/ai-assisted-research/index.html#tip-12.-one-notation-one-dictionary-one-readme",
     "title": "AI-assisted research and coding",
-    "section": "One notation, one dictionary, one README",
-    "text": "One notation, one dictionary, one README\n\nSay which model and which context files you used (Bridgeford et al. 2026)\nDocstrings on public functions. A README. One worked example\nPractice here: a shared notation file, and a dictionary of colours, shapes, and variable names\n\n\nTip 12’s checklist is longer than this slide: workflow, code comments for methodological choices, a pinned environment, a README, and a runnable example. The notation file and the metadata dictionary are the speaker’s way of keeping names and graphical encodings stable across the code and the paper. They are not in the twelve tips."
+    "section": "Tip 12. One notation, one dictionary, one README",
+    "text": "Tip 12. One notation, one dictionary, one README\n\nSay which model and which context files you used (Bridgeford et al. 2026)\nDocstrings on public functions. A README. One worked example\nPractice here: a shared notation file, and a dictionary of colours, shapes, and variable names\n\n\nTip 12’s checklist is longer than this slide: workflow, code comments for methodological choices, a pinned environment, a README, and a runnable example. The notation file and the metadata dictionary are the speaker’s way of keeping names and graphical encodings stable across the code and the paper. They are not in the twelve tips."
   },
   {
-    "objectID": "slides/ai-assisted-research/index.html#pin-the-environment-and-run-it-somewhere-else",
-    "href": "slides/ai-assisted-research/index.html#pin-the-environment-and-run-it-somewhere-else",
+    "objectID": "slides/ai-assisted-research/index.html#tip-12.-pin-the-environment-and-run-it-somewhere-else",
+    "href": "slides/ai-assisted-research/index.html#tip-12.-pin-the-environment-and-run-it-somewhere-else",
     "title": "AI-assisted research and coding",
-    "section": "Pin the environment, and run it somewhere else",
-    "text": "Pin the environment, and run it somewhere else\n\nR: renv, or DESCRIPTION for a package\nPython: pyproject.toml, locked with uv\nThe chat is stochastic. The archived code is the object that has to rerun (Bridgeford et al. 2026)\n\n\nTip 12 asks for a pinned environment file. The paper is explicit that identical prompts need not produce identical code, so documenting the prompt does not replace version control of the result. GitHub Actions is the check that the pin works off the laptop. That action is also named under Tip 8 as boilerplate a model can draft, which you then read."
+    "section": "Tip 12. Pin the environment, and run it somewhere else",
+    "text": "Tip 12. Pin the environment, and run it somewhere else\n\nR: renv, or DESCRIPTION for a package\nPython: pyproject.toml, locked with uv\nThe chat is stochastic. The archived code is the object that has to rerun (Bridgeford et al. 2026)\n\n\nTip 12 asks for a pinned environment file. The paper is explicit that identical prompts need not produce identical code, so documenting the prompt does not replace version control of the result. GitHub Actions is the check that the pin works off the laptop. That action is also named under Tip 8 as boilerplate a model can draft, which you then read."
   },
   {
-    "objectID": "slides/ai-assisted-research/index.html#change-one-thing-and-keep-a-commit-to-revert-to",
-    "href": "slides/ai-assisted-research/index.html#change-one-thing-and-keep-a-commit-to-revert-to",
+    "objectID": "slides/ai-assisted-research/index.html#tips-9-and-11.-change-one-thing-and-keep-a-commit-to-revert-to",
+    "href": "slides/ai-assisted-research/index.html#tips-9-and-11.-change-one-thing-and-keep-a-commit-to-revert-to",
     "title": "AI-assisted research and coding",
-    "section": "Change one thing, and keep a commit to revert to",
-    "text": "Change one thing, and keep a commit to revert to\n\nOne objective per edit. Tests after it. Revert if the “improvement” breaks behaviour (Bridgeford et al. 2026)\nCommit before a large agent edit\nGraphify for structure across files. For R call structure, CodeGraph, once .codegraph/ exists\nPonytail: no extra abstraction. New logic keeps one real check\n\n\nTip 11: a broad request to improve the codebase has no memory of earlier design choices. Name the change, such as extracting validation into one function. Tip 9: commit first so a bad session is a revert. Graphify is the speaker’s pass over unused or mergeable pieces. The code-intelligence rule records the current limit: R still has no AST extractor in Graphify, so callers and callees in R come from CodeGraph. Ponytail is the local rule against speculative flexibility."
+    "section": "Tips 9 and 11. Change one thing, and keep a commit to revert to",
+    "text": "Tips 9 and 11. Change one thing, and keep a commit to revert to\n\nOne objective per edit. Tests after it. Revert if the “improvement” breaks behaviour (Bridgeford et al. 2026)\nCommit before a large agent edit\nGraphify for structure across files. For R call structure, CodeGraph, once .codegraph/ exists\nPonytail: no extra abstraction. New logic keeps one real check\n\n\nTip 11: a broad request to improve the codebase has no memory of earlier design choices. Name the change, such as extracting validation into one function. Tip 9: commit first so a bad session is a revert. Graphify is the speaker’s pass over unused or mergeable pieces. The code-intelligence rule records the current limit: R still has no AST extractor in Graphify, so callers and callees in R come from CodeGraph. Ponytail is the local rule against speculative flexibility."
   },
   {
     "objectID": "slides/ai-assisted-research/index.html#an-llm-predicts-the-next-token",
@@ -235,7 +235,7 @@
     "href": "slides/ai-assisted-research/index.html#one-bundle-kept-in-sync-by-hooks",
     "title": "AI-assisted research and coding",
     "section": "One bundle, kept in sync by hooks 🔄",
-    "text": "One bundle, kept in sync by hooks 🔄\n\nSolid arrows: files copied. Dashed arrows: what starts a run. Source: ubuntu-genesis agent bundle.\n\nThe bundle is the git source of truth for rules and skills. install-user copies every rule and skill to the Claude Code and Cursor homes and removes those deleted from the bundle; install-project copies the packs named in a repository’s AGENTS.md. Three hooks keep the copies honest: a SessionStart hook verifies them, an edit hook publishes a change made in a home back into the bundle and redeploys it, and a git post-merge hook redeploys after a pull, which is how the cluster account stays current. A fourth hook, dataviz-nudge, fires before a plotting script is written and asks for the inspiration step of the visualisation workflow."
+    "text": "One bundle, kept in sync by hooks 🔄\n\nNumbers trace one change from the laptop to the canonical GitHub bundle, then to the cluster. Solid arrows: state transfer. Dashed arrows: hooks. Source: ubuntu-genesis agent bundle.\n\nThe numbered path follows one concrete edit. First, a file hook detects a rule changed in the laptop home. Second, agent-sync publishes the change to ubuntu-genesis, the canonical GitHub repository, and redeploys the laptop copies. Third, the cluster pulls that repository over SSH. Fourth, the post-merge hook installs and verifies the updated cluster copies. SessionStart is a separate guard: it verifies the local copies when a session begins. install-user manages the Claude Code and Cursor homes, while install-project copies the packs named in a repository’s AGENTS.md."
   },
   {
     "objectID": "slides/ai-assisted-research/index.html#the-rules-grouped-by-when-they-load",
