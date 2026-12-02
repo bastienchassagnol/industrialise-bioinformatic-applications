@@ -70,6 +70,16 @@ Tip 5: put the phase's requirements in files the next session reloads, restate t
 Tip 6 names two hollow tests: the agent edits your test so the implementation passes, or it writes a test whose fixtures never exercise the logic. Tip 7: behavioural tests before the implementation, and a new test for every bug. Auslander rule 5 adds the domain failures worth generating tests for, and the same warning: read the generated test. The journal club puts input checks at the start, not after a suspicious result.
 :::
 
+## Where a test sits, from one [function]{.mark} to the whole run
+
+![](images/fig-test-levels.jpg){width=88% fig-alt="Generated Excalidraw-style sketch. A pyramid runs from Unit, one function, fast, through Integration, modules, medium, and Interface, the surface, slow, up to End to end, the whole run, slowest. System brackets the top. Three notes sit beside it: regression keeps a past bug, acceptance means the spec is met, and a paper test invented to fit is crossed out."}
+
+[Generated sketch. Scope and speed from one testing map; regression, acceptance, system, and interface from the other.]{.credit}
+
+::: {.notes}
+The pyramid is the first poster: a unit test checks one function and is fast; integration checks modules and is slower; the surface a caller sees is slower still; an end-to-end run of the whole analysis is the slowest. System testing sits with that top band. The notes beside it come from the second poster and from the previous slide: a regression test keeps a bug you have already seen, acceptance asks whether the spec is met, and both cut across every layer. The crossed-out note is the paper test from tip 6. The Android tool names on the source posters, JUnit, Espresso, Hilt, Retrofit, and Firebase, are examples of tools at those levels, not the tools of this course.
+:::
+
 ## Tip 8. Cover the [behaviour]{.mark} that can be wrong
 
 - Boundaries, malformed input, numerical stability, and the core path [@bridgefordTwelveQuickTips2026]
