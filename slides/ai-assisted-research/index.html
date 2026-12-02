@@ -1981,6 +1981,103 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
+<section id="first-time-with-pi" class="slide level2">
+<h2>First time with Pi <span class="emoji" data-emoji="desktop_computer">🖥️</span></h2>
+<p>Call <code>pi</code> in the <span class="light-content" style="color: #003660;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #D2E3F3;">project folder</span>, not above it. The working directory is where you start it. Pi can walk the tree, but start it where the work is. Today it is only on the GPU server <code>139.124.156.52</code>, because the local llama server needs a GPU. The interface itself can move to another machine.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a aria-label="1"></a><span class="ex">pi</span> install npm:@aliou/pi-guardrails npm:pi-root-grant <span class="dt">\</span></span>
+<span id="cb1-2"><a aria-label="2"></a>  git:github.com/huggingface/pi-llama npm:pi-webaio <span class="dt">\</span></span>
+<span id="cb1-3"><a aria-label="3"></a>  npm:pi-stop npm:@gnoviawan/pi-tokens-per-second</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="std-tree">
+<p><span class="std-root">User-level extensions. No global install was found. Most useful first.</span></p>
+<div class="std-cols">
+<div class="std-col">
+<p><strong>pi-guardrails</strong></p>
+<ul>
+<li>Asks before a path outside this folder</li>
+<li>Blocks <code>rm -rf</code> and <code>sudo</code></li>
+</ul>
+</div>
+<div class="std-col">
+<p><strong>pi-root-grant</strong></p>
+<ul>
+<li>Temporary root, if you are a sudoer</li>
+<li>Prefer to type <code>sudo</code> yourself</li>
+</ul>
+</div>
+<div class="std-col">
+<p><strong>pi-webaio</strong></p>
+<ul>
+<li>Web search and download</li>
+<li>Docs and literature</li>
+</ul>
+</div>
+<div class="std-col">
+<p><strong>pi-stop</strong></p>
+<ul>
+<li><code>/stop</code> or Ctrl+Shift+X</li>
+<li>Context stays</li>
+</ul>
+</div>
+<div class="std-col">
+<p><strong>pi-tokens-per-second</strong></p>
+<ul>
+<li>Output speed</li>
+<li>Cosmetic</li>
+</ul>
+</div>
+</div>
+</div>
+<p><span class="credit">Practice on this server, not a paper.</span></p>
+<aside class="notes">
+<p>Pi is already installed on the GPU server. A new instance is <code>pi</code>, and its working directory is the directory you launched it from. Do not start it above the project folder. It is tied to that machine for now only because the default model is the local llama server, which needs a GPU. The extensions are per user. pi-guardrails is a set of checks: path-access asks before a file outside the launch folder, and permission-gate blocks commands such as rm -rf and sudo. The checks are regexes, so a sed command can be stopped because of a slash. pi-root-grant overlaps that gate and only adds a temporary root grant. The recommendation is still to run any sudo command yourself. pi-webaio is for documentation and literature. pi-stop halts a stuck or looping run without dropping the context. pi-tokens-per-second only shows how fast tokens are arriving.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="local-llama-or-claude" class="slide level2 smaller">
+<h2>Local llama, or Claude</h2>
+<p>Inside Pi, you prompt as in a terminal. It reads the files, and it will edit them and usually run the code it writes. Further instructions during a run wait for the next listening window.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Local <span class="light-content" style="color: #003660;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #D2E3F3;">llama</span></strong></p>
+<ul>
+<li>The model stays on the server, so the prompt does not leave it</li>
+<li>Weaker than Claude, because of the 32 GB of VRAM</li>
+<li><code>/login llama.cpp</code>, then Enter twice</li>
+<li><code>/llama</code>, then <code>Jackrong/Qwen3.8-27B-MTP-GGUF:Q4_K_M</code></li>
+<li><code>/model</code>, then Enter. One model at a time</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>Claude Pro</strong></p>
+<ul>
+<li><code>/login anthropic</code>, then the prompts</li>
+<li><code>/model</code> lists the Claude models on the subscription</li>
+<li>An unrestricted agent can spend the token allowance quickly</li>
+</ul>
+</div></div>
+<p><span class="credit">Benjamin starts the llama server on his account and stops it afterwards. <code>llama.cpp</code> and <code>llama-cpp</code> are both offered; keep the defaults. A Q8 is near 50 GB and does not fit.</span></p>
+<aside class="notes">
+<p>Every command on this slide is typed inside a running Pi instance. The local route is the one that keeps private data and code on the server. Benjamin boots that llama server when he starts work and shuts it down when he stops. A shared instance is not set up. The model to load is Jackrong/Qwen3.8-27B-MTP-GGUF at Q4_K_M, the best one that fits. Another Hugging Face model can be chosen from the /llama prompt, provided it fits in 32 GB. With only the llama provider, /model has a single entry, because a second model would have to be loaded at the same time. The difference between llama.cpp and llama-cpp is not known here. The Anthropic login has not been tried on this server. The warning is the practical one: a Claude agent with no limit can consume a subscription allowance quickly, which is a reason to prefer the local model when the data are sensitive.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
 <section id="mcp-one-protocol-to-plug-tools-in" class="slide level2">
 <h2>MCP: one <span class="light-content" style="color: #003660;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #D2E3F3;">protocol</span> to plug tools in <span class="emoji" data-emoji="electric_plug">🔌</span></h2>
 <div class="columns">
@@ -2182,16 +2279,16 @@ display:block!important;
 </ul>
 <p><span class="credit"><a href="https://arxiv.org/abs/2602.11988" data-preview-link="false">arXiv:2602.11988</a>, <a href="https://arxiv.org/abs/2601.20404" data-preview-link="false">arXiv:2601.20404</a>, cited by the SIB course.</span></p>
 </div><div class="column" style="width:50%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a aria-label="1"></a><span class="fu"># Agent orientation</span></span>
-<span id="cb1-2"><a aria-label="2"></a>Quarto website. <span class="in">`docs/`</span> is rendered</span>
-<span id="cb1-3"><a aria-label="3"></a>and gitignored.</span>
-<span id="cb1-4"><a aria-label="4"></a></span>
-<span id="cb1-5"><a aria-label="5"></a><span class="in">```yaml</span></span>
-<span id="cb1-6"><a aria-label="6"></a><span class="co"># read by agent-sync install-project</span></span>
-<span id="cb1-7"><a aria-label="7"></a><span class="fu">packs</span><span class="kw">:</span></span>
-<span id="cb1-8"><a aria-label="8"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span>quarto-only</span>
-<span id="cb1-9"><a aria-label="9"></a><span class="fu">project_rules</span><span class="kw">:</span><span class="at"> copy</span></span>
-<span id="cb1-10"><a aria-label="10"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a aria-label="1"></a><span class="fu"># Agent orientation</span></span>
+<span id="cb2-2"><a aria-label="2"></a>Quarto website. <span class="in">`docs/`</span> is rendered</span>
+<span id="cb2-3"><a aria-label="3"></a>and gitignored.</span>
+<span id="cb2-4"><a aria-label="4"></a></span>
+<span id="cb2-5"><a aria-label="5"></a><span class="in">```yaml</span></span>
+<span id="cb2-6"><a aria-label="6"></a><span class="co"># read by agent-sync install-project</span></span>
+<span id="cb2-7"><a aria-label="7"></a><span class="fu">packs</span><span class="kw">:</span></span>
+<span id="cb2-8"><a aria-label="8"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span>quarto-only</span>
+<span id="cb2-9"><a aria-label="9"></a><span class="fu">project_rules</span><span class="kw">:</span><span class="at"> copy</span></span>
+<span id="cb2-10"><a aria-label="10"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 <aside class="notes">
 <p>AGENTS.md tells the agent what it needs on every run: what the project is, where things live, and the conventions. The SIB course cites two 2026 preprints reporting that poorly designed instruction files can reduce performance, so the file stays short. In this setup the file carries one extra element: a yaml block that agent-sync reads to decide which rule packs to copy into the repository. The block on the slide is an illustration of the format, with the quarto-only pack.</p>
@@ -2209,11 +2306,11 @@ display:block!important;
 </section>
 <section id="skills-load-only-when-they-are-relevant" class="slide level2">
 <h2>Skills load only when they are <span class="light-content" style="color: #003660;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #D2E3F3;">relevant</span> <span class="emoji" data-emoji="toolbox">🧰</span></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a aria-label="1"></a><span class="co">---</span></span>
-<span id="cb2-2"><a aria-label="2"></a><span class="an">name:</span><span class="co"> bioinformatics</span></span>
-<span id="cb2-3"><a aria-label="3"></a><span class="an">description:</span><span class="co"> Transcriptomics and proteomics from counts or</span></span>
-<span id="cb2-4"><a aria-label="4"></a><span class="co">  intensities. R/Bioconductor first. Routes to references/.</span></span>
-<span id="cb2-5"><a aria-label="5"></a><span class="co">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a aria-label="1"></a><span class="co">---</span></span>
+<span id="cb3-2"><a aria-label="2"></a><span class="an">name:</span><span class="co"> bioinformatics</span></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="an">description:</span><span class="co"> Transcriptomics and proteomics from counts or</span></span>
+<span id="cb3-4"><a aria-label="4"></a><span class="co">  intensities. R/Bioconductor first. Routes to references/.</span></span>
+<span id="cb3-5"><a aria-label="5"></a><span class="co">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Only the description sits in context. The body loads on need</li>
 <li>A skill runs on your machine. An MCP server can run remotely</li>
@@ -2235,12 +2332,12 @@ display:block!important;
 </section>
 <section id="rules-short-and-loaded-by-a-trigger" class="slide level2">
 <h2>Rules: short, and loaded by a <span class="light-content" style="color: #003660;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #D2E3F3;">trigger</span> <span class="emoji" data-emoji="straight_ruler">📏</span></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a aria-label="1"></a><span class="pp">---</span></span>
-<span id="cb3-2"><a aria-label="2"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Smallest complete change</span></span>
-<span id="cb3-3"><a aria-label="3"></a><span class="fu">paths</span><span class="kw">:</span></span>
-<span id="cb3-4"><a aria-label="4"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="st">&quot;**/*.{py,R,r,js,ts,tsx,sh}&quot;</span></span>
-<span id="cb3-5"><a aria-label="5"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="st">&quot;**/{pyproject.toml,DESCRIPTION}&quot;</span></span>
-<span id="cb3-6"><a aria-label="6"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a aria-label="1"></a><span class="pp">---</span></span>
+<span id="cb4-2"><a aria-label="2"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Smallest complete change</span></span>
+<span id="cb4-3"><a aria-label="3"></a><span class="fu">paths</span><span class="kw">:</span></span>
+<span id="cb4-4"><a aria-label="4"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="st">&quot;**/*.{py,R,r,js,ts,tsx,sh}&quot;</span></span>
+<span id="cb4-5"><a aria-label="5"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="st">&quot;**/{pyproject.toml,DESCRIPTION}&quot;</span></span>
+<span id="cb4-6"><a aria-label="6"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Always loaded: scope, writing, figures, code intelligence, token budget</li>
 <li>Loaded when a matching file is open: R, packages, LaTeX, citations</li>
@@ -2501,13 +2598,13 @@ display:block!important;
 <h2>R packages: the <span class="light-content" style="color: #003660;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #D2E3F3;">CRAN Cookbook</span>, written as rules</h2>
 <div class="columns">
 <div class="column" style="width:46%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>devtools<span class="sc">::</span><span class="fu">document</span>()</span>
-<span id="cb4-2"><a aria-label="2"></a>devtools<span class="sc">::</span><span class="fu">test</span>()</span>
-<span id="cb4-3"><a aria-label="3"></a>devtools<span class="sc">::</span><span class="fu">check</span>()</span>
-<span id="cb4-4"><a aria-label="4"></a>pkgcheck<span class="sc">::</span><span class="fu">pkgcheck</span>()</span>
-<span id="cb4-5"><a aria-label="5"></a>rcmdcheck<span class="sc">::</span><span class="fu">rcmdcheck</span>(<span class="at">args =</span> <span class="fu">c</span>(</span>
-<span id="cb4-6"><a aria-label="6"></a>  <span class="st">&quot;--as-cran&quot;</span>, <span class="st">&quot;--no-manual&quot;</span></span>
-<span id="cb4-7"><a aria-label="7"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>devtools<span class="sc">::</span><span class="fu">document</span>()</span>
+<span id="cb5-2"><a aria-label="2"></a>devtools<span class="sc">::</span><span class="fu">test</span>()</span>
+<span id="cb5-3"><a aria-label="3"></a>devtools<span class="sc">::</span><span class="fu">check</span>()</span>
+<span id="cb5-4"><a aria-label="4"></a>pkgcheck<span class="sc">::</span><span class="fu">pkgcheck</span>()</span>
+<span id="cb5-5"><a aria-label="5"></a>rcmdcheck<span class="sc">::</span><span class="fu">rcmdcheck</span>(<span class="at">args =</span> <span class="fu">c</span>(</span>
+<span id="cb5-6"><a aria-label="6"></a>  <span class="st">&quot;--as-cran&quot;</span>, <span class="st">&quot;--no-manual&quot;</span></span>
+<span id="cb5-7"><a aria-label="7"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:54%;">
 <table>
 <thead>
@@ -2735,24 +2832,24 @@ display:block!important;
 <div class="columns">
 <div class="column" style="width:50%;">
 <p>Full scale (#01)</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="co"># avoid: a cut axis inflates the gap</span></span>
-<span id="cb5-2"><a aria-label="2"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(g, v)) <span class="sc">+</span> <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb5-3"><a aria-label="3"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">50</span>, <span class="dv">100</span>))</span>
-<span id="cb5-4"><a aria-label="4"></a><span class="co"># prefer: bars start at zero</span></span>
-<span id="cb5-5"><a aria-label="5"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(g, v)) <span class="sc">+</span> <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb5-6"><a aria-label="6"></a>  <span class="fu">scale_y_continuous</span>(</span>
-<span id="cb5-7"><a aria-label="7"></a>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="cn">NA</span>)</span>
-<span id="cb5-8"><a aria-label="8"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="co"># avoid: a cut axis inflates the gap</span></span>
+<span id="cb6-2"><a aria-label="2"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(g, v)) <span class="sc">+</span> <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb6-3"><a aria-label="3"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">50</span>, <span class="dv">100</span>))</span>
+<span id="cb6-4"><a aria-label="4"></a><span class="co"># prefer: bars start at zero</span></span>
+<span id="cb6-5"><a aria-label="5"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(g, v)) <span class="sc">+</span> <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb6-6"><a aria-label="6"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb6-7"><a aria-label="7"></a>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="cn">NA</span>)</span>
+<span id="cb6-8"><a aria-label="8"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:50%;">
 <p>Diverging midpoint (#26)</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="co"># avoid: rainbow on centred data</span></span>
-<span id="cb6-2"><a aria-label="2"></a><span class="co"># prefer: light midpoint at zero</span></span>
-<span id="cb6-3"><a aria-label="3"></a><span class="fu">library</span>(colorspace)</span>
-<span id="cb6-4"><a aria-label="4"></a><span class="fu">ggplot</span>(z, <span class="fu">aes</span>(x, y, <span class="at">fill =</span> v)) <span class="sc">+</span></span>
-<span id="cb6-5"><a aria-label="5"></a>  <span class="fu">geom_tile</span>() <span class="sc">+</span></span>
-<span id="cb6-6"><a aria-label="6"></a>  <span class="fu">scale_fill_continuous_diverging</span>(</span>
-<span id="cb6-7"><a aria-label="7"></a>    <span class="at">palette =</span> <span class="st">&quot;Blue-Red&quot;</span>, <span class="at">mid =</span> <span class="dv">0</span></span>
-<span id="cb6-8"><a aria-label="8"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="co"># avoid: rainbow on centred data</span></span>
+<span id="cb7-2"><a aria-label="2"></a><span class="co"># prefer: light midpoint at zero</span></span>
+<span id="cb7-3"><a aria-label="3"></a><span class="fu">library</span>(colorspace)</span>
+<span id="cb7-4"><a aria-label="4"></a><span class="fu">ggplot</span>(z, <span class="fu">aes</span>(x, y, <span class="at">fill =</span> v)) <span class="sc">+</span></span>
+<span id="cb7-5"><a aria-label="5"></a>  <span class="fu">geom_tile</span>() <span class="sc">+</span></span>
+<span id="cb7-6"><a aria-label="6"></a>  <span class="fu">scale_fill_continuous_diverging</span>(</span>
+<span id="cb7-7"><a aria-label="7"></a>    <span class="at">palette =</span> <span class="st">&quot;Blue-Red&quot;</span>, <span class="at">mid =</span> <span class="dv">0</span></span>
+<span id="cb7-8"><a aria-label="8"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 <ul>
 <li><code>roast-my-chart</code> flags each match, skips a check only with a reason, and lists what it could not check</li>
