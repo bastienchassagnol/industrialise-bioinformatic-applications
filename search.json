@@ -119,6 +119,13 @@
     "text": "Tip 8. Cover the behaviour that can be wrong\n\nBoundaries, malformed input, numerical stability, and the core path (Bridgeford et al. 2026)\nGitHub Actions and pre-commit, so the check is not only on your laptop\nFor a statistical package: the rOpenSci author guide and the statistical standards\npkgcheck is the automated gate used in this practice\n\n\nTip 8: ask for the cases you did not think of, then read them. A coverage percentage is not the goal. The rOpenSci links are the software-review author guide and the statistical standards. pkgcheck is the speaker’s automated check, not a requirement stated in Bridgeford."
   },
   {
+    "objectID": "slides/ai-assisted-research/index.html#five-groups-in-the-statistical-standards",
+    "href": "slides/ai-assisted-research/index.html#five-groups-in-the-statistical-standards",
+    "title": "AI-assisted research and coding",
+    "section": "Five groups in the statistical standards",
+    "text": "Five groups in the statistical standards\n\nrOpenSci statistical standards\n\n\n📋 General\n\n📖 Terminology\n❔ Missing values\n✅ Algorithm tests\n\n\n\n📈 Regression\n\n🔄 Pre-processing\n🎯 Forecasting\n📊 Return values\n\n\n\n📍 Spatial\n\n📐 Spatial domain\n🗺️ Spatial input\n🎨 Visualisation\n\n\n\n🔗 Networks\n\n🏷️ Input labels\n🎲 Stochastic algorithms\n👥 Grouping\n\n\n\n🔍 Unsupervised\n\n🔖 Labelling\n⚖️ Input scaling\n📊 Group statistics\n\n\n\n\nEvery package meets General, plus the group it belongs to. Standards.\n\nThe top bar is the rOpenSci statistical software standards. The five branches are the groups named for this slide: general standards, which every package meets, then regression and supervised learning, spatial software, network software, and dimensionality reduction, clustering, and unsupervised learning. The chips under each branch are the subsections worth saying aloud, not the whole chapter. General is terminology, missing values, and algorithm tests. Regression adds pre-processing, forecasting, and what the fit returns. Spatial adds the domain, the spatial input, and the map. Networks add labels on the input, stochastic algorithms, and grouping. Unsupervised learning adds labelling, scaling of the input, and statistics of the groups. The other chapters of the guide, Bayesian, exploratory data analysis, machine learning, time series, and probability distributions, are not on this slide."
+  },
+  {
     "objectID": "slides/ai-assisted-research/index.html#tip-12.-one-notation-one-dictionary-one-readme",
     "href": "slides/ai-assisted-research/index.html#tip-12.-one-notation-one-dictionary-one-readme",
     "title": "AI-assisted research and coding",
