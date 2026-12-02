@@ -1,4 +1,4 @@
-## An LLM predicts the next token :speech_balloon:
+## An LLM predicts the [next token]{.mark} :speech_balloon:
 
 ![](figures/fig-llm.svg){width=92% fig-alt="A prompt enters the LLM, which has fixed weights. The model outputs the most likely next token, appends it, and predicts again, until a fluent answer comes out. A note says: no retrieval, no tools, no memory between chats."}
 
@@ -9,7 +9,7 @@
 A bare large language model takes the prompt as tokens and predicts the next token from weights learned once, during training. It appends that token and predicts again. There is no retrieval, no tool call, and nothing remembered between two chats. Every layer on the next slides adds machinery around this same predictor; none of them changes how it predicts.
 :::
 
-## Three eras, from autocomplete to tool calls :calendar:
+## Three eras, from autocomplete to [tool calls]{.mark} :calendar:
 
 ![](figures/fig-timeline.svg){width=95% fig-alt="Timeline from 2018 to 2026. Pre-training, 2018 to 2022: next-token prediction on books and the web, like advanced autocomplete. Alignment, 2022 to 2023: supervised fine-tuning and RLHF, answers instructions. Tool use, 2023 to today: function calling and agentic fine-tuning, writes a tool call when it hits a limit."}
 
@@ -19,7 +19,7 @@ A bare large language model takes the prompt as tokens and predicts the next tok
 The SIB course splits the history into three eras by training technique. Pre-training teaches language and facts by next-token prediction. Alignment, with supervised fine-tuning and reinforcement learning from human feedback, turns the predictor into an assistant that follows instructions. Since 2023, models are also trained to emit structured tool calls, which is what a harness needs to run them as agents. The dates are the course's periods, not release dates of particular models.
 :::
 
-## A harness turns a model into an agent :gear:
+## A [harness]{.mark} turns a model into an agent :gear:
 
 ![](figures/fig-harness.svg){width=68% fig-alt="An LLM box sits inside a larger box labelled harness. Around the model: files and context it can see, tools and their permissions, memory across turns and sessions, and long tasks with plans, todos and sub-agents. A note says: same model, different harness, different capabilities."}
 
@@ -29,7 +29,7 @@ The SIB course splits the history into three eras by training technique. Pre-tra
 A raw model only predicts text. The harness is everything wrapped around it: the loop, the tools, the context, and the permissions. It decides what files the model can see, which tools it can call and with what rights, how memory persists between turns and sessions, and how long tasks are planned and split. Claude Code, Cursor and the Pi harness we run on the cluster are harnesses. The same model behaves very differently in each.
 :::
 
-## MCP: one protocol to plug tools in :electric_plug:
+## MCP: one [protocol]{.mark} to plug tools in :electric_plug:
 
 ::::: {.columns}
 ::: {.column width="52%"}
@@ -49,7 +49,7 @@ A raw model only predicts text. The harness is everything wrapped around it: the
 In both patterns the model chooses a tool and the runtime executes it, then returns the result. The difference is where the function runs and how it is wired. With local function calling, the tool is code in your own application. With the Model Context Protocol, a host such as Claude Code or Cursor speaks one protocol to many servers, which run as a local subprocess over stdio or as a remote HTTP endpoint. Each server exposes tools that act, resources that can be read without side effects, and reusable prompts. The Python lab of this course builds a minimal server.
 :::
 
-## RAG: fetch the context when the question arrives :mag:
+## RAG: fetch the [context]{.mark} when the question arrives :mag:
 
 ![](figures/fig-rag.svg){width=95% fig-alt="The question goes to a retriever that searches an index built beforehand from docs, PDFs and databases. Matching chunks go to the LLM with the question, which writes an answer grounded in the chunks. A note says a stale index gives a stale answer and a missed passage invites a fluent guess."}
 
@@ -60,7 +60,7 @@ In both patterns the model chooses a tool and the runtime executes it, then retu
 Retrieval-augmented generation is a request–response pipeline: the question goes to a retriever, the retriever searches an index built beforehand, and the matching chunks travel with the question to the model. The answer is grounded in those chunks, which is not the same as correct. If the index is stale, the answer is stale; if retrieval misses the passage, the model may still write a fluent gap-filler. That is why citations and chunk inspection belong in any RAG work. RAG by itself cannot send an email or edit a file.
 :::
 
-## An AI agent runs tools in a loop toward a goal :robot:
+## An AI agent runs tools in a [loop]{.mark} toward a goal :robot:
 
 ![](figures/fig-agent-loop.svg){width=95% fig-alt="Goal, then plan, then act by calling a tool such as bash, files, APIs, MCP servers or sub-agents, then observe the output, errors and tests. If not done, re-plan; if done, return the result."}
 
@@ -70,7 +70,7 @@ Retrieval-augmented generation is a request–response pipeline: the question go
 The agent keeps a goal and a task state, plans the next step, acts with a tool, observes the result, and loops until a stopping condition. Hadley Wickham's minimal definition is a chatbot with at least one read tool and one write tool: listing files and then deleting them is already an agent, and already a security problem. Coding agents add diagnostics from the language server, todo lists for planning, and summarisation when the conversation grows too long.
 :::
 
-## Agentic AI: several agents, one shared objective :busts_in_silhouette:
+## Agentic AI: several agents, one [shared objective]{.mark} :busts_in_silhouette:
 
 ::::: {.columns}
 ::: {.column width="55%"}
@@ -91,7 +91,7 @@ Example: a deep literature review
 Agentic AI coordinates several agents toward one objective. An orchestrator schedules them; they read and write shared state and call tools. Deep research is the standard example: plan and clarify, hand narrow tasks to sub-agents, then synthesise and cite. Start with a single agent. Move to several only when context or reliability becomes the bottleneck, because coordination has a cost. The citation agent does not remove the need to check the sources; that is the citation gate later in this section.
 :::
 
-## Same model, six harnesses :ladder:
+## Same model, six [harnesses]{.mark} :ladder:
 
 ![](figures/fig-harness-levels.svg){.lightbox width=100% fig-alt="Hand-drawn style infographic, drawn with rough.js, not generated. Six blocks rise from left to right: NotebookLM, chat webapps, self-hosted chat, LLM wiki, coding agents, and remote agents. Each says what the model sees, what it does, and who holds the controls, from locked to a corpus up to runs on its own. A callout on remote agents says: ours, a Pi harness on the remote MMG cluster. An arrow along the bottom reads more control, more capability, and more risk."}
 
@@ -101,7 +101,7 @@ Agentic AI coordinates several agents toward one objective. An orchestrator sche
 This is the SIB table redrawn as a staircase. On the left the vendor or the corpus sets the limits. Self-hosted chat and an LLM wiki hand the choice of model and tools to you. Coding agents act on your machine with bash, MCP servers and skills. Remote agents run on their own, with scheduled jobs and shared drives. We run a Pi harness on the MMG cluster, which puts us on the last step: the most capable and the one that needs the strictest permissions and backups.
 :::
 
-## Pick the interface, then the harness :computer:
+## Pick the [interface]{.mark}, then the harness :computer:
 
 ::: {.cards}
 ::: {.card}
@@ -138,7 +138,7 @@ Quick picks from the course: tokens for money, Claude Code or Codex. IDE integra
 The SIB course compares three ways to drive a coding agent. A command-line agent is the one that works on the MMG cluster over SSH. A desktop app separates the agent from the editor and suits writing and research. An agent inside the IDE sees the same linter and language server diagnostics as you. The quick picks are the course authors' judgement at the time of writing, not a measured comparison; tools move between these categories every few months.
 :::
 
-## Open standards make a harness portable :jigsaw:
+## Open [standards]{.mark} make a harness portable :jigsaw:
 
 - [AGENTS.md](https://agents.md/) or CLAUDE.md: instructions loaded on every run
 - [MCP](https://modelcontextprotocol.io){preview-link="false"}: tools and resources, one protocol
@@ -151,7 +151,7 @@ The SIB course compares three ways to drive a coding agent. A command-line agent
 A harness is only as useful as the context and tools you can plug into it. Because these formats are shared, the same instructions, servers and skills work in Claude Code, Cursor, Codex and the Pi harness. That portability is what lets one bundle serve the laptop and the cluster, which is the next slide.
 :::
 
-## Claude Code and Cursor read the same layers :card_index_dividers:
+## Claude Code and Cursor read the same [layers]{.mark} :card_index_dividers:
 
 ![](figures/fig-agent-files.svg){.lightbox width=88% fig-alt="Hand-drawn style table, drawn with rough.js. One bundle in git, ubuntu-genesis, is copied by agent-sync to Claude Code and Cursor. Rows: instructions, rules, skills, hooks and MCP servers. For each tool, a home path for every project and a repository path for this project. The rules and skills rows are shaded: agent-sync writes them."}
 
@@ -159,7 +159,7 @@ A harness is only as useful as the context and tools you can plug into it. Becau
 Both tools read the same five layers, at two scopes: your home directory for every project, and the repository for the team. Claude Code adds a third, personal scope inside a project, CLAUDE.local.md and settings.local.json, which stay out of git. Settings files are strict JSON and list keys merge across files; slash status shows which files loaded. Claude Code reads AGENTS.md when a repository has no CLAUDE.md. The shaded rows are what agent-sync writes, so a rule edited once reaches both tools.
 :::
 
-## AGENTS.md: what the agent reads on every run :memo:
+## AGENTS.md: what the agent reads on [every run]{.mark} :memo:
 
 ::::: {.columns}
 ::: {.column width="50%"}
@@ -189,7 +189,7 @@ project_rules: copy
 AGENTS.md tells the agent what it needs on every run: what the project is, where things live, and the conventions. The SIB course cites two 2026 preprints reporting that poorly designed instruction files can reduce performance, so the file stays short. In this setup the file carries one extra element: a yaml block that agent-sync reads to decide which rule packs to copy into the repository. The block on the slide is an illustration of the format, with the quarto-only pack.
 :::
 
-## Skills load only when they are relevant :toolbox:
+## Skills load only when they are [relevant]{.mark} :toolbox:
 
 ```markdown
 ---
@@ -208,7 +208,7 @@ description: Transcriptomics and proteomics from counts or
 A skill is a folder with a Markdown file and YAML frontmatter, optionally with scripts and reference files. The harness keeps only the short description in context and reads the body when it decides the skill is relevant, which saves context but can also fail to trigger. A skill can carry malicious code like any package, and some published skills have stolen credentials: install only what you have read, and pin a version or a commit.
 :::
 
-## Rules: short, and loaded by a trigger :straight_ruler:
+## Rules: short, and loaded by a [trigger]{.mark} :straight_ruler:
 
 ```yaml
 ---
@@ -226,7 +226,7 @@ paths:
 A rule is short and normative. The frontmatter on the slide is ponytail's: it loads only when a code file is open. Rules without paths load in every session, so they cost context in every turn and are kept to the five that change most answers. A rule says what to do; a skill says how, at length. When a rule grows a procedure, the procedure moves to a skill.
 :::
 
-## One bundle, kept in sync by hooks :arrows_counterclockwise:
+## One bundle, kept in sync by [hooks]{.mark} :arrows_counterclockwise:
 
 ![](figures/fig-agent-sync.svg){width=95% fig-alt="Four numbered steps synchronise an edit. One: a file hook detects a rule edited in the laptop home. Two: publish sends it to the canonical ubuntu-genesis GitHub repository and redeploys the laptop. Three: the cluster pulls that repository over SSH. Four: the post-merge hook installs and verifies the cluster copy. SessionStart separately verifies the laptop copies."}
 
@@ -246,7 +246,7 @@ homes, while install-project copies the packs named in a repository's
 AGENTS.md.
 :::
 
-## The rules, grouped by when they load {.center}
+## The rules, grouped by [when they load]{.mark} {.center}
 
 ![](images/rules-map.svg){.lightbox width=92% fig-align="center" fig-alt="Map of the agent rules, grouped by when they load."}
 
@@ -256,7 +256,7 @@ Click to enlarge. The next slides open eight of them.
 The map is a copy of the ubuntu-genesis bundle map, drawn in TikZ. Orange rules load in every session: scope, scientific writing, figures, code intelligence, and the token budget. Blue rules load when a matching file is open: the R and Python styles, package checks, visualisation, bibliography, LaTeX, symbolic verification, and ponytail.
 :::
 
-## The skills, and the files they read on demand {.center}
+## The skills, and the files they read [on demand]{.mark} {.center}
 
 ![](images/skills-map.svg){.lightbox width=92% fig-align="center" fig-alt="Map of the agent skills and their reference files."}
 
@@ -266,7 +266,7 @@ Click to enlarge. Three of them get a closer look after the rules.
 Skills are the longer procedures: reveal.js, deslop, paper-orchestra, graphify, peer review, bioinformatics, and the visualisation gallery. Each main skill sits on top; its reference files and scripts are summarised below it, and the model reads only the one it needs. agent-sync copies this bundle to the home directories and to the cluster account.
 :::
 
-## Read less: CodeGraph for code, Graphify for documents
+## Read less: [CodeGraph]{.mark} for code, Graphify for documents
 
 | Question | Tool | Index | Built |
 | --- | --- | --- | --- |
@@ -281,7 +281,7 @@ Skills are the longer procedures: reveal.js, deslop, paper-orchestra, graphify, 
 The code-intelligence rule routes each question to the cheapest index that answers it. CodeGraph is a SQLite graph of symbols and edges: one explore call returns the verbatim source of the symbols involved and the call paths between them, which replaces a chain of grep and file reads. Graphify builds a knowledge graph over mixed documents, so it answers how a vignette, a chapter and a paper connect. It is rebuilt at release milestones only, with no watch mode and no git hook, because a rebuild costs tokens. Both serve the context budget from the coding section: the model reads less to reach the same edit.
 :::
 
-## Write less: ponytail takes the first rung that works
+## Write less: [ponytail]{.mark} takes the first rung that works
 
 ::::: {.columns}
 ::: {.column width="55%"}
@@ -314,7 +314,7 @@ New logic leaves one small test or assert. A shortcut says its limit in a commen
 Ponytail is the write-side twin of code intelligence. CodeGraph and Graphify shrink what the model reads; ponytail shrinks what it writes. The ladder is applied in order and the first rung that fully works wins. Lazy applies to the solution, not to the change: every caller, test and fixture the change breaks is still in scope. The reply ends with one or two lines on what was skipped and what risk remains, which is the part that keeps the human in charge of the diff.
 :::
 
-## Scope: do what was asked, and say what was skipped
+## Scope: do [what was asked]{.mark}, and say what was skipped
 
 - No unrelated refactors, features, dependencies, files, or commits
 - Label each claim: verified, inferred, recommended, or uncertain
@@ -327,7 +327,7 @@ Ponytail is the write-side twin of code intelligence. CodeGraph and Graphify shr
 The R and Python project rule is always loaded. Its first half is scope: inspect the repository and follow its conventions before writing, and do not invent files, functions, results or package behaviour. Unstable technical claims are checked against current documentation. The second half is data organisation: one project per directory, raw data never edited by hand, derived data made by scripts, a codebook for important datasets, and dated snake-case names instead of final and final2. Before finishing, the model reads its own diff, runs the narrowest relevant check, and reports any check it could not run.
 :::
 
-## R code: one root, one style, one recorded session
+## R code: one root, one style, one [recorded session]{.mark}
 
 | Topic | Rule |
 | --- | --- |
@@ -343,7 +343,7 @@ The R and Python project rule is always loaded. Its first half is scope: inspect
 The r-development rule loads when an R file is open. It applies only where the repository is silent. Each row is a mistake models make by default: `setwd()` instead of a project root, `paste()` inside error messages, `T` and `F`, or a parallel map with a shared random stream that makes results depend on the number of workers. Resampling and tuning go to mlr3, which is covered by the statistical-modelling rule.
 :::
 
-## R packages: the CRAN Cookbook, written as rules
+## R packages: the [CRAN Cookbook]{.mark}, written as rules
 
 ::::: {.columns}
 ::: {.column width="46%"}
@@ -375,7 +375,7 @@ rcmdcheck::rcmdcheck(args = c(
 The r-package-development rule turns CRAN incoming comments into rules the model meets before submission. Green GitHub Actions are not enough: the rule asks for pkgcheck, an as-cran rcmdcheck, and R-hub or win-builder logs. Tests use testthat edition 3, one test file per source file, and withr for seeds and temporary files. Roxygen: a documented function is exported; noRd is only for functions with nothing to document. In CI, system libraries come from setup-r-dependencies, not from a hand-written apt list.
 :::
 
-## Citations come from Zotero, not from the model
+## Citations come from [Zotero]{.mark}, not from the model
 
 1. Add the paper in Zotero. Its native citation key is the key
 2. Export the `.bib`. `bib_enrich.py` fills missing fields only
@@ -387,7 +387,7 @@ The r-package-development rule turns CRAN incoming comments into rules the model
 The documentation-bibliography rule makes the Zotero library the single source of truth. The model never writes a BibTeX entry, a citation key or a DOI from memory. The enrichment script queries public metadata and fills only what is missing, with a score threshold, and leaves verified fields alone. zotcurate runs the other direction: it extracts the keys a document actually cites and files them into the right Zotero collection, dry run first. Software citations come from the package's own citation metadata and live in a separate file.
 :::
 
-## LaTeX: one LuaLaTeX run, figures built SVG first
+## LaTeX: one LuaLaTeX run, figures built [SVG first]{.mark}
 
 ![](figures/fig-svg-first.svg){width=95% fig-alt="A standalone TikZ source compiles to a PDF, then to an editable SVG with live labels, then a portable SVG with outlined glyphs, then the final PDF. A note says qpdf and sed rename the maths font so Inkscape keeps labels as text."}
 
@@ -399,7 +399,7 @@ The documentation-bibliography rule makes the Zotero library the single source o
 The latex-scientific rule fixes the engine, the preamble layout, the maths environments and the float habits, and ends with an audit the model runs on the whole manuscript. The figure is the build every schematic in this deck went through. The editable SVG keeps labels as text for Inkscape; the portable SVG outlines every glyph so it renders anywhere; the PDF for a journal is made from the portable SVG. dvisvgm and keeping maths as text were tested and rejected: some Greek letters came out wrong.
 :::
 
-## An equation is verified by an engine, not by the model
+## An equation is verified by an [engine]{.mark}, not by the model
 
 ![](figures/fig-symbolic-loop.svg){width=92% fig-alt="The model derives the claim and writes the check. SymPy, mpmath or Lean decides. The ledger records pass, fail or flag. The text says verified on pass or flag. A fail returns to the model to rewrite the claim. A note says a check that re-types the paper's formula proves nothing."}
 
@@ -411,7 +411,7 @@ Derive, do not copy. One draft said rank 5; the engine returned 4.
 The symbolic-verification rule applies to every new, rearranged or copied equation that is then used. Each equation gets a label and a ledger id, and a SymPy script that recomputes the quantity from first principles. Checks run in order: exact simplification, series to the stated order, rational sampling as a fallback that is never called a proof, then high-precision numerics. Flag means the engine confirmed a deviation from the source, such as a dropped term; the text reports it with the page instead of silently fixing it. Pure algebra goes to Lean 4 with Mathlib: the build must pass, no sorry, and only the three standard axioms.
 :::
 
-## Data visualisation: a workflow before a palette
+## Data visualisation: a [workflow]{.mark} before a palette
 
 ![](figures/fig-dataviz-flow.svg){width=95% fig-alt="Six steps from left to right: inspiration from a gallery search, a chart chosen from data type and purpose, ggplot2 with the house theme, the Holtz caveat checklist, the roast that flags or skips every card, then you fix and publish."}
 
@@ -425,7 +425,7 @@ The symbolic-verification rule applies to every new, rearranged or copied equati
 The data-visualisation skill is a router: fourteen reference files, one per task, and the model reads only the one it needs. The inspiration step searches curated galleries for form and annotation, not code. The chart chooser starts from the data type and the purpose: distribution, correlation, ranking, part of a whole, evolution, or flow. Production uses the house theme and SVG output; a PDF for LaTeX is made from the SVG. The last automated step is the roast skill, which walks every caveat before a human decides.
 :::
 
-## Holtz's caveats: 61 cards, 55 kept, nine checks
+## Holtz's caveats: 61 cards, 55 kept, [nine checks]{.mark}
 
 | Check | Example cards |
 | --- | --- |
@@ -447,11 +447,13 @@ Holtz's caveat collection has 61 cards. The skill keeps 55 and drops the six map
 
 ## {background-iframe="https://www.data-to-viz.com/caveats.html" background-interactive="true"}
 
+[Holtz caveats]{.mark}
+
 ::: {.notes}
 Live page: Yan Holtz's caveat collection on data-to-viz.com. Scroll it during the talk to show one card in full, then move on.
 :::
 
-## Each caveat is an avoid and a prefer
+## Each caveat is an [avoid]{.mark} and a prefer
 
 ::::: {.columns}
 ::: {.column width="50%"}
@@ -490,7 +492,7 @@ ggplot(z, aes(x, y, fill = v)) +
 Every card in the caveats file carries a ggplot2 snippet in two halves. That format is what lets a model check a chart mechanically: it can match the avoid pattern in the code or in the rendered pixels. The roast skill renders the code when it can, describes the chart before judging it, then walks all nine checks. Caveats that need the rendered image, such as overplotting or contrast, are listed as unverified when only code is supplied.
 :::
 
-## Peer review passes through the same citation gate
+## Peer review passes through the same [citation gate]{.mark}
 
 ![](figures/fig-citation-gate.svg){width=92% fig-alt="Two rows meet at one gate. Writing goes from the Zotero library to a citation key and a curated bib file. Reviewing goes from a manuscript parsed locally to a claim-evidence matrix and a search. The gate says cite only what Zotero or a logged search returned. Its output is a citation key or a review comment. A note says the model's memory is a lead to check, not a reference."}
 
@@ -500,7 +502,7 @@ The manuscript under review never leaves the machine. Only public literature que
 The peer-review skill reuses the bibliography rule from the other side of the desk. When writing, a reference exists only if it is in Zotero. When reviewing, a missing citation can be suggested only if a search in the session returned it; anything from model memory is tagged as not from search. Confidentiality is stricter than for your own work: the manuscript, unpublished results and patient data are parsed locally and are never uploaded to a web tool, and search queries do not quote unpublished text.
 :::
 
-## A review starts from a claim–evidence matrix
+## A review starts from a [claim–evidence]{.mark} matrix
 
 | Claim, quoted with location | Evidence offered | Adequate? | Comment |
 | --- | --- | --- | --- |
@@ -516,7 +518,7 @@ The peer-review skill reuses the bibliography rule from the other side of the de
 The row in the table is the template from the skill, not a real review. Each headline claim is listed with its location and the figure, table or analysis that supports it, before any comment is written. The design checklist then covers the unit of replication, power, confounding and batch, multiplicity, leakage and reproducibility, using the statistical-modelling rule. Two reminders from the skill: a complete reporting checklist does not make a design sound, and a non-significant test is not evidence of equivalence. Each comment states the location, the problem, why it matters, and what would resolve it.
 :::
 
-## Bioinformatics: counts in, samples as replicates
+## Bioinformatics: counts in, samples as [replicates]{.mark}
 
 ::::: {.columns}
 ::: {.column width="52%"}
@@ -543,7 +545,7 @@ The row in the table is the template from the skill, not a real review. Each hea
 The bioinformatics skill starts where alignment and quantification end. Its shared rules are the ones a model breaks most often: testing cells or spots as if they were replicates, fitting before checking that batch and condition are not confounded, and passing TPM to DESeq2. R and Bioconductor come first. Python is used only for deep-learning models and RNA velocity, in a pinned uv environment, with a round-trip check whenever an object crosses between R and Python. Figures go back to the data-visualisation skill.
 :::
 
-## The model sits inside a loop you already run
+## The model sits inside a [loop]{.mark} you already run
 
 - Plan mode for a large change. A skill for the kind of task
 - `testthat` for package behaviour. One check for new logic

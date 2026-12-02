@@ -1,6 +1,6 @@
 ---
 title: "AI-assisted research and coding"
-subtitle: "Where the human stays responsible"
+subtitle: "Where the human stays [responsible]{.mark}"
 author: "Bastien Chassagnol"
 date: "2026-11-30"
 lang: en-GB
@@ -37,11 +37,19 @@ format:
     footer: "AI-assisted research and coding"
 revealjs-plugins:
   - quiz
+filters:
+  - highlight-text
+extensions:
+  highlight-text:
+    styles:
+      mark:
+        bg: "#D2E3F3"
+        fg: "#003660"
 ---
 
 ## Four stops, then four questions
 
-1. Research: what a model may not decide
+1. Research: what a model [may not decide]{.mark}
 2. Coding: spec, context, tests, small edits
 3. Agents and harnesses, then how this repository wires them
 4. Quiz, then what I want the time for
@@ -50,24 +58,24 @@ revealjs-plugins:
 
 # Research :microscope: {background-color="#003660" .light-section}
 
-Assistance is allowed. Delegation of the claim is not.
+Assistance is allowed. [Delegation]{.mark} of the claim is not.
 
 {{< include sections/01-research.qmd >}}
 
 # Coding :keyboard: {background-color="#003660" .light-section}
 
-Prepare, then loop, then write the code down.
+Prepare, then loop, then [write the code down]{.mark}.
 
 {{< include sections/02-coding.qmd >}}
 
 # Agents and this setup :robot: {background-color="#003660" .light-section}
 
-Definitions first. Then the harness, the rules, and the skills.
+Definitions first. Then the [harness]{.mark}, the rules, and the skills.
 
 {{< include sections/03-setup.qmd >}}
 
 # Quiz and take-aways :bulb: {background-color="#003660" .light-section}
 
-Press `c` to check. Press `q` to reset.
+Press `c` to [check]{.mark}. Press `q` to reset.
 
 {{< include sections/04-close.qmd >}}

@@ -1,32 +1,32 @@
-## Dropping outliers to clarify a trend is {.quiz-question}
+## [Dropping outliers]{.mark} to clarify a trend is {.quiz-question}
 
 - Fine, if the caption mentions the model
 - [Forbidden. It changes the display of the data]{.correct}
 - Allowed on a slide, and banned only in the paper
 - Useful, because outliers are usually errors
 
-## A paper test is {.quiz-question}
+## A [paper test]{.mark} is {.quiz-question}
 
 - A test copied from a PDF
 - A `testthat` snapshot of a plot
 - [A test that passes because the inputs, or the test, were invented to fit]{.correct}
 - A test written before the implementation
 
-## Unpublished results in a public chatbot need {.quiz-question}
+## [Unpublished results]{.mark} in a public chatbot need {.quiz-question}
 
 - Nothing, if you delete the chat afterwards
 - [Permission from the collaborators first]{.correct}
 - A local model, with no permission
 - A synthetic table, with no further check
 
-## Near the context limit, you should {.quiz-question}
+## Near the [context limit]{.mark}, you should {.quiz-question}
 
 - Paste the whole repository again
 - Ask for a broader refactor in the same thread
 - [Compact, or restart from the spec, and keep the problem list]{.correct}
 - Trust the model's summary of its own context
 
-## Use the time on the hard reading
+## Use the time on the [hard reading]{.mark}
 
 ::::: {.columns}
 ::: {.column width="42%"}
@@ -48,7 +48,7 @@ This is a position, not a result.
 The closing slide is the speaker's view of what the tools are for. The four claims are not attributed to Auslander, Bridgeford, or Song. The picture is a generated illustration of that division of labour.
 :::
 
-## Take-away: do :white_check_mark:
+## Take-away: [do]{.mark} :white_check_mark:
 
 ::: {.cards}
 ::: {.card}
@@ -75,7 +75,7 @@ Paste the actual error. Copy fast-moving docs into the repository.
 The four "do" slides of the SIB course, condensed. A failing test is an unambiguous target the agent can check by itself. A small prompt keeps the diff reviewable. The real error message and the current documentation replace guesses from the model's training data, which stops at its knowledge cutoff.
 :::
 
-## Take-away: do not :no_entry:
+## Take-away: [do not]{.mark} :no_entry:
 
 ::: {.cards}
 ::: {.card}
@@ -98,7 +98,7 @@ Check biology against UniProt, Ensembl, or PubMed. Prefer tools with live data. 
 The three "don't" slides of the SIB course. The second one is the reason for the permission prompts in Claude Code and for never running with permission checks switched off before you know every tool the agent will call. The third one is the bibliography rule of this deck seen from the user side: a claim without a source is a starting point, not a conclusion.
 :::
 
-## References {.smaller}
+## [References]{.mark} {.smaller}
 
 ::: {#refs}
 :::

@@ -35,6 +35,11 @@ $selection-bg: $teal;
   text-transform: none;
 }
 
+.reveal span[style*="background-color"] {
+  padding: 0.02em 0.28em;
+  border-radius: 0.18em;
+}
+
 .reveal a {
   text-decoration: underline;
 }

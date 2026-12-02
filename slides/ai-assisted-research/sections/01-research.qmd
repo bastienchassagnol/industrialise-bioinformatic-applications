@@ -1,10 +1,12 @@
 ## {background-iframe="papers/auslander-2026.pdf#view=FitH" background-interactive="true"}
 
+[Auslander, ten rules]{.mark}
+
 ::: {.notes}
 The open-access PDF of Auslander (2026), Ten simple rules for responsible use of AI and LLMs in computational biology, PLoS Computational Biology, CC BY 4.0. Scroll to the figure or rule you discuss, then move on.
 :::
 
-## Introduction. Code can be the paper, so write the boundary first
+## Introduction. Code can be the paper, so write the [boundary]{.mark} first
 
 ![](figures/fig-grey-zone.svg){width=78% fig-alt="Two boxes. A wet-lab AI image of a gel is treated as fraud. An AI-written computational analysis can be the paper. Caption: write the boundary down before the prompt."}
 
@@ -15,7 +17,7 @@ The open-access PDF of Auslander (2026), Ten simple rules for responsible use of
 Auslander argues that computational biology has a grey zone experimental fields do not. An AI microscopy image is widely rejected. AI-written code, an analysis, or a figure script can be a legitimate part of the paper. The practical response is an explicit boundary, written before the session, between assistance and delegation.
 :::
 
-## Rule 1. Plots come from a script, not from a prompt
+## Rule 1. Plots come from a [script]{.mark}, not from a prompt
 
 ::::: {.columns}
 ::: {.column width="48%"}
@@ -38,7 +40,7 @@ Allowed: debug the plot code. Rebuild a schematic in TikZ or SVG.
 Rule 1 forbids generative edits of primary data and of publication figures, including prompts that only look cosmetic: rescaling, recolouring, changing a normalisation, or combining samples to emphasise a pattern. The journal-club practice is to regenerate a summary as editable TikZ or SVG. A logo is a fair generative use. The picture on this slide is a generated illustration of that ban, not a data display.
 :::
 
-## Rule 2. Choose the test before you look
+## Rule 2. Choose the [test]{.mark} before you look
 
 ![](figures/fig-stat-care.svg){width=92% fig-alt="Three steps in order: generative model and its assumptions, planned sensitivity, then inference with coverage and boundary cases. A note says the test is chosen before looking at the outcome."}
 
@@ -49,7 +51,7 @@ Rule 1 forbids generative edits of primary data and of publication figures, incl
 Rule 2 allows a model to explain a method and to suggest a strategy, which the researcher then checks against a textbook or a package manual. Letting it pick the test lowers the cost of trying transformations, outcomes, and outlier rules until something is significant. The journal-club order is the generative model and its assumptions first, then a planned sensitivity analysis, then inference: Wald, Rao, and a generalised chi-squared interval, with numerical coverage and the boundary cases. That order is a working practice, not a sentence in Auslander.
 :::
 
-## Rule 7. A hint is not a citation
+## Rule 7. A hint is not a [citation]{.mark}
 
 ![](figures/fig-literature.svg){width=88% fig-alt="Flow from a model hint, to a paper or curated database, to a claim limited to what that source supports. A note says the model's memory is not a source."}
 
@@ -60,7 +62,7 @@ Rule 2 allows a model to explain a method and to suggest a strategy, which the r
 Rule 7 allows pattern-finding on de-identified public data, and help with aliases. It forbids treating those suggestions as evidence, and it forbids quantitative output during that exploration. The journal club uses the same pass to compare a new tool with what already exists, including the shared caveats, and then to benchmark. The comparison is written from the sources, not from the chat.
 :::
 
-## Rules 3 and 4. An exploration branch is not a release
+## Rules 3 and 4. An exploration branch is not a [release]{.mark}
 
 ::::: {.columns}
 ::: {.column width="46%"}
@@ -79,7 +81,7 @@ Rule 7 allows pattern-finding on de-identified public data, and help with aliase
 Rules 3 and 4: speed is acceptable when the researcher could have derived the core logic, and when every line that carries a conclusion has been checked. Vibe coding, accepting a script because the plot looks right, is rejected. The journal club softens one point: memorising syntax is not the bar. Understanding every claim is. Earlier tools were already unreproducible. The split is exploration versus a tagged release.
 :::
 
-## Rule 8. Identifiable data stays off a public model
+## Rule 8. [Identifiable data]{.mark} stays off a public model
 
 ::: {.cards}
 ::: {.card}
@@ -102,7 +104,7 @@ Journal club: a proper synthetic set, or a local model. Not a pasted extract. [@
 Rule 8's three labels are quoted in shortened form. The paper's point is that a privacy setting in the product does not make the input ephemeral. The journal-club alternatives are synthetic data from a serious anonymisation procedure, or a model that runs locally. "Proper" is doing the work there: a naive shuffle is not anonymisation.
 :::
 
-## Rules 9 and 10. A writing agent drafts. You still sign the claims
+## Rules 9 and 10. A writing agent drafts. You still [sign the claims]{.mark}
 
 ![](figures/fig-orchestra.svg){width=96% fig-alt="Five boxes in a row, Outline, Literature, Sections, Refine, Compile, then a highlighted box: you merge and check the citations."}
 
