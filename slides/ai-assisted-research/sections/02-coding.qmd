@@ -91,6 +91,56 @@ The pyramid is the first poster: a unit test checks one function and is fast; in
 Tip 8: ask for the cases you did not think of, then read them. A coverage percentage is not the goal. The rOpenSci links are the software-review author guide and the statistical standards. pkgcheck is the speaker's automated check, not a requirement stated in Bridgeford.
 :::
 
+## Five groups in the [statistical standards]{.mark}
+
+::: {.std-tree}
+[rOpenSci statistical standards]{.std-root}
+
+::: {.std-cols}
+::: {.std-col}
+**:clipboard: General**
+
+- :book: Terminology
+- :grey_question: Missing values
+- :white_check_mark: Algorithm tests
+:::
+::: {.std-col}
+**:chart_with_upwards_trend: Regression**
+
+- :arrows_counterclockwise: Pre-processing
+- :dart: Forecasting
+- :bar_chart: Return values
+:::
+::: {.std-col}
+**:round_pushpin: Spatial**
+
+- :triangular_ruler: Spatial domain
+- :world_map: Spatial input
+- :art: Visualisation
+:::
+::: {.std-col}
+**:link: Networks**
+
+- :label: Input labels
+- :game_die: Stochastic algorithms
+- :busts_in_silhouette: Grouping
+:::
+::: {.std-col}
+**:mag: Unsupervised**
+
+- :bookmark: Labelling
+- :balance_scale: Input scaling
+- :bar_chart: Group statistics
+:::
+:::
+:::
+
+[Every package meets General, plus the group it belongs to. [Standards](https://stats-devguide.ropensci.org/standards.html){preview-link="false"}.]{.credit}
+
+::: {.notes}
+The top bar is the rOpenSci statistical software standards. The five branches are the groups named for this slide: general standards, which every package meets, then regression and supervised learning, spatial software, network software, and dimensionality reduction, clustering, and unsupervised learning. The chips under each branch are the subsections worth saying aloud, not the whole chapter. General is terminology, missing values, and algorithm tests. Regression adds pre-processing, forecasting, and what the fit returns. Spatial adds the domain, the spatial input, and the map. Networks add labels on the input, stochastic algorithms, and grouping. Unsupervised learning adds labelling, scaling of the input, and statistics of the groups. The other chapters of the guide, Bayesian, exploratory data analysis, machine learning, time series, and probability distributions, are not on this slide.
+:::
+
 ## Tip 12. One notation, one dictionary, one [README]{.mark}
 
 - Say which model and which context files you used [@bridgefordTwelveQuickTips2026]

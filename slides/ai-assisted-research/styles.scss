@@ -108,6 +108,79 @@ $selection-bg: $teal;
   margin-bottom: 0.2em;
 }
 
+.reveal .slides section .std-tree {
+  margin-top: 0.15em;
+}
+
+.reveal .slides section .std-root {
+  background: $teal;
+  color: $white;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.58em;
+  border-radius: 10px;
+  padding: 0.28em 0.4em;
+}
+
+.reveal .slides section .std-cols {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4em;
+  margin-top: 0.7em;
+  position: relative;
+}
+
+.reveal .slides section .std-cols::before {
+  content: "";
+  position: absolute;
+  top: -0.42em;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: #9aa3ad;
+}
+
+.reveal .slides section .std-col {
+  position: relative;
+  background: $white;
+  border: 2px solid $dark-blue;
+  border-radius: 10px;
+  padding: 0.3em 0.28em 0.35em;
+  font-size: 0.46em;
+  line-height: 1.2;
+}
+
+.reveal .slides section .std-col::before {
+  content: "";
+  position: absolute;
+  top: -0.72em;
+  left: 50%;
+  width: 2px;
+  height: 0.72em;
+  background: #9aa3ad;
+}
+
+.reveal .slides section .std-col strong {
+  display: block;
+  text-align: center;
+  color: $dark-blue;
+  font-size: 1.15em;
+  margin-bottom: 0.35em;
+}
+
+.reveal .slides section .std-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.reveal .slides section .std-col li {
+  background: $baby-blue;
+  border-radius: 6px;
+  margin: 0.22em 0 0;
+  padding: 0.16em 0.28em;
+}
+
 .reveal .slides section table {
   font-size: 0.58em;
   line-height: 1.2;
