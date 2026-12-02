@@ -19,12 +19,54 @@
 - A local model, with no permission
 - A synthetic table, with no further check
 
-## Near the [context limit]{.mark}, you should {.quiz-question}
+## Between two chats, a bare [LLM]{.mark} {.quiz-question}
 
-- Paste the whole repository again
-- Ask for a broader refactor in the same thread
-- [Compact, or restart from the spec, and keep the problem list]{.correct}
-- Trust the model's summary of its own context
+- Updates its weights from what you said
+- Keeps a summary of the first chat
+- [Predicts from fixed weights, and remembers nothing]{.correct}
+- Retrieves a document before it answers
+
+## A [harness]{.mark} {.quiz-question}
+
+- Retrains the model on your repository
+- [Wraps files, tools, memory, and permissions around the same model]{.correct}
+- Is another name for the weights
+- Removes the need to read the diff
+
+## You start [Pi]{.mark} {.quiz-question}
+
+- In your home directory, so every project is visible
+- [In the project folder, and not above it]{.correct}
+- Only after a global install of the extensions
+- On any machine. The GPU is optional today
+
+## [pi-guardrails]{.mark} {.quiz-question}
+
+- Grants permanent root
+- Shows how fast tokens arrive
+- [Asks before a path outside the folder, and blocks `rm -rf` and `sudo`]{.correct}
+- Searches the web for documentation
+
+## Sensitive [code]{.mark} on this GPU server goes to {.quiz-question}
+
+- Claude Pro, because it is the stronger model
+- A public chatbot, if you delete the chat afterwards
+- [The local llama server, so the prompt does not leave the machine]{.correct}
+- Whichever model `/model` lists first
+
+## A [skill]{.mark} keeps in context {.quiz-question}
+
+- The whole Markdown file, on every turn
+- [Only the short description. The body loads when it is relevant]{.correct}
+- Nothing, until you paste the file into the chat
+- The long procedure. A rule is the short description
+
+## A question about callers in the [code]{.mark} goes to {.quiz-question}
+
+- Graphify, because it links papers and source
+- A fresh grep of the whole repository
+- [CodeGraph, once `.codegraph/` exists]{.correct}
+- The model's memory of the previous session
 
 ## Use the time on the [hard reading]{.mark}
 

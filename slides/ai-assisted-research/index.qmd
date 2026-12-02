@@ -47,7 +47,7 @@ extensions:
         fg: "#003660"
 ---
 
-## Four stops, then four questions
+## Four stops, then ten questions
 
 1. Research: what a model [may not decide]{.mark}
 2. Coding: spec, context, tests, small edits
