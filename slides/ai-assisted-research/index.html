@@ -1392,8 +1392,8 @@ Bastien Chassagnol
 
   <p class="date">2026-11-30</p>
 </section>
-<section id="four-stops-then-four-questions" class="slide level2">
-<h2>Four stops, then four questions</h2>
+<section id="four-stops-then-ten-questions" class="slide level2">
+<h2>Four stops, then ten questions</h2>
 <ol type="1">
 <li>Research: what a model <span class="light-content" style="color: #003660;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #D2E3F3;">may not decide</span></li>
 <li>Coding: spec, context, tests, small edits</li>
@@ -3069,13 +3069,67 @@ display:block!important;
 <li>A synthetic table, with no further check</li>
 </ul>
 </section>
-<section id="near-the-context-limit-you-should" class="slide level2 quiz-question">
-<h2>Near the <span class="light-content" style="color: #003660;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #D2E3F3;">context limit</span>, you should</h2>
+<section id="between-two-chats-a-bare-llm" class="slide level2 quiz-question">
+<h2>Between two chats, a bare <span class="light-content" style="color: #003660;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #D2E3F3;">LLM</span></h2>
 <ul>
-<li>Paste the whole repository again</li>
-<li>Ask for a broader refactor in the same thread</li>
-<li><span class="correct">Compact, or restart from the spec, and keep the problem list</span></li>
-<li>Trust the model’s summary of its own context</li>
+<li>Updates its weights from what you said</li>
+<li>Keeps a summary of the first chat</li>
+<li><span class="correct">Predicts from fixed weights, and remembers nothing</span></li>
+<li>Retrieves a document before it answers</li>
+</ul>
+</section>
+<section id="a-harness" class="slide level2 quiz-question">
+<h2>A <span class="light-content" style="color: #003660;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #D2E3F3;">harness</span></h2>
+<ul>
+<li>Retrains the model on your repository</li>
+<li><span class="correct">Wraps files, tools, memory, and permissions around the same model</span></li>
+<li>Is another name for the weights</li>
+<li>Removes the need to read the diff</li>
+</ul>
+</section>
+<section id="you-start-pi" class="slide level2 quiz-question">
+<h2>You start <span class="light-content" style="color: #003660;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #D2E3F3;">Pi</span></h2>
+<ul>
+<li>In your home directory, so every project is visible</li>
+<li><span class="correct">In the project folder, and not above it</span></li>
+<li>Only after a global install of the extensions</li>
+<li>On any machine. The GPU is optional today</li>
+</ul>
+</section>
+<section id="pi-guardrails" class="slide level2 quiz-question">
+<h2><span class="light-content" style="color: #003660;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #D2E3F3;">pi-guardrails</span></h2>
+<ul>
+<li>Grants permanent root</li>
+<li>Shows how fast tokens arrive</li>
+<li><span class="correct">Asks before a path outside the folder, and blocks <code>rm -rf</code> and <code>sudo</code></span></li>
+<li>Searches the web for documentation</li>
+</ul>
+</section>
+<section id="sensitive-code-on-this-gpu-server-goes-to" class="slide level2 quiz-question">
+<h2>Sensitive <span class="light-content" style="color: #003660;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #D2E3F3;">code</span> on this GPU server goes to</h2>
+<ul>
+<li>Claude Pro, because it is the stronger model</li>
+<li>A public chatbot, if you delete the chat afterwards</li>
+<li><span class="correct">The local llama server, so the prompt does not leave the machine</span></li>
+<li>Whichever model <code>/model</code> lists first</li>
+</ul>
+</section>
+<section id="a-skill-keeps-in-context" class="slide level2 quiz-question">
+<h2>A <span class="light-content" style="color: #003660;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #D2E3F3;">skill</span> keeps in context</h2>
+<ul>
+<li>The whole Markdown file, on every turn</li>
+<li><span class="correct">Only the short description. The body loads when it is relevant</span></li>
+<li>Nothing, until you paste the file into the chat</li>
+<li>The long procedure. A rule is the short description</li>
+</ul>
+</section>
+<section id="a-question-about-callers-in-the-code-goes-to" class="slide level2 quiz-question">
+<h2>A question about callers in the <span class="light-content" style="color: #003660;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #D2E3F3;">code</span> goes to</h2>
+<ul>
+<li>Graphify, because it links papers and source</li>
+<li>A fresh grep of the whole repository</li>
+<li><span class="correct">CodeGraph, once <code>.codegraph/</code> exists</span></li>
+<li>The model’s memory of the previous session</li>
 </ul>
 </section>
 <section id="use-the-time-on-the-hard-reading" class="slide level2">

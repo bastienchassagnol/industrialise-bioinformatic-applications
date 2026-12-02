@@ -1,10 +1,10 @@
 [
   {
-    "objectID": "slides/ai-assisted-research/index.html#four-stops-then-four-questions",
-    "href": "slides/ai-assisted-research/index.html#four-stops-then-four-questions",
+    "objectID": "slides/ai-assisted-research/index.html#four-stops-then-ten-questions",
+    "href": "slides/ai-assisted-research/index.html#four-stops-then-ten-questions",
     "title": "AI-assisted research and coding",
-    "section": "Four stops, then four questions",
-    "text": "Four stops, then four questions\n\nResearch: what a model may not decide\nCoding: spec, context, tests, small edits\nAgents and harnesses, then how this repository wires them\nQuiz, then what I want the time for\n\nJournal club on Auslander (2026) and Bridgeford et al. (2026)."
+    "section": "Four stops, then ten questions",
+    "text": "Four stops, then ten questions\n\nResearch: what a model may not decide\nCoding: spec, context, tests, small edits\nAgents and harnesses, then how this repository wires them\nQuiz, then what I want the time for\n\nJournal club on Auslander (2026) and Bridgeford et al. (2026)."
   },
   {
     "objectID": "slides/ai-assisted-research/index.html#section",
@@ -420,11 +420,53 @@
     "text": "Unpublished results in a public chatbot need\n\nNothing, if you delete the chat afterwards\nPermission from the collaborators first\nA local model, with no permission\nA synthetic table, with no further check"
   },
   {
-    "objectID": "slides/ai-assisted-research/index.html#near-the-context-limit-you-should",
-    "href": "slides/ai-assisted-research/index.html#near-the-context-limit-you-should",
+    "objectID": "slides/ai-assisted-research/index.html#between-two-chats-a-bare-llm",
+    "href": "slides/ai-assisted-research/index.html#between-two-chats-a-bare-llm",
     "title": "AI-assisted research and coding",
-    "section": "Near the context limit, you should",
-    "text": "Near the context limit, you should\n\nPaste the whole repository again\nAsk for a broader refactor in the same thread\nCompact, or restart from the spec, and keep the problem list\nTrust the model’s summary of its own context"
+    "section": "Between two chats, a bare LLM",
+    "text": "Between two chats, a bare LLM\n\nUpdates its weights from what you said\nKeeps a summary of the first chat\nPredicts from fixed weights, and remembers nothing\nRetrieves a document before it answers"
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#a-harness",
+    "href": "slides/ai-assisted-research/index.html#a-harness",
+    "title": "AI-assisted research and coding",
+    "section": "A harness",
+    "text": "A harness\n\nRetrains the model on your repository\nWraps files, tools, memory, and permissions around the same model\nIs another name for the weights\nRemoves the need to read the diff"
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#you-start-pi",
+    "href": "slides/ai-assisted-research/index.html#you-start-pi",
+    "title": "AI-assisted research and coding",
+    "section": "You start Pi",
+    "text": "You start Pi\n\nIn your home directory, so every project is visible\nIn the project folder, and not above it\nOnly after a global install of the extensions\nOn any machine. The GPU is optional today"
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#pi-guardrails",
+    "href": "slides/ai-assisted-research/index.html#pi-guardrails",
+    "title": "AI-assisted research and coding",
+    "section": "pi-guardrails",
+    "text": "pi-guardrails\n\nGrants permanent root\nShows how fast tokens arrive\nAsks before a path outside the folder, and blocks rm -rf and sudo\nSearches the web for documentation"
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#sensitive-code-on-this-gpu-server-goes-to",
+    "href": "slides/ai-assisted-research/index.html#sensitive-code-on-this-gpu-server-goes-to",
+    "title": "AI-assisted research and coding",
+    "section": "Sensitive code on this GPU server goes to",
+    "text": "Sensitive code on this GPU server goes to\n\nClaude Pro, because it is the stronger model\nA public chatbot, if you delete the chat afterwards\nThe local llama server, so the prompt does not leave the machine\nWhichever model /model lists first"
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#a-skill-keeps-in-context",
+    "href": "slides/ai-assisted-research/index.html#a-skill-keeps-in-context",
+    "title": "AI-assisted research and coding",
+    "section": "A skill keeps in context",
+    "text": "A skill keeps in context\n\nThe whole Markdown file, on every turn\nOnly the short description. The body loads when it is relevant\nNothing, until you paste the file into the chat\nThe long procedure. A rule is the short description"
+  },
+  {
+    "objectID": "slides/ai-assisted-research/index.html#a-question-about-callers-in-the-code-goes-to",
+    "href": "slides/ai-assisted-research/index.html#a-question-about-callers-in-the-code-goes-to",
+    "title": "AI-assisted research and coding",
+    "section": "A question about callers in the code goes to",
+    "text": "A question about callers in the code goes to\n\nGraphify, because it links papers and source\nA fresh grep of the whole repository\nCodeGraph, once .codegraph/ exists\nThe model’s memory of the previous session"
   },
   {
     "objectID": "slides/ai-assisted-research/index.html#use-the-time-on-the-hard-reading",
