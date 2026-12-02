@@ -228,12 +228,22 @@ A rule is short and normative. The frontmatter on the slide is ponytail's: it lo
 
 ## One bundle, kept in sync by hooks :arrows_counterclockwise:
 
-![](figures/fig-agent-sync.svg){width=95% fig-alt="The bundle in git, ubuntu-genesis, feeds agent-sync.sh, which copies rules and skills to the laptop homes, to project rules named in AGENTS.md, and to the MMG cluster home. Publish sends an edit made in a home back to git. Dashed triggers: SessionStart runs verify, editing a rule runs publish then redeploy, git pull runs the post-merge hook, and PreToolUse before a plot runs dataviz-nudge, which asks for the inspiration step."}
+![](figures/fig-agent-sync.svg){width=95% fig-alt="Four numbered steps synchronise an edit. One: a file hook detects a rule edited in the laptop home. Two: publish sends it to the canonical ubuntu-genesis GitHub repository and redeploys the laptop. Three: the cluster pulls that repository over SSH. Four: the post-merge hook installs and verifies the cluster copy. SessionStart separately verifies the laptop copies."}
 
-[Solid arrows: files copied. Dashed arrows: what starts a run. Source: [ubuntu-genesis agent bundle](https://bastienchassagnol.github.io/ubuntu-genesis/software.html#sec-agent-bundle).]{.credit}
+[Numbers trace one change from the laptop to the canonical GitHub bundle,
+then to the cluster. Solid arrows: state transfer. Dashed arrows: hooks.
+Source: [ubuntu-genesis agent bundle](https://bastienchassagnol.github.io/ubuntu-genesis/software.html#sec-agent-bundle).]{.credit}
 
 ::: {.notes}
-The bundle is the git source of truth for rules and skills. install-user copies every rule and skill to the Claude Code and Cursor homes and removes those deleted from the bundle; install-project copies the packs named in a repository's AGENTS.md. Three hooks keep the copies honest: a SessionStart hook verifies them, an edit hook publishes a change made in a home back into the bundle and redeploys it, and a git post-merge hook redeploys after a pull, which is how the cluster account stays current. A fourth hook, dataviz-nudge, fires before a plotting script is written and asks for the inspiration step of the visualisation workflow.
+The numbered path follows one concrete edit. First, a file hook detects a
+rule changed in the laptop home. Second, agent-sync publishes the change
+to ubuntu-genesis, the canonical GitHub repository, and redeploys the
+laptop copies. Third, the cluster pulls that repository over SSH.
+Fourth, the post-merge hook installs and verifies the updated cluster
+copies. SessionStart is a separate guard: it verifies the local copies
+when a session begins. install-user manages the Claude Code and Cursor
+homes, while install-project copies the packs named in a repository's
+AGENTS.md.
 :::
 
 ## The rules, grouped by when they load {.center}

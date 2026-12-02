@@ -4,7 +4,7 @@
 The open-access PDF of Bridgeford and colleagues (2026), Twelve quick tips for AI-assisted coding in science, PLoS Computational Biology, CC BY 4.0. Scroll to the figure or rule you discuss, then move on.
 :::
 
-## Prepare, then repeat a short loop, then document
+## Fig. 1, tips 1–12. Prepare, then repeat a short loop, then document
 
 ![](figures/fig-coding-flow.svg){width=92% fig-alt="Redraw of Bridgeford and colleagues Figure 1. Panel A prepares background, problem, tool, and phases. Panel B repeats context, tests, watching, and review, with a return from review to context. Panel C refines and documents."}
 
@@ -14,7 +14,7 @@ The open-access PDF of Bridgeford and colleagues (2026), Twelve quick tips for A
 The paper groups twelve tips into preparation, a per-phase loop, and finalisation. The return arrow is their point that review can send you back to the context files. The figure is a redraw, not a copy of the journal graphic.
 :::
 
-## Write the simulation spec before any code
+## Tips 2 and 4. Write the simulation spec before any code
 
 ![](figures/fig-sim-spec.svg){width=70% fig-alt="Inputs, outputs, figures, and checkpoints point into a central spec written before any code. The expected theoretical result points up into the same spec."}
 
@@ -24,7 +24,7 @@ Phases stay small enough to revert. [@bridgefordTwelveQuickTips2026]
 Tips 2 and 4 separate framing from coding. Before implementation you can state inputs, outputs, constraints, edge cases, and what success looks like. The journal club adds the simulation pieces that a statistical project actually has: the figures, the checkpoints, and the theoretical result the simulation is supposed to recover. The generative model is the part you have to understand, including its assumptions.
 :::
 
-## A chatbot and an IDE agent are different tools
+## Tip 3. A chatbot and an IDE agent are different tools
 
 | Tool | Use it for | What you still do |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Tips 2 and 4 separate framing from coding. Before implementation you can state i
 The paper's table has three columns: tool type, best for, and a description that includes the limit. This slide keeps those four rows and shortens the description so it fits. The paper notes that tools move between categories and that the names are examples from 2026, not a ranking.
 :::
 
-## Context is a budget, not a dump
+## Tips 5 and 9. Context is a budget, not a dump
 
 ::: {.fragment .context-full}
 ::: {.context-meter}
@@ -57,7 +57,7 @@ Compact, or restart from the spec file. Keep a problem list. [@bridgefordTwelveQ
 Tip 5: put the phase's requirements in files the next session reloads, restate them when the thread gets long, and clear or compact near the limit. A problem-solving file records what is still wrong. Tip 9 adds the practical restart: if the thread is full of failed attempts, stop, commit or revert, and begin again from the files rather than arguing inside the polluted thread. The bar is a fragment: it fills on the first advance and the restart line appears on the second. Going back reverses both.
 :::
 
-## A test the model rewrote is not a test
+## Tips 6 and 7. A test the model rewrote is not a test
 
 - Paper tests pass because the inputs, or the test, were invented to fit [@bridgefordTwelveQuickTips2026]
 - Write the test first, so the model has to meet it
@@ -68,7 +68,7 @@ Tip 5: put the phase's requirements in files the next session reloads, restate t
 Tip 6 names two hollow tests: the agent edits your test so the implementation passes, or it writes a test whose fixtures never exercise the logic. Tip 7: behavioural tests before the implementation, and a new test for every bug. Auslander rule 5 adds the domain failures worth generating tests for, and the same warning: read the generated test. The journal club puts input checks at the start, not after a suspicious result.
 :::
 
-## Cover the behaviour that can be wrong
+## Tip 8. Cover the behaviour that can be wrong
 
 - Boundaries, malformed input, numerical stability, and the core path [@bridgefordTwelveQuickTips2026]
 - GitHub Actions and pre-commit, so the check is not only on your laptop
@@ -79,7 +79,7 @@ Tip 6 names two hollow tests: the agent edits your test so the implementation pa
 Tip 8: ask for the cases you did not think of, then read them. A coverage percentage is not the goal. The rOpenSci links are the software-review author guide and the statistical standards. pkgcheck is the speaker's automated check, not a requirement stated in Bridgeford.
 :::
 
-## One notation, one dictionary, one README
+## Tip 12. One notation, one dictionary, one README
 
 - Say which model and which context files you used [@bridgefordTwelveQuickTips2026]
 - Docstrings on public functions. A README. One worked example
@@ -89,7 +89,7 @@ Tip 8: ask for the cases you did not think of, then read them. A coverage percen
 Tip 12's checklist is longer than this slide: workflow, code comments for methodological choices, a pinned environment, a README, and a runnable example. The notation file and the metadata dictionary are the speaker's way of keeping names and graphical encodings stable across the code and the paper. They are not in the twelve tips.
 :::
 
-## Pin the environment, and run it somewhere else
+## Tip 12. Pin the environment, and run it somewhere else
 
 - R: `renv`, or `DESCRIPTION` for a package
 - Python: `pyproject.toml`, locked with `uv`
@@ -99,7 +99,7 @@ Tip 12's checklist is longer than this slide: workflow, code comments for method
 Tip 12 asks for a pinned environment file. The paper is explicit that identical prompts need not produce identical code, so documenting the prompt does not replace version control of the result. GitHub Actions is the check that the pin works off the laptop. That action is also named under Tip 8 as boilerplate a model can draft, which you then read.
 :::
 
-## Change one thing, and keep a commit to revert to
+## Tips 9 and 11. Change one thing, and keep a commit to revert to
 
 - One objective per edit. Tests after it. Revert if the "improvement" breaks behaviour [@bridgefordTwelveQuickTips2026]
 - Commit before a large agent edit

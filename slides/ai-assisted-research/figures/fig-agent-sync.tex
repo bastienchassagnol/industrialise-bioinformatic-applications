@@ -1,27 +1,64 @@
-% agent-sync bundle. Solid teal: files copied. Dashed peach: what starts a run.
+% Numbered sync path: a laptop edit reaches the canonical GitHub bundle,
+% then the remote cluster. Solid teal: state transfer. Dashed peach: hooks.
 \documentclass[border=8pt]{standalone}
 \input{tikz-setup.tex}
 \begin{document}
-\begin{tikzpicture}[node distance=8mm,
-  trig/.style={-{Stealth[length=2.4mm]}, line width=0.9pt, draw=peach, dashed}]
-  \node[tealbox, text width=40mm] (b) {\textbf{Bundle in git}\\[1mm] ubuntu-genesis\\ rules, skills, packs};
-  \node[box, text width=46mm, right=14mm of b] (s) {\textbf{agent-sync.sh}\\[1mm] \texttt{install-user}\\ \texttt{install-project}\\ \texttt{verify}, \texttt{publish}};
-  \node[box, text width=46mm, right=16mm of s, yshift=22mm] (h) {\textbf{Laptop homes}\\ \texttt{\textasciitilde/.claude}, \texttt{\textasciitilde/.cursor}};
-  \node[box, text width=46mm, right=16mm of s] (p) {\textbf{Project rules}\\ packs named in \texttt{AGENTS.md}};
-  \node[box, text width=46mm, right=16mm of s, yshift=-22mm] (c) {\textbf{MMG cluster home}\\ same bundle, by SSH};
-  \draw[arr] (b) -- (s);
-  \draw[arr] (s.east) -- (h.west);
-  \draw[arr] (s.east) -- (p.west);
-  \draw[arr] (s.east) -- (c.west);
-  \draw[arr] (h.north) -- ++(0,7mm) -| node[tag, pos=0.25, above, text width=60mm] {\texttt{publish}: an edit in a home goes back to git} (b.north);
-  \node[warnbox, text width=34mm, below=24mm of s] (t2x) {\textbf{Edit a rule}\\ \texttt{publish}, then redeploy};
-  \node[warnbox, text width=34mm, left=5mm of t2x] (t1) {\textbf{SessionStart}\\ runs \texttt{verify}};
-  \node[warnbox, text width=34mm, right=5mm of t2x] (t3) {\textbf{git pull}\\ post-merge hook};
-  \node[warnbox, text width=34mm, right=5mm of t3] (t4) {\textbf{PreToolUse}\\ before a plot is written};
-  \node[box, text width=38mm, right=9mm of t4] (n) {\textbf{dataviz-nudge}\\ asks for the\\ inspiration step};
-  \draw[trig] (t1.north) -- ([xshift=-14mm]s.south);
-  \draw[trig] (t2x.north) -- (s.south);
-  \draw[trig] (t3.north) -- ([xshift=14mm]s.south);
-  \draw[trig] (t4) -- (n);
+\begin{tikzpicture}[
+  node distance=8mm,
+  trig/.style={
+    -{Stealth[length=2.4mm]},
+    line width=0.9pt,
+    draw=peach,
+    dashed
+  },
+  stepbadge/.style={
+    circle,
+    fill=ink,
+    text=white,
+    font=\bfseries,
+    inner sep=2.2pt
+  }
+]
+  \node[box, text width=43mm] (laptop) {
+    \textbf{Laptop homes}\\[1mm]
+    \texttt{\textasciitilde/.claude}\\
+    \texttt{\textasciitilde/.cursor}
+  };
+  \node[tealbox, text width=51mm, right=28mm of laptop] (bundle) {
+    \textbf{Canonical GitHub repository}\\[1mm]
+    ubuntu-genesis bundle\\
+    rules, skills, packs
+  };
+  \node[box, text width=43mm, right=28mm of bundle] (cluster) {
+    \textbf{MMG cluster home}\\[1mm]
+    same bundle\\
+    after SSH pull
+  };
+
+  \node[warnbox, text width=38mm, below=17mm of laptop] (edit) {
+    \textbf{Edit a local rule}\\
+    file hook detects the change
+  };
+  \node[box, text width=45mm, below=17mm of bundle] (sync) {
+    \textbf{\texttt{agent-sync.sh}}\\
+    \texttt{publish}, \texttt{install-user},\\
+    \texttt{install-project}, \texttt{verify}
+  };
+  \node[warnbox, text width=38mm, below=17mm of cluster] (pull) {
+    \textbf{\texttt{git pull}}\\
+    post-merge hook redeploys
+  };
+
+  \draw[trig] (edit) -- node[stepbadge, midway, left=1mm] {1} (laptop);
+  \draw[arr] (laptop) -- node[stepbadge, midway, above=1mm] {2}
+    node[tag, midway, below=2mm] {\texttt{publish}} (bundle);
+  \draw[arr] (bundle) -- node[stepbadge, midway, above=1mm] {3}
+    node[tag, midway, below=2mm] {\texttt{git pull} over SSH} (cluster);
+  \draw[trig] (pull) -- node[stepbadge, midway, right=1mm] {4} (cluster);
+
+  \node[tag, text width=39mm, above=8mm of laptop] (session) {
+    \textbf{SessionStart}: verify local copies
+  };
+  \draw[trig] (session) -- (laptop);
 \end{tikzpicture}
 \end{document}
