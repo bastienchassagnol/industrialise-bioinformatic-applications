@@ -378,6 +378,13 @@
     "text": "The model sits inside a loop you already run\n\nPlan mode for a large change. A skill for the kind of task\ntestthat for package behaviour. One check for new logic\nGitHub Actions publishes this site, and runs the package checks elsewhere\nLayout: R/, tests/testthat/, vignettes/. data/raw/ is not edited\n\n\nThis slide is practice, not a paper. Plan mode is how a large edit is specified before files change. Skills hold the procedures that would not fit in a rule. testthat is the regression suite. The repository layout is the template a new project starts from, so the model is not inventing a second structure. agent-sync is what makes the laptop and the cluster read the same rules."
   },
   {
+    "objectID": "slides/ai-assisted-research/index.html#still-open-on-my-side",
+    "href": "slides/ai-assisted-research/index.html#still-open-on-my-side",
+    "title": "AI-assisted research and coding",
+    "section": "Still open, on my side",
+    "text": "Still open, on my side\n\nExtract structure from PDFs and articles, not only a flat text dump\nA knowledge base of articles a person can read and a model can query. A vector index is the start\nA skill, after Adrian: the model, the test, and the packages once an assumption drops. Heteroscedasticity, correlation in space or time, repeated measures, a count or a binary outcome\nSpend fewer tokens. Haiku for styling. Claude Code for a multi-step pipeline\n\n\nThese four items are the speaker’s remaining work, not a claim from Auslander or Bridgeford. The literature store has to stay readable by a person and queryable by a model; a vector index is only the first store. Adrian’s suggestion is a skill that chooses the model, the test, and the packages from the assumptions that no longer hold, rather than from a default recipe. The last item is routing: a small model for a styling edit, and Claude Code when the change crosses several steps. The switch is not built yet."
+  },
+  {
     "objectID": "slides/ai-assisted-research/index.html#dropping-outliers-to-clarify-a-trend-is",
     "href": "slides/ai-assisted-research/index.html#dropping-outliers-to-clarify-a-trend-is",
     "title": "AI-assisted research and coding",
