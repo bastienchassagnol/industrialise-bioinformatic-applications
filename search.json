@@ -105,6 +105,13 @@
     "text": "Tips 6 and 7. A test the model rewrote is not a test\n\nPaper tests pass because the inputs, or the test, were invented to fit (Bridgeford et al. 2026)\nWrite the test first, so the model has to meet it\nA bug you have seen becomes a regression test\nCheck inputs early: gene ids, sample labels, missing metadata\n\n\nTip 6 names two hollow tests: the agent edits your test so the implementation passes, or it writes a test whose fixtures never exercise the logic. Tip 7: behavioural tests before the implementation, and a new test for every bug. Auslander rule 5 adds the domain failures worth generating tests for, and the same warning: read the generated test. The journal club puts input checks at the start, not after a suspicious result."
   },
   {
+    "objectID": "slides/ai-assisted-research/index.html#where-a-test-sits-from-one-function-to-the-whole-run",
+    "href": "slides/ai-assisted-research/index.html#where-a-test-sits-from-one-function-to-the-whole-run",
+    "title": "AI-assisted research and coding",
+    "section": "Where a test sits, from one function to the whole run",
+    "text": "Where a test sits, from one function to the whole run\n\nGenerated sketch. Scope and speed from one testing map; regression, acceptance, system, and interface from the other.\n\nThe pyramid is the first poster: a unit test checks one function and is fast; integration checks modules and is slower; the surface a caller sees is slower still; an end-to-end run of the whole analysis is the slowest. System testing sits with that top band. The notes beside it come from the second poster and from the previous slide: a regression test keeps a bug you have already seen, acceptance asks whether the spec is met, and both cut across every layer. The crossed-out note is the paper test from tip 6. The Android tool names on the source posters, JUnit, Espresso, Hilt, Retrofit, and Firebase, are examples of tools at those levels, not the tools of this course."
+  },
+  {
     "objectID": "slides/ai-assisted-research/index.html#tip-8.-cover-the-behaviour-that-can-be-wrong",
     "href": "slides/ai-assisted-research/index.html#tip-8.-cover-the-behaviour-that-can-be-wrong",
     "title": "AI-assisted research and coding",
