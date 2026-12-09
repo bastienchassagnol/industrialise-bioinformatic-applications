@@ -13,6 +13,24 @@ shortlist for a biostatistician or data scientist, not as a ranking
 that will still be true next term. Browse the live list at
 [chatgpt.com/gpts](https://chatgpt.com/gpts).
 
+## Slash prompts that redraw an answer {#sec-chatgpt-slash}
+
+The same reply can be asked for again in another shape. A
+[shared reel](https://www.facebook.com/reel/1111877948418951)
+groups the prompts in two uses. Five of them build one piece of a
+figure: `/timeline`, `/decision-matrix`, `/tree`, `/cycle`, and
+`/diagram`. Three of them make a one-page summary: `/sketch-notes`,
+`/infographic`, and `/handwritten`.
+
+![Generated Excalidraw-style sketch of a tree. ChatGPT slash prompts split into a figure branch (timeline, decision matrix, tree, cycle, diagram) and a summary branch (sketch notes, infographic, handwritten). Each command has a small drawing beside the name.](images/chatgpt-slash-tree.jpg){#fig-chatgpt-slash width="85%"}
+
+@fig-chatgpt-slash is a generated sketch of that split, drawn in the
+spirit of a `/tree` reply. It is not a screenshot of ChatGPT. For a
+panel inside a Quarto figure, `/diagram` or `/tree` is the closer
+ask. `/sketch-notes` is the closer ask when the aim is a one-page
+reminder. A decision matrix compares options. It is not a plot of
+data.
+
 ## Companion ChatGPT tools {#sec-chatgpt-companions}
 
 OpenAI now ships several **first-party** surfaces beside ordinary
@@ -24,27 +42,15 @@ GPT to the store; Plus (and higher) can use other people's GPTs
 inside ChatGPT. A GPT is a *configured model*, not a new architecture.
 It does not replace RAG or MCP; it is one place to attach them.
 
-**Images.** Native image generation and editing in ChatGPT
-([Images 2.5](https://openai.com/index/introducing-chatgpt-images-2-5/),
-2026). Templates, sketch-to-image, and in-place comments replace the
-old official DALL·E GPT, which OpenAI retired. Useful for lecture
-figures and poster drafts; still a poor source of *data-accurate*
-plots (axes lie, samples invent themselves).
-
 **Sites.** [ChatGPT Sites](https://help.openai.com/en/articles/6825453-chatgpt-release-notes.html)
 (public beta) turns a chat into a small interactive website or
 dashboard you can preview and share without leaving ChatGPT. Fine for
 a course demo or an internal tracker; not a substitute for a
 version-controlled Quarto website.
 
-Other first-party pieces worth knowing, even if they are not GPTs:
-**Projects** (sticky files and instructions), **Deep research**
-(long cited reports), **search** across chats, **writing blocks** and
-**code blocks** (the 2026 replacement for Canvas on current models;
-see @sec-gpts), and **voice**. None of these require you to host a
-server.
 
-## Ten GPTs for this audience {#sec-gpts}
+
+### Ten GPTs for this audience {#sec-gpts}
 
 Selection criteria: documented in the GPT Store or OpenAI's own
 product, and useful for **academic or industrial** data work,
@@ -83,35 +89,6 @@ Industrial versus academic use of the same GPT differs mainly in
 **data governance**: a CRO or hospital should not paste trial
 listings into a consumer GPT. Use an enterprise workspace, or keep
 the file on-prem and call an API under contract.
-
-## Skills: invoke with `$` {#sec-skills}
-
-GPTs are *products in the store*. **Skills** are *local instruction
-packs* (Markdown plus optional scripts) that ChatGPT, Codex, and
-Cursor can load on demand. OpenAI's pattern
-([Build skills](https://learn.chatgpt.com/docs/build-skills)):
-
-- In **Codex**, type `$` then the skill name (for example
-  `$maths-dollar`).
-- In **ChatGPT**, type `@` to attach a skill.
-- In **Cursor**, skills are enabled under **Customize**; chat **@**
-  adds files and docs, not skills (see @sec-cursor-settings).
-- The model may also pick a skill when the user request matches the
-  `description` field.
-
-This repository keeps course skills under `config/skills/`. The first
-one is **maths-dollar**: force `$…$` / `$$…$$` LaTeX, define symbols,
-and refuse to skip the exact problem. Copy the folder into Cursor
-(`.cursor/skills/`) or Codex as needed.
-
-```bash
-# Codex / Cursor-style explicit call
-$maths-dollar
-Prove that the ALR covariance is singular, then give a rank.
-```
-
-A skill is not MCP. MCP exposes tools; a skill tells the model *how*
-to use language, maths, or those tools. You can combine both.
 
 ## Cursor: skills, MCP, and settings {#sec-cursor}
 
@@ -258,84 +235,6 @@ Full inventory: @tbl-cursor-skills and
 Built-in Cursor skills remain under `~/.cursor/skills-cursor/` (not
 listed here).
 
-### Settings and access {#sec-cursor-settings}
-
-1. **Settings → Customize** — primary UI for **Plugins**, **MCPs**,
-   **Skills**, **Subagents**, **Rules**, **Commands**, and **Hooks**;
-   use **Browse Marketplace** to install bundles.
-2. **`~/.cursor/mcp.json`** — edit directly or via Customize → MCPs;
-   set env vars (for example `FIRECRAWL_API_KEY`) before connecting.
-3. **Settings → Agents / Cloud Agents** — model and agent behaviour for
-   local versus cloud workers.
-4. **Agent chat** — **@** for files, folders, and docs; **/** for
-   saved Commands; let skills match from their description or pick
-   them in Customize (not via `@`).
-5. **Chat → Tools & MCP** — toggle MCP namespaces per thread; complete
-   OAuth for Gmail, Google Drive, and similar plugins.
-6. **Command palette** (`Ctrl+Shift+P`) — jump to MCP or skill settings.
-
-Install skill packs with `npx skills add <publisher/repo>`, then reload
-the window so folders appear under `~/.cursor/skills/`.
-
-### Hooks for biostatistics and computational biology {#sec-cursor-hooks}
-
-**Hooks** run shell or prompt checks on Agent lifecycle events
-(`sessionStart`, `beforeSubmitPrompt`, `preToolUse`, `afterFileEdit`,
-`beforeShellExecution`, and others). For a wet-lab or trials-aware
-workflow, a **project** hook set in `.cursor/hooks.json` might:
-
-- **`beforeSubmitPrompt`** — reject prompts that paste raw patient
-  identifiers, unredacted trial listings, or credentials; return a
-  short reminder to use synthetic or approved sandbox data.
-- **`beforeShellExecution`** — allow `Rscript`, `quarto`, `nextflow`,
-  and `uv run`; block `rm -rf`, writes outside the repo, or
-  `curl` uploads to unknown hosts.
-- **`afterFileEdit`** on `R/**/*.R` — run `air format` or `lintr` and
-  surface diagnostics in the hook response (fail open if the linter is
-  missing, so teaching laptops still work).
-- **`sessionStart`** — print one line: restore `renv`, confirm
-  `ANTHROPIC_API_KEY` or enterprise endpoint, and point to
-  `data/raw/` (read-only) versus `output/`.
-- **`beforeMCPExecution`** — log which external MCP ran (audit trail
-  for Firecrawl or Gmail) without blocking, unless the server is
-  disabled in Customize.
-
-Hooks complement **rules**: rules teach the model; hooks enforce or
-audit what actually runs. See Cursor's hook schema in the built-in
-`create-hook` skill under `~/.cursor/skills-cursor/`.
-
-### Example subagent designs (text only) {#sec-cursor-subagents}
-
-Subagents are not checked into this repository; the three briefs below
-are **configuration sketches** you could implement under Customize →
-Subagents or via the Task tool with tailored prompts.
-
-**i) Single-cell and spatial atlas builder.** Objective: integrate
-scRNA-seq, spatial transcriptomics, and imaging into a reproducible
-atlas. **Tools:** read/write repo; MCP to GitHub and literature
-(Firecrawl research index); shell for **Python** (`scanpy`, `squidpy`),
-**R** (`Seurat`, `Banksy`), and **Nextflow** (`nf-core/scrnaseq`,
-custom spatial modules). **Policy:** never commit raw patient matrices;
-write only under `data/processed/` and `output/`; pin seeds and
-software versions in a `samplesheet.csv`. **Stop when:** QC report,
-annotated `AnnData`/`Seurat` objects, and a Quarto methods appendix
-exist.
-
-**ii) Python data-science product repo.** Objective: maintain a
-`uv`-managed package with tests and CI. **Tools:** terminal, linter
-MCP optional, GitHub MCP for PRs. **Policy:** `ruff format` after edits;
-no `pip install` in library code; tests under `tests/` with
-`pytest -q`. **Stop when:** feature branch passes `uv run pytest` and
-`ty check`.
-
-**iii) New R statistical software.** Objective: ship an CRAN-ready
-package with roxygen, testthat, and pkgdown. **Tools:** shell for
-`devtools::check()`, `pkgcheck::pkgcheck()`, `quarto render`; no
-network except documented dependencies. **Policy:** British English in
-docs; ASCII-only `R/`; examples use `withr::local_tempdir()`; follow
-house `.cursorrules`. **Stop when:** `R CMD check` is clean and NEWS
-documents the user-visible API.
-
 ### MCP and built-in skills (snapshot) {#sec-cursor-mcp-builtin}
 
 September 2026 on the author's machine:
@@ -387,60 +286,3 @@ idx <- setNames(as.list(starts), rle$values)
 tab <- tinytable::tt(d[, c("skill", "role")])
 tinytable::group_tt(tab, i = idx)
 ```
-
-### Keyboard shortcuts (this machine) {#sec-cursor-keybindings}
-
-Cursor inherits most **VS Code** defaults on Linux; the bindings below
-are the **custom** ones in
-`~/.config/Cursor/User/keybindings.json`, plus a few defaults every
-author uses daily. @fig-cursor-keybindings-cheatsheet is a printable
-layout (RStudio-cheatsheet style). Package-development chords
-(`devtools::build`, `load_all`, document/test/check tasks) are
-omitted here — they remain in the JSON file.
-
-![Cursor and VS Code shortcut cheatsheet: core editor, AI chat, R, Marimo, LaTeX.](images/cursor-keybindings-cheatsheet.png){#fig-cursor-keybindings-cheatsheet width="95%"}
-
-| Area | Shortcut | Action |
-|------|----------|--------|
-| Core | `Ctrl+Shift+P` | Command palette |
-| Core | `Ctrl+P` | Quick open file |
-| Core | `Ctrl+Shift+F` | Find in workspace (bound in JSON) |
-| Core | `` Ctrl+` `` | Toggle terminal |
-| Core | `Ctrl+B` | Toggle sidebar |
-| Cursor | `Ctrl+L` | Open chat |
-| Cursor | `Ctrl+I` | Agent / composer |
-| Cursor | `@` | Attach file, folder, or docs in chat |
-| Cursor | `/` | Run a saved **Command** (Customize) |
-| R / Quarto | `Ctrl+Shift+W` | Insert `<-` |
-| R / Quarto | `Ctrl+Shift+M` | Insert native pipe (`|>`) |
-| R / Quarto | `Ctrl+Shift+C` | Toggle line comment |
-| R / Quarto | `Ctrl+Shift+R` | Insert `# Section ----` banner |
-| R / Quarto | `F1` | R help for selection |
-| R / Quarto | `Ctrl+.` | Document symbols (`.R`) |
-| R / Quarto | `Ctrl+Alt+I` | Insert `{r}` chunk (`.Rmd`) |
-| R / Quarto | `Ctrl+Alt+P` | Open **httpgd** plot beside editor |
-| Marimo | `Ctrl+Alt+M` | Open marimo notebook (`.py`) |
-| Marimo | `Ctrl+Alt+Shift+M` | `uvx marimo edit --sandbox` in terminal |
-| Marimo | `Ctrl+Alt+R` | `uvx marimo run` current `.py` file |
-| LaTeX | `Ctrl+J` | SyncTeX forward (`.tex` → PDF viewer) |
-
-Copy course skills from `config/skills/` into `.cursor/skills/` when
-you want the same maths or marking behaviour in the IDE as in ChatGPT
-(see @sec-skills).
-
-## Other options worth a mention {#sec-other}
-
-- **Build your own GPT** when the same lab brief repeats weekly
-  (marking rubric, package house style).
-- **Elicit**, **NotebookLM**, and publisher sites: often better
-  literature workflows than a random store GPT; they are not in
-  @tbl-gpts because they are not ChatGPT GPTs.
-- **Claude Projects**, **Gemini Gems**, **Copilot** in the IDE:
-  the same "sticky instructions + files" idea on another host.
-- **MCP servers** in Cursor (this site's Python lab): when the tool
-  must see *your* GitHub, Gmail, or database, not a GPT author's
-  action URL.
-
-For anything that will be marked or published, keep the source of
-truth in Git (this site, `config/prompts/`, package vignettes), not
-in a chat transcript.
