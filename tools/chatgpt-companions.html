@@ -1693,437 +1693,279 @@ Figure&nbsp;7: Cursor and VS Code shortcut cheatsheet: core editor, AI chat, R, 
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>that will still be true next term. Browse the live list at</span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">chatgpt.com/gpts</span><span class="co">](https://chatgpt.com/gpts)</span>.</span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## Companion ChatGPT tools {#sec-chatgpt-companions}</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## Slash prompts that redraw an answer {#sec-chatgpt-slash}</span></span>
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>OpenAI now ships several **first-party** surfaces beside ordinary</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>chat. Three that matter for this course:</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>**Explore / GPTs.** Custom chatbots with a saved system prompt,</span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>optional file knowledge, and optional actions. Anyone can publish a</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>GPT to the store; Plus (and higher) can use other people's GPTs</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>inside ChatGPT. A GPT is a *configured model*, not a new architecture.</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>It does not replace RAG or MCP; it is one place to attach them.</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>The same reply can be asked for again in another shape. A</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">shared reel</span><span class="co">](https://www.facebook.com/reel/1111877948418951)</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>groups the prompts in two uses. Five of them build one piece of a</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>figure: <span class="in">`/timeline`</span>, <span class="in">`/decision-matrix`</span>, <span class="in">`/tree`</span>, <span class="in">`/cycle`</span>, and</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="in">`/diagram`</span>. Three of them make a one-page summary: <span class="in">`/sketch-notes`</span>,</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="in">`/infographic`</span>, and <span class="in">`/handwritten`</span>.</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="al">![Generated Excalidraw-style sketch of a tree. ChatGPT slash prompts split into a figure branch (timeline, decision matrix, tree, cycle, diagram) and a summary branch (sketch notes, infographic, handwritten). Each command has a small drawing beside the name.](images/chatgpt-slash-tree.jpg)</span>{#fig-chatgpt-slash width="85%"}</span>
 <span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>**Images.** Native image generation and editing in ChatGPT</span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">Images 2.5</span><span class="co">](https://openai.com/index/introducing-chatgpt-images-2-5/)</span>,</span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>2026). Templates, sketch-to-image, and in-place comments replace the</span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>old official DALL·E GPT, which OpenAI retired. Useful for lecture</span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>figures and poster drafts; still a poor source of *data-accurate*</span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>plots (axes lie, samples invent themselves).</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>@fig-chatgpt-slash is a generated sketch of that split, drawn in the</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>spirit of a <span class="in">`/tree`</span> reply. It is not a screenshot of ChatGPT. For a</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>panel inside a Quarto figure, <span class="in">`/diagram`</span> or <span class="in">`/tree`</span> is the closer</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>ask. <span class="in">`/sketch-notes`</span> is the closer ask when the aim is a one-page</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>reminder. A decision matrix compares options. It is not a plot of</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>data.</span>
 <span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>**Sites.** <span class="co">[</span><span class="ot">ChatGPT Sites</span><span class="co">](https://help.openai.com/en/articles/6825453-chatgpt-release-notes.html)</span></span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>(public beta) turns a chat into a small interactive website or</span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>dashboard you can preview and share without leaving ChatGPT. Fine for</span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>a course demo or an internal tracker; not a substitute for a</span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>version-controlled Quarto website.</span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>Other first-party pieces worth knowing, even if they are not GPTs:</span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>**Projects** (sticky files and instructions), **Deep research**</span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>(long cited reports), **search** across chats, **writing blocks** and</span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>**code blocks** (the 2026 replacement for Canvas on current models;</span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>see @sec-gpts), and **voice**. None of these require you to host a</span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>server.</span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="fu">## Ten GPTs for this audience {#sec-gpts}</span></span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>Selection criteria: documented in the GPT Store or OpenAI's own</span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>product, and useful for **academic or industrial** data work,</span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>**visualisation** (plots, slides, posters), or **teaching**. Cap of</span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>ten. Canvas is included because it is still the name people search</span>
-<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>for, with a note on what replaced it.</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="fu">## Companion ChatGPT tools {#sec-chatgpt-companions}</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>OpenAI now ships several **first-party** surfaces beside ordinary</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>chat. Three that matter for this course:</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>**Explore / GPTs.** Custom chatbots with a saved system prompt,</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>optional file knowledge, and optional actions. Anyone can publish a</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>GPT to the store; Plus (and higher) can use other people's GPTs</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>inside ChatGPT. A GPT is a *configured model*, not a new architecture.</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>It does not replace RAG or MCP; it is one place to attach them.</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>**Sites.** <span class="co">[</span><span class="ot">ChatGPT Sites</span><span class="co">](https://help.openai.com/en/articles/6825453-chatgpt-release-notes.html)</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>(public beta) turns a chat into a small interactive website or</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>dashboard you can preview and share without leaving ChatGPT. Fine for</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>a course demo or an internal tracker; not a substitute for a</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>version-controlled Quarto website.</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a><span class="fu">### Ten GPTs for this audience {#sec-gpts}</span></span>
 <span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> GPT <span class="pp">|</span> Role <span class="pp">|</span> Main pros <span class="pp">|</span> Main cons <span class="pp">|</span></span>
-<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a><span class="pp">|-----|------|-----------|-----------|</span></span>
-<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Canvas (OpenAI; now writing / code blocks) <span class="pp">|</span> Side-by-side draft of text or code <span class="pp">|</span> Fast iteration on a manuscript or script; versioned edits in one pane <span class="pp">|</span> Removed from GPT-5.5 Instant/Thinking (May 2026); paid users only on legacy models for a while; easy to skip Git <span class="pp">|</span></span>
-<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> AskYourPDF Research Assistant <span class="pp">|</span> Chat over uploaded PDFs and a paper index <span class="pp">|</span> Citations and summaries from *your* files; also a standalone site <span class="pp">|</span> Plus needed in ChatGPT; PDF OCR and table extraction remain noisy <span class="pp">|</span></span>
-<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Consensus <span class="pp">|</span> Question → papers (large scholarly index) <span class="pp">|</span> Yes/no evidence summaries; better than unsourced chat for "does X work?" <span class="pp">|</span> Coverage and study quality vary; not a systematic review <span class="pp">|</span></span>
-<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> SciSpace (ResearchGPT) <span class="pp">|</span> Read and explain papers in place <span class="pp">|</span> Strong on terminology and follow-up on a PDF <span class="pp">|</span> Easy to over-trust paraphrases of methods <span class="pp">|</span></span>
-<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Scholar GPT <span class="pp">|</span> Literature synthesis and citation formats <span class="pp">|</span> Convenient APA/MLA dumps for teaching handouts <span class="pp">|</span> Same hallucination risk as any LLM unless it actually queried a database <span class="pp">|</span></span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Wolfram <span class="pp">|</span> Symbolic maths, units, curated data <span class="pp">|</span> Exact computation where ChatGPT would guess <span class="pp">|</span> Steeper prompts; not a substitute for a statistical model of *your* trial <span class="pp">|</span></span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Data Analyst (OpenAI) <span class="pp">|</span> Upload CSV/Excel; Python in a sandbox; charts <span class="pp">|</span> The right default for a first look at a table <span class="pp">|</span> Sandbox is not your lab; do not upload identifiable patient data <span class="pp">|</span></span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Canva <span class="pp">|</span> Layouts: slides, posters, social graphics <span class="pp">|</span> Templates beat starting from a blank page <span class="pp">|</span> Design language is marketing-first; figures still need real data <span class="pp">|</span></span>
-<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Diagrams: Show Me <span class="pp">|</span> Flowcharts and architecture sketches <span class="pp">|</span> Quick Mermaid-like diagrams for lectures <span class="pp">|</span> Layouts drift; export and accessibility are weak <span class="pp">|</span></span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Tutor Me (Khan Academy) <span class="pp">|</span> Socratic explanation for students <span class="pp">|</span> Good for office-hours style walkthroughs <span class="pp">|</span> Can skip the derivation you actually wanted; check against the syllabus <span class="pp">|</span></span>
-<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>: Ten GPTs (or first-party stand-ins) for data science, visualisation, and teaching. Confirm names in the <span class="co">[</span><span class="ot">GPT Store</span><span class="co">](https://chatgpt.com/gpts)</span>. {#tbl-gpts}</span>
-<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>**Canvas, specifically.** Open it historically with "use canvas" or</span>
-<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>the composer tool. From May 2026, current GPT-5.5 chat models use</span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>**writing blocks** and **code blocks** in the thread instead</span>
-<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">release notes</span><span class="co">](https://help.openai.com/en/articles/6825453-chatgpt-release-notes.html)</span>).</span>
-<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>For this course, treat "Canvas GPT" as: *a durable artefact beside</span>
-<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>the chat*, not as a guaranteed menu item.</span>
-<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>**AskYourPDF.** Upload a protocol or a paper, then ask for a</span>
-<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>structured summary. Pair it with the frozen prompt in</span>
-<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">`config/prompts/mathematical-researcher.md`</span><span class="co">](../config/prompts/mathematical-researcher.md)</span></span>
-<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>when the task is a derivation, not a PDF.</span>
-<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>Industrial versus academic use of the same GPT differs mainly in</span>
-<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>**data governance**: a CRO or hospital should not paste trial</span>
-<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>listings into a consumer GPT. Use an enterprise workspace, or keep</span>
-<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>the file on-prem and call an API under contract.</span>
-<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a><span class="fu">## Skills: invoke with `$` {#sec-skills}</span></span>
-<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>GPTs are *products in the store*. **Skills** are *local instruction</span>
-<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>packs* (Markdown plus optional scripts) that ChatGPT, Codex, and</span>
-<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>Cursor can load on demand. OpenAI's pattern</span>
-<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">Build skills</span><span class="co">](https://learn.chatgpt.com/docs/build-skills)</span>):</span>
-<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In **Codex**, type <span class="in">`$`</span> then the skill name (for example</span>
-<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>  <span class="in">`$maths-dollar`</span>).</span>
-<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In **ChatGPT**, type <span class="in">`@`</span> to attach a skill.</span>
-<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In **Cursor**, skills are enabled under **Customize**; chat **@**</span>
-<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>  adds files and docs, not skills (see @sec-cursor-settings).</span>
-<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The model may also pick a skill when the user request matches the</span>
-<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>  <span class="in">`description`</span> field.</span>
-<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>This repository keeps course skills under <span class="in">`config/skills/`</span>. The first</span>
-<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>one is **maths-dollar**: force <span class="in">`$…$`</span> / <span class="in">`$$…$$`</span> LaTeX, define symbols,</span>
-<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a>and refuse to skip the exact problem. Copy the folder into Cursor</span>
-<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>(<span class="in">`.cursor/skills/`</span>) or Codex as needed.</span>
-<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
-<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a><span class="co"># Codex / Cursor-style explicit call</span></span>
-<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a><span class="va">$maths</span><span class="ex">-dollar</span></span>
-<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a><span class="ex">Prove</span> that the ALR covariance is singular, then give a rank.</span>
-<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a>A skill is not MCP. MCP exposes tools; a skill tells the model *how*</span>
-<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>to use language, maths, or those tools. You can combine both.</span>
-<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cursor: skills, MCP, and settings {#sec-cursor}</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>Selection criteria: documented in the GPT Store or OpenAI's own</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>product, and useful for **academic or industrial** data work,</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>**visualisation** (plots, slides, posters), or **teaching**. Cap of</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>ten. Canvas is included because it is still the name people search</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>for, with a note on what replaced it.</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> GPT <span class="pp">|</span> Role <span class="pp">|</span> Main pros <span class="pp">|</span> Main cons <span class="pp">|</span></span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a><span class="pp">|-----|------|-----------|-----------|</span></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Canvas (OpenAI; now writing / code blocks) <span class="pp">|</span> Side-by-side draft of text or code <span class="pp">|</span> Fast iteration on a manuscript or script; versioned edits in one pane <span class="pp">|</span> Removed from GPT-5.5 Instant/Thinking (May 2026); paid users only on legacy models for a while; easy to skip Git <span class="pp">|</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> AskYourPDF Research Assistant <span class="pp">|</span> Chat over uploaded PDFs and a paper index <span class="pp">|</span> Citations and summaries from *your* files; also a standalone site <span class="pp">|</span> Plus needed in ChatGPT; PDF OCR and table extraction remain noisy <span class="pp">|</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Consensus <span class="pp">|</span> Question → papers (large scholarly index) <span class="pp">|</span> Yes/no evidence summaries; better than unsourced chat for "does X work?" <span class="pp">|</span> Coverage and study quality vary; not a systematic review <span class="pp">|</span></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> SciSpace (ResearchGPT) <span class="pp">|</span> Read and explain papers in place <span class="pp">|</span> Strong on terminology and follow-up on a PDF <span class="pp">|</span> Easy to over-trust paraphrases of methods <span class="pp">|</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Scholar GPT <span class="pp">|</span> Literature synthesis and citation formats <span class="pp">|</span> Convenient APA/MLA dumps for teaching handouts <span class="pp">|</span> Same hallucination risk as any LLM unless it actually queried a database <span class="pp">|</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Wolfram <span class="pp">|</span> Symbolic maths, units, curated data <span class="pp">|</span> Exact computation where ChatGPT would guess <span class="pp">|</span> Steeper prompts; not a substitute for a statistical model of *your* trial <span class="pp">|</span></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Data Analyst (OpenAI) <span class="pp">|</span> Upload CSV/Excel; Python in a sandbox; charts <span class="pp">|</span> The right default for a first look at a table <span class="pp">|</span> Sandbox is not your lab; do not upload identifiable patient data <span class="pp">|</span></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Canva <span class="pp">|</span> Layouts: slides, posters, social graphics <span class="pp">|</span> Templates beat starting from a blank page <span class="pp">|</span> Design language is marketing-first; figures still need real data <span class="pp">|</span></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Diagrams: Show Me <span class="pp">|</span> Flowcharts and architecture sketches <span class="pp">|</span> Quick Mermaid-like diagrams for lectures <span class="pp">|</span> Layouts drift; export and accessibility are weak <span class="pp">|</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Tutor Me (Khan Academy) <span class="pp">|</span> Socratic explanation for students <span class="pp">|</span> Good for office-hours style walkthroughs <span class="pp">|</span> Can skip the derivation you actually wanted; check against the syllabus <span class="pp">|</span></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>: Ten GPTs (or first-party stand-ins) for data science, visualisation, and teaching. Confirm names in the <span class="co">[</span><span class="ot">GPT Store</span><span class="co">](https://chatgpt.com/gpts)</span>. {#tbl-gpts}</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>**Canvas, specifically.** Open it historically with "use canvas" or</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>the composer tool. From May 2026, current GPT-5.5 chat models use</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>**writing blocks** and **code blocks** in the thread instead</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">release notes</span><span class="co">](https://help.openai.com/en/articles/6825453-chatgpt-release-notes.html)</span>).</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>For this course, treat "Canvas GPT" as: *a durable artefact beside</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>the chat*, not as a guaranteed menu item.</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>**AskYourPDF.** Upload a protocol or a paper, then ask for a</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>structured summary. Pair it with the frozen prompt in</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">`config/prompts/mathematical-researcher.md`</span><span class="co">](../config/prompts/mathematical-researcher.md)</span></span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>when the task is a derivation, not a PDF.</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>Industrial versus academic use of the same GPT differs mainly in</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>**data governance**: a CRO or hospital should not paste trial</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>listings into a consumer GPT. Use an enterprise workspace, or keep</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>the file on-prem and call an API under contract.</span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cursor: skills, MCP, and settings {#sec-cursor}</span></span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Cursor</span><span class="co">](https://cursor.com/)</span> is the IDE many of you already use for</span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>this course. It shares the *ideas* behind ChatGPT skills and Claude</span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>Code extensions, but paths, toggles, and chat affordances differ.</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>@fig-cursor-capabilities is a Cursor-oriented map of those features</span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>(compare the Claude Code checklist in</span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">issue #2</span><span class="co">](https://github.com/bastienchassagnol/Rag-llm-playground/issues/2)</span>;</span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>permissions and checkpoint policies are omitted here because Cursor</span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>handles them differently).</span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a><span class="al">![Ten ways to extend Cursor Agent: project memory, plan mode, skills, hooks, MCP, plugins, context, slash commands, compaction, and subagents.](images/cursor-agent-capabilities.png)</span>{#fig-cursor-capabilities width="55%"}</span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>**Project memory.** In Claude Code, <span class="in">`CLAUDE.md`</span> is read at the start of</span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>every session. In Cursor, a single monolithic **`.cursorrules`** file</span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>still works, but maintainable setups split conventions across three</span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>locations (see @sec-cursor-rules-pipeline): optional **`AGENTS.md`**</span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a>onboarding at the repo root, **`.cursor/rules/*.mdc`** for project</span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a>rules (highest precedence on conflicts), and **`~/.cursor/rules/*.mdc`**</span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a>for cross-repo programming and scientific-writing defaults. Rules are</span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a>always-on; they are not skill packs.</span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>**Plan mode.** Agent can draft a plan before editing files; artefacts</span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>often land under <span class="in">`~/.cursor/plans/`</span> for review.</span>
 <span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Cursor</span><span class="co">](https://cursor.com/)</span> is the IDE many of you already use for</span>
-<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>this course. It shares the *ideas* behind ChatGPT skills and Claude</span>
-<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>Code extensions, but paths, toggles, and chat affordances differ.</span>
-<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a>@fig-cursor-capabilities is a Cursor-oriented map of those features</span>
-<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a>(compare the Claude Code checklist in</span>
-<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">issue #2</span><span class="co">](https://github.com/bastienchassagnol/Rag-llm-playground/issues/2)</span>;</span>
-<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a>permissions and checkpoint policies are omitted here because Cursor</span>
-<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a>handles them differently).</span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>**Skills, hooks, MCP, plugins.** Instruction files (<span class="in">`SKILL.md`</span>),</span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>lifecycle scripts (<span class="in">`hooks.json`</span>), remote tools (<span class="in">`mcp.json`</span>), and</span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>marketplace **plugins** that bundle several of the above. Browse and</span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a>enable them from **Settings → Customize** (@fig-cursor-customize).</span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a>**Context.** **@** in chat attaches **files, folders, documentation,</span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a>or symbols** — context for the model, not a skill selector. Indexing</span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a>for the codebase lives under **Settings → Indexing &amp; Docs**.</span>
 <span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a><span class="al">![Ten ways to extend Cursor Agent: project memory, plan mode, skills, hooks, MCP, plugins, context, slash commands, compaction, and subagents.](images/cursor-agent-capabilities.png)</span>{#fig-cursor-capabilities width="55%"}</span>
-<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a>**Project memory.** In Claude Code, <span class="in">`CLAUDE.md`</span> is read at the start of</span>
-<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a>every session. In Cursor, a single monolithic **`.cursorrules`** file</span>
-<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a>still works, but maintainable setups split conventions across three</span>
-<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a>locations (see @sec-cursor-rules-pipeline): optional **`AGENTS.md`**</span>
-<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a>onboarding at the repo root, **`.cursor/rules/*.mdc`** for project</span>
-<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a>rules (highest precedence on conflicts), and **`~/.cursor/rules/*.mdc`**</span>
-<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>for cross-repo programming and scientific-writing defaults. Rules are</span>
-<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a>always-on; they are not skill packs.</span>
-<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a>**Plan mode.** Agent can draft a plan before editing files; artefacts</span>
-<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a>often land under <span class="in">`~/.cursor/plans/`</span> for review.</span>
-<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a>**Skills, hooks, MCP, plugins.** Instruction files (<span class="in">`SKILL.md`</span>),</span>
-<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a>lifecycle scripts (<span class="in">`hooks.json`</span>), remote tools (<span class="in">`mcp.json`</span>), and</span>
-<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a>marketplace **plugins** that bundle several of the above. Browse and</span>
-<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a>enable them from **Settings → Customize** (@fig-cursor-customize).</span>
-<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a>**Context.** **@** in chat attaches **files, folders, documentation,</span>
-<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a>or symbols** — context for the model, not a skill selector. Indexing</span>
-<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a>for the codebase lives under **Settings → Indexing &amp; Docs**.</span>
-<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a>**Slash commands.** **/** plus a name runs a **Command** (reusable</span>
-<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a>prompt) defined under Customize → Commands — distinct from skills.</span>
-<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a>**Compaction and subagents.** Long threads can be summarised to save</span>
-<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a>tokens; **Subagents** (parallel Task workers) are configured under</span>
-<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a>Customize → Subagents.</span>
-<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a>**How a skill is loaded.** @fig-agent-skills-workflow (ByteByteGo)</span>
-<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a>shows why skills stay cheap until needed:</span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a>**Slash commands.** **/** plus a name runs a **Command** (reusable</span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a>prompt) defined under Customize → Commands — distinct from skills.</span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a>**Compaction and subagents.** Long threads can be summarised to save</span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a>tokens; **Subagents** (parallel Task workers) are configured under</span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a>Customize → Subagents.</span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a>**How a skill is loaded.** @fig-agent-skills-workflow (ByteByteGo)</span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>shows why skills stay cheap until needed:</span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**User query.** A request such as "Analyse data and draft report".</span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Build prompt + skills index.** The agent runtime combines the</span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a>   query with skills metadata: a short list of available skills and</span>
+<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a>   their one-line <span class="in">`description`</span> fields.</span>
+<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Reason and select skill.** The model reads the prompt and decides</span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a>   "I want skill X".</span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Load skill into context.** The runtime receives that request,</span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a>   loads the matching <span class="in">`SKILL.md`</span>, and adds it to the active context.</span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Final output.** The model follows <span class="in">`SKILL.md`</span>, runs any bundled</span>
+<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a>   scripts, and produces the report.</span>
+<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a>Because only the index is always present and each <span class="in">`SKILL.md`</span> is loaded</span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a>on demand, the context stays small and the model's behaviour stays</span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a>consistent across sessions. This is also why a precise <span class="in">`description`</span></span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a>matters: it is the only part of the skill the model sees before</span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a>choosing.</span>
+<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a><span class="al">![Agent Skills workflow: user query, prompt plus skills index, skill selection by the LLM, loading SKILL.md into context, and final output. Source: ByteByteGo.](images/agent-skills-workflow.jpg)</span>{#fig-agent-skills-workflow width="80%"}</span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a>@fig-cursor-skills-mcp summarises on-disk layout and UI entry points.</span>
+<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a>Screenshots: sidebar (@fig-cursor-settings-sidebar) and Customize</span>
+<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a>(@fig-cursor-customize).</span>
 <span id="cb3-159"><a href="#cb3-159" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-160"><a href="#cb3-160" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**User query.** A request such as "Analyse data and draft report".</span>
-<span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Build prompt + skills index.** The agent runtime combines the</span>
-<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a>   query with skills metadata: a short list of available skills and</span>
-<span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a>   their one-line <span class="in">`description`</span> fields.</span>
-<span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Reason and select skill.** The model reads the prompt and decides</span>
-<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a>   "I want skill X".</span>
-<span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Load skill into context.** The runtime receives that request,</span>
-<span id="cb3-167"><a href="#cb3-167" aria-hidden="true" tabindex="-1"></a>   loads the matching <span class="in">`SKILL.md`</span>, and adds it to the active context.</span>
-<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Final output.** The model follows <span class="in">`SKILL.md`</span>, runs any bundled</span>
-<span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a>   scripts, and produces the report.</span>
-<span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a>Because only the index is always present and each <span class="in">`SKILL.md`</span> is loaded</span>
-<span id="cb3-172"><a href="#cb3-172" aria-hidden="true" tabindex="-1"></a>on demand, the context stays small and the model's behaviour stays</span>
-<span id="cb3-173"><a href="#cb3-173" aria-hidden="true" tabindex="-1"></a>consistent across sessions. This is also why a precise <span class="in">`description`</span></span>
-<span id="cb3-174"><a href="#cb3-174" aria-hidden="true" tabindex="-1"></a>matters: it is the only part of the skill the model sees before</span>
-<span id="cb3-175"><a href="#cb3-175" aria-hidden="true" tabindex="-1"></a>choosing.</span>
-<span id="cb3-176"><a href="#cb3-176" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-177"><a href="#cb3-177" aria-hidden="true" tabindex="-1"></a><span class="al">![Agent Skills workflow: user query, prompt plus skills index, skill selection by the LLM, loading SKILL.md into context, and final output. Source: ByteByteGo.](images/agent-skills-workflow.jpg)</span>{#fig-agent-skills-workflow width="80%"}</span>
-<span id="cb3-178"><a href="#cb3-178" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-179"><a href="#cb3-179" aria-hidden="true" tabindex="-1"></a>@fig-cursor-skills-mcp summarises on-disk layout and UI entry points.</span>
-<span id="cb3-180"><a href="#cb3-180" aria-hidden="true" tabindex="-1"></a>Screenshots: sidebar (@fig-cursor-settings-sidebar) and Customize</span>
-<span id="cb3-181"><a href="#cb3-181" aria-hidden="true" tabindex="-1"></a>(@fig-cursor-customize).</span>
-<span id="cb3-182"><a href="#cb3-182" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-183"><a href="#cb3-183" aria-hidden="true" tabindex="-1"></a><span class="al">![Filesystem locations for skills, MCP, plans, and project state (top); Customize tab and chat affordances (bottom).](images/cursor-skills-mcp-overview.png)</span>{#fig-cursor-skills-mcp width="90%"}</span>
-<span id="cb3-184"><a href="#cb3-184" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-185"><a href="#cb3-185" aria-hidden="true" tabindex="-1"></a><span class="al">![Cursor Settings sidebar: Agents, Customize, Indexing &amp; Docs, and related tabs.](images/cursor-settings-sidebar.png)</span>{#fig-cursor-settings-sidebar width="70%"}</span>
-<span id="cb3-186"><a href="#cb3-186" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-187"><a href="#cb3-187" aria-hidden="true" tabindex="-1"></a><span class="al">![Customize: search Plugins, Skills, MCPs, Subagents, Rules, Commands, and Hooks; Browse Marketplace.](images/cursor-settings-customize.png)</span>{#fig-cursor-customize width="85%"}</span>
+<span id="cb3-160"><a href="#cb3-160" aria-hidden="true" tabindex="-1"></a><span class="al">![Filesystem locations for skills, MCP, plans, and project state (top); Customize tab and chat affordances (bottom).](images/cursor-skills-mcp-overview.png)</span>{#fig-cursor-skills-mcp width="90%"}</span>
+<span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a><span class="al">![Cursor Settings sidebar: Agents, Customize, Indexing &amp; Docs, and related tabs.](images/cursor-settings-sidebar.png)</span>{#fig-cursor-settings-sidebar width="70%"}</span>
+<span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a><span class="al">![Customize: search Plugins, Skills, MCPs, Subagents, Rules, Commands, and Hooks; Browse Marketplace.](images/cursor-settings-customize.png)</span>{#fig-cursor-customize width="85%"}</span>
+<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a><span class="fu">### Where files live {#sec-cursor-paths}</span></span>
+<span id="cb3-167"><a href="#cb3-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Location <span class="pp">|</span> Scope <span class="pp">|</span> Contents <span class="pp">|</span></span>
+<span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a><span class="pp">|----------|-------|----------|</span></span>
+<span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`~/.cursor/skills/&lt;name&gt;/SKILL.md`</span> <span class="pp">|</span> Personal <span class="pp">|</span> Your Agent Skills (all projects) <span class="pp">|</span></span>
+<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`&lt;repo&gt;/.cursor/skills/&lt;name&gt;/`</span> <span class="pp">|</span> Project <span class="pp">|</span> Skills committed with the repository <span class="pp">|</span></span>
+<span id="cb3-172"><a href="#cb3-172" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`~/.cursor/skills-cursor/`</span> <span class="pp">|</span> Built-in <span class="pp">|</span> Cursor-managed skills; do not edit <span class="pp">|</span></span>
+<span id="cb3-173"><a href="#cb3-173" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`~/.cursor/mcp.json`</span> <span class="pp">|</span> Personal <span class="pp">|</span> MCP server definitions (<span class="in">`mcpServers`</span>) <span class="pp">|</span></span>
+<span id="cb3-174"><a href="#cb3-174" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`~/.cursor/hooks.json`</span>, <span class="in">`~/.cursor/hooks/`</span> <span class="pp">|</span> Personal or project <span class="pp">|</span> Lifecycle hook scripts (see @sec-cursor-hooks) <span class="pp">|</span></span>
+<span id="cb3-175"><a href="#cb3-175" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`~/.cursor/plans/`</span> <span class="pp">|</span> Personal <span class="pp">|</span> Saved Agent plans and plan-mode outputs <span class="pp">|</span></span>
+<span id="cb3-176"><a href="#cb3-176" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`~/.cursor/projects/`</span> <span class="pp">|</span> Personal <span class="pp">|</span> Per-workspace state (terminals, transcripts, caches) <span class="pp">|</span></span>
+<span id="cb3-177"><a href="#cb3-177" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`~/.cursor/projects/&lt;hash&gt;/mcps/`</span> <span class="pp">|</span> Cache <span class="pp">|</span> Per-workspace MCP tool metadata (local only) <span class="pp">|</span></span>
+<span id="cb3-178"><a href="#cb3-178" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`&lt;repo&gt;/.cursorrules`</span> <span class="pp">|</span> Project <span class="pp">|</span> Legacy single-file rules (prefer <span class="in">`.mdc`</span> split) <span class="pp">|</span></span>
+<span id="cb3-179"><a href="#cb3-179" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`&lt;repo&gt;/.cursor/rules/*.mdc`</span> <span class="pp">|</span> Project <span class="pp">|</span> Scoped rules (<span class="in">`alwaysApply`</span> or <span class="in">`globs`</span>) <span class="pp">|</span></span>
+<span id="cb3-180"><a href="#cb3-180" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`&lt;repo&gt;/AGENTS.md`</span> <span class="pp">|</span> Project <span class="pp">|</span> Optional repo onboarding for agents <span class="pp">|</span></span>
+<span id="cb3-181"><a href="#cb3-181" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`~/.cursor/rules/*.mdc`</span> <span class="pp">|</span> User <span class="pp">|</span> Global rules (all repositories) <span class="pp">|</span></span>
+<span id="cb3-182"><a href="#cb3-182" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`~/.agents/skills/`</span> / <span class="in">`~/.claude/skills/`</span> <span class="pp">|</span> Optional <span class="pp">|</span> Extra skill packs; often symlinked into <span class="in">`~/.cursor/skills/`</span> <span class="pp">|</span></span>
+<span id="cb3-183"><a href="#cb3-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-184"><a href="#cb3-184" aria-hidden="true" tabindex="-1"></a>Project skills in <span class="in">`.cursor/skills/`</span> travel with Git. **Rules** and</span>
+<span id="cb3-185"><a href="#cb3-185" aria-hidden="true" tabindex="-1"></a>**skills** are different layers: rules load every turn; skills load</span>
+<span id="cb3-186"><a href="#cb3-186" aria-hidden="true" tabindex="-1"></a>when the task matches their <span class="in">`description`</span> or when you enable them in</span>
+<span id="cb3-187"><a href="#cb3-187" aria-hidden="true" tabindex="-1"></a>Customize.</span>
 <span id="cb3-188"><a href="#cb3-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-189"><a href="#cb3-189" aria-hidden="true" tabindex="-1"></a><span class="fu">### Where files live {#sec-cursor-paths}</span></span>
+<span id="cb3-189"><a href="#cb3-189" aria-hidden="true" tabindex="-1"></a><span class="fu">### Rules pipeline and global `.mdc` files {#sec-cursor-rules-pipeline}</span></span>
 <span id="cb3-190"><a href="#cb3-190" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-191"><a href="#cb3-191" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Location <span class="pp">|</span> Scope <span class="pp">|</span> Contents <span class="pp">|</span></span>
-<span id="cb3-192"><a href="#cb3-192" aria-hidden="true" tabindex="-1"></a><span class="pp">|----------|-------|----------|</span></span>
-<span id="cb3-193"><a href="#cb3-193" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`~/.cursor/skills/&lt;name&gt;/SKILL.md`</span> <span class="pp">|</span> Personal <span class="pp">|</span> Your Agent Skills (all projects) <span class="pp">|</span></span>
-<span id="cb3-194"><a href="#cb3-194" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`&lt;repo&gt;/.cursor/skills/&lt;name&gt;/`</span> <span class="pp">|</span> Project <span class="pp">|</span> Skills committed with the repository <span class="pp">|</span></span>
-<span id="cb3-195"><a href="#cb3-195" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`~/.cursor/skills-cursor/`</span> <span class="pp">|</span> Built-in <span class="pp">|</span> Cursor-managed skills; do not edit <span class="pp">|</span></span>
-<span id="cb3-196"><a href="#cb3-196" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`~/.cursor/mcp.json`</span> <span class="pp">|</span> Personal <span class="pp">|</span> MCP server definitions (<span class="in">`mcpServers`</span>) <span class="pp">|</span></span>
-<span id="cb3-197"><a href="#cb3-197" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`~/.cursor/hooks.json`</span>, <span class="in">`~/.cursor/hooks/`</span> <span class="pp">|</span> Personal or project <span class="pp">|</span> Lifecycle hook scripts (see @sec-cursor-hooks) <span class="pp">|</span></span>
-<span id="cb3-198"><a href="#cb3-198" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`~/.cursor/plans/`</span> <span class="pp">|</span> Personal <span class="pp">|</span> Saved Agent plans and plan-mode outputs <span class="pp">|</span></span>
-<span id="cb3-199"><a href="#cb3-199" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`~/.cursor/projects/`</span> <span class="pp">|</span> Personal <span class="pp">|</span> Per-workspace state (terminals, transcripts, caches) <span class="pp">|</span></span>
-<span id="cb3-200"><a href="#cb3-200" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`~/.cursor/projects/&lt;hash&gt;/mcps/`</span> <span class="pp">|</span> Cache <span class="pp">|</span> Per-workspace MCP tool metadata (local only) <span class="pp">|</span></span>
-<span id="cb3-201"><a href="#cb3-201" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`&lt;repo&gt;/.cursorrules`</span> <span class="pp">|</span> Project <span class="pp">|</span> Legacy single-file rules (prefer <span class="in">`.mdc`</span> split) <span class="pp">|</span></span>
-<span id="cb3-202"><a href="#cb3-202" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`&lt;repo&gt;/.cursor/rules/*.mdc`</span> <span class="pp">|</span> Project <span class="pp">|</span> Scoped rules (<span class="in">`alwaysApply`</span> or <span class="in">`globs`</span>) <span class="pp">|</span></span>
-<span id="cb3-203"><a href="#cb3-203" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`&lt;repo&gt;/AGENTS.md`</span> <span class="pp">|</span> Project <span class="pp">|</span> Optional repo onboarding for agents <span class="pp">|</span></span>
-<span id="cb3-204"><a href="#cb3-204" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`~/.cursor/rules/*.mdc`</span> <span class="pp">|</span> User <span class="pp">|</span> Global rules (all repositories) <span class="pp">|</span></span>
-<span id="cb3-205"><a href="#cb3-205" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`~/.agents/skills/`</span> / <span class="in">`~/.claude/skills/`</span> <span class="pp">|</span> Optional <span class="pp">|</span> Extra skill packs; often symlinked into <span class="in">`~/.cursor/skills/`</span> <span class="pp">|</span></span>
-<span id="cb3-206"><a href="#cb3-206" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-207"><a href="#cb3-207" aria-hidden="true" tabindex="-1"></a>Project skills in <span class="in">`.cursor/skills/`</span> travel with Git. **Rules** and</span>
-<span id="cb3-208"><a href="#cb3-208" aria-hidden="true" tabindex="-1"></a>**skills** are different layers: rules load every turn; skills load</span>
-<span id="cb3-209"><a href="#cb3-209" aria-hidden="true" tabindex="-1"></a>when the task matches their <span class="in">`description`</span> or when you enable them in</span>
-<span id="cb3-210"><a href="#cb3-210" aria-hidden="true" tabindex="-1"></a>Customize.</span>
-<span id="cb3-211"><a href="#cb3-211" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-212"><a href="#cb3-212" aria-hidden="true" tabindex="-1"></a><span class="fu">### Rules pipeline and global `.mdc` files {#sec-cursor-rules-pipeline}</span></span>
-<span id="cb3-213"><a href="#cb3-213" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-214"><a href="#cb3-214" aria-hidden="true" tabindex="-1"></a>@fig-cursor-rules-pipeline summarises how to layer **rules** in a</span>
-<span id="cb3-215"><a href="#cb3-215" aria-hidden="true" tabindex="-1"></a>modern Cursor workflow. The sketch is AI-generated in an Excalidraw-like</span>
-<span id="cb3-216"><a href="#cb3-216" aria-hidden="true" tabindex="-1"></a>style for teaching; the tables below are the canonical text.</span>
-<span id="cb3-217"><a href="#cb3-217" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-218"><a href="#cb3-218" aria-hidden="true" tabindex="-1"></a><span class="al">![Three-tier map: superseding monolithic .cursorrules with AGENTS.md, project .cursor/rules, and user ~/.cursor/rules; eight global .mdc scopes; slash-invoked skills under ~/.cursor/skills.](images/cursor-rules-pipeline-excalidraw.png)</span>{#fig-cursor-rules-pipeline width="100%"}</span>
-<span id="cb3-219"><a href="#cb3-219" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-220"><a href="#cb3-220" aria-hidden="true" tabindex="-1"></a>**Top — where rules live (precedence increases toward the repo).**</span>
-<span id="cb3-221"><a href="#cb3-221" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-222"><a href="#cb3-222" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**`~/.cursor/rules/*.mdc`** — user-wide defaults (British English,</span>
-<span id="cb3-223"><a href="#cb3-223" aria-hidden="true" tabindex="-1"></a>   statistics, Zotero hygiene, R/Python/Quarto/LaTeX conventions).</span>
-<span id="cb3-224"><a href="#cb3-224" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**`&lt;repo&gt;/.cursor/rules/*.mdc`** — project overrides (`alwaysApply:</span>
-<span id="cb3-225"><a href="#cb3-225" aria-hidden="true" tabindex="-1"></a>   true<span class="in">` or file `</span>globs<span class="in">` such as `</span>**/*.R`).</span>
-<span id="cb3-226"><a href="#cb3-226" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**`&lt;repo&gt;/AGENTS.md`** — optional one-page agent onboarding (commands,</span>
-<span id="cb3-227"><a href="#cb3-227" aria-hidden="true" tabindex="-1"></a>   data layout, check targets); does not replace scoped <span class="in">`.mdc`</span> rules.</span>
-<span id="cb3-228"><a href="#cb3-228" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**`&lt;repo&gt;/.cursorrules`** — still honoured, but hard to diff and easy</span>
-<span id="cb3-229"><a href="#cb3-229" aria-hidden="true" tabindex="-1"></a>   to bloat; migrate durable sections into <span class="in">`.mdc`</span> files.</span>
-<span id="cb3-230"><a href="#cb3-230" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-231"><a href="#cb3-231" aria-hidden="true" tabindex="-1"></a>**Middle — global user rules on this machine** (<span class="in">`~/.cursor/rules/`</span>):</span>
+<span id="cb3-191"><a href="#cb3-191" aria-hidden="true" tabindex="-1"></a>@fig-cursor-rules-pipeline summarises how to layer **rules** in a</span>
+<span id="cb3-192"><a href="#cb3-192" aria-hidden="true" tabindex="-1"></a>modern Cursor workflow. The sketch is AI-generated in an Excalidraw-like</span>
+<span id="cb3-193"><a href="#cb3-193" aria-hidden="true" tabindex="-1"></a>style for teaching; the tables below are the canonical text.</span>
+<span id="cb3-194"><a href="#cb3-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-195"><a href="#cb3-195" aria-hidden="true" tabindex="-1"></a><span class="al">![Three-tier map: superseding monolithic .cursorrules with AGENTS.md, project .cursor/rules, and user ~/.cursor/rules; eight global .mdc scopes; slash-invoked skills under ~/.cursor/skills.](images/cursor-rules-pipeline-excalidraw.png)</span>{#fig-cursor-rules-pipeline width="100%"}</span>
+<span id="cb3-196"><a href="#cb3-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-197"><a href="#cb3-197" aria-hidden="true" tabindex="-1"></a>**Top — where rules live (precedence increases toward the repo).**</span>
+<span id="cb3-198"><a href="#cb3-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-199"><a href="#cb3-199" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**`~/.cursor/rules/*.mdc`** — user-wide defaults (British English,</span>
+<span id="cb3-200"><a href="#cb3-200" aria-hidden="true" tabindex="-1"></a>   statistics, Zotero hygiene, R/Python/Quarto/LaTeX conventions).</span>
+<span id="cb3-201"><a href="#cb3-201" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**`&lt;repo&gt;/.cursor/rules/*.mdc`** — project overrides (`alwaysApply:</span>
+<span id="cb3-202"><a href="#cb3-202" aria-hidden="true" tabindex="-1"></a>   true<span class="in">` or file `</span>globs<span class="in">` such as `</span>**/*.R`).</span>
+<span id="cb3-203"><a href="#cb3-203" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**`&lt;repo&gt;/AGENTS.md`** — optional one-page agent onboarding (commands,</span>
+<span id="cb3-204"><a href="#cb3-204" aria-hidden="true" tabindex="-1"></a>   data layout, check targets); does not replace scoped <span class="in">`.mdc`</span> rules.</span>
+<span id="cb3-205"><a href="#cb3-205" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**`&lt;repo&gt;/.cursorrules`** — still honoured, but hard to diff and easy</span>
+<span id="cb3-206"><a href="#cb3-206" aria-hidden="true" tabindex="-1"></a>   to bloat; migrate durable sections into <span class="in">`.mdc`</span> files.</span>
+<span id="cb3-207"><a href="#cb3-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-208"><a href="#cb3-208" aria-hidden="true" tabindex="-1"></a>**Middle — global user rules on this machine** (<span class="in">`~/.cursor/rules/`</span>):</span>
+<span id="cb3-209"><a href="#cb3-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-210"><a href="#cb3-210" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> File <span class="pp">|</span> Scope <span class="pp">|</span></span>
+<span id="cb3-211"><a href="#cb3-211" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|--------|</span></span>
+<span id="cb3-212"><a href="#cb3-212" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`scope-workspace.mdc`</span> <span class="pp">|</span> Always — scope, data discipline, SSH/editor hosts <span class="pp">|</span></span>
+<span id="cb3-213"><a href="#cb3-213" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`statistical-modelling.mdc`</span> <span class="pp">|</span> Always — CV, bootstrap, permutation, model review <span class="pp">|</span></span>
+<span id="cb3-214"><a href="#cb3-214" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`documentation-bibliography.mdc`</span> <span class="pp">|</span> Always — Zotero, Quarto bib, document intake <span class="pp">|</span></span>
+<span id="cb3-215"><a href="#cb3-215" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`scientific-writing.mdc`</span> <span class="pp">|</span> Always — voice, figures, integrity, reporting <span class="pp">|</span></span>
+<span id="cb3-216"><a href="#cb3-216" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`r-development.mdc`</span> <span class="pp">|</span> <span class="in">`*.R`</span>, package layout — CRAN hygiene, Air, ggplot2 <span class="pp">|</span></span>
+<span id="cb3-217"><a href="#cb3-217" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`python-development.mdc`</span> <span class="pp">|</span> <span class="in">`*.py`</span>, <span class="in">`pyproject.toml`</span> — uv, Ruff, ty <span class="pp">|</span></span>
+<span id="cb3-218"><a href="#cb3-218" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`quarto-presentations.mdc`</span> <span class="pp">|</span> <span class="in">`*.qmd`</span>, slides — Quarto, Mermaid, reveal.js <span class="pp">|</span></span>
+<span id="cb3-219"><a href="#cb3-219" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`latex-scientific.mdc`</span> <span class="pp">|</span> <span class="in">`*.tex`</span>, article trees — LuaLaTeX, TikZ, minted <span class="pp">|</span></span>
+<span id="cb3-220"><a href="#cb3-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-221"><a href="#cb3-221" aria-hidden="true" tabindex="-1"></a>**Bottom — slash skills** (<span class="in">`~/.cursor/skills/&lt;name&gt;/SKILL.md`</span>). Type</span>
+<span id="cb3-222"><a href="#cb3-222" aria-hidden="true" tabindex="-1"></a>**/** in Agent chat to run a saved **Command**, or name a skill so the</span>
+<span id="cb3-223"><a href="#cb3-223" aria-hidden="true" tabindex="-1"></a>Agent loads it when the <span class="in">`description`</span> matches. Families on this machine:</span>
+<span id="cb3-224"><a href="#cb3-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-225"><a href="#cb3-225" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Domain <span class="pp">|</span> Skills (invoke by folder name) <span class="pp">|</span></span>
+<span id="cb3-226"><a href="#cb3-226" aria-hidden="true" tabindex="-1"></a><span class="pp">|--------|--------------------------------|</span></span>
+<span id="cb3-227"><a href="#cb3-227" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Writing and review <span class="pp">|</span> <span class="in">`deslop`</span>, <span class="in">`peer-review-assistant`</span>, <span class="in">`latex-modern-audit`</span> <span class="pp">|</span></span>
+<span id="cb3-228"><a href="#cb3-228" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Authoring and decks <span class="pp">|</span> <span class="in">`quarto-revealjs`</span>, <span class="in">`quarto-revealjs-fragment`</span>, <span class="in">`auto-animate-elements`</span>, <span class="in">`convert-documents-to-markdown`</span> <span class="pp">|</span></span>
+<span id="cb3-229"><a href="#cb3-229" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Code intelligence <span class="pp">|</span> <span class="in">`graphify`</span>, <span class="in">`find-skills`</span> <span class="pp">|</span></span>
+<span id="cb3-230"><a href="#cb3-230" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Web and literature (Firecrawl) <span class="pp">|</span> <span class="in">`firecrawl`</span> (router) plus specialised skills (<span class="in">`firecrawl-scrape`</span>, <span class="in">`firecrawl-search`</span>, <span class="in">`firecrawl-research-papers`</span>, <span class="in">`firecrawl-parse`</span>, …) <span class="pp">|</span></span>
+<span id="cb3-231"><a href="#cb3-231" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Social / misc. <span class="pp">|</span> <span class="in">`instagram-carousel`</span> <span class="pp">|</span></span>
 <span id="cb3-232"><a href="#cb3-232" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-233"><a href="#cb3-233" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> File <span class="pp">|</span> Scope <span class="pp">|</span></span>
-<span id="cb3-234"><a href="#cb3-234" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|--------|</span></span>
-<span id="cb3-235"><a href="#cb3-235" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`scope-workspace.mdc`</span> <span class="pp">|</span> Always — scope, data discipline, SSH/editor hosts <span class="pp">|</span></span>
-<span id="cb3-236"><a href="#cb3-236" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`statistical-modelling.mdc`</span> <span class="pp">|</span> Always — CV, bootstrap, permutation, model review <span class="pp">|</span></span>
-<span id="cb3-237"><a href="#cb3-237" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`documentation-bibliography.mdc`</span> <span class="pp">|</span> Always — Zotero, Quarto bib, document intake <span class="pp">|</span></span>
-<span id="cb3-238"><a href="#cb3-238" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`scientific-writing.mdc`</span> <span class="pp">|</span> Always — voice, figures, integrity, reporting <span class="pp">|</span></span>
-<span id="cb3-239"><a href="#cb3-239" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`r-development.mdc`</span> <span class="pp">|</span> <span class="in">`*.R`</span>, package layout — CRAN hygiene, Air, ggplot2 <span class="pp">|</span></span>
-<span id="cb3-240"><a href="#cb3-240" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`python-development.mdc`</span> <span class="pp">|</span> <span class="in">`*.py`</span>, <span class="in">`pyproject.toml`</span> — uv, Ruff, ty <span class="pp">|</span></span>
-<span id="cb3-241"><a href="#cb3-241" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`quarto-presentations.mdc`</span> <span class="pp">|</span> <span class="in">`*.qmd`</span>, slides — Quarto, Mermaid, reveal.js <span class="pp">|</span></span>
-<span id="cb3-242"><a href="#cb3-242" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`latex-scientific.mdc`</span> <span class="pp">|</span> <span class="in">`*.tex`</span>, article trees — LuaLaTeX, TikZ, minted <span class="pp">|</span></span>
-<span id="cb3-243"><a href="#cb3-243" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-244"><a href="#cb3-244" aria-hidden="true" tabindex="-1"></a>**Bottom — slash skills** (<span class="in">`~/.cursor/skills/&lt;name&gt;/SKILL.md`</span>). Type</span>
-<span id="cb3-245"><a href="#cb3-245" aria-hidden="true" tabindex="-1"></a>**/** in Agent chat to run a saved **Command**, or name a skill so the</span>
-<span id="cb3-246"><a href="#cb3-246" aria-hidden="true" tabindex="-1"></a>Agent loads it when the <span class="in">`description`</span> matches. Families on this machine:</span>
-<span id="cb3-247"><a href="#cb3-247" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-248"><a href="#cb3-248" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Domain <span class="pp">|</span> Skills (invoke by folder name) <span class="pp">|</span></span>
-<span id="cb3-249"><a href="#cb3-249" aria-hidden="true" tabindex="-1"></a><span class="pp">|--------|--------------------------------|</span></span>
-<span id="cb3-250"><a href="#cb3-250" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Writing and review <span class="pp">|</span> <span class="in">`deslop`</span>, <span class="in">`peer-review-assistant`</span>, <span class="in">`latex-modern-audit`</span> <span class="pp">|</span></span>
-<span id="cb3-251"><a href="#cb3-251" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Authoring and decks <span class="pp">|</span> <span class="in">`quarto-revealjs`</span>, <span class="in">`quarto-revealjs-fragment`</span>, <span class="in">`auto-animate-elements`</span>, <span class="in">`convert-documents-to-markdown`</span> <span class="pp">|</span></span>
-<span id="cb3-252"><a href="#cb3-252" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Code intelligence <span class="pp">|</span> <span class="in">`graphify`</span>, <span class="in">`find-skills`</span> <span class="pp">|</span></span>
-<span id="cb3-253"><a href="#cb3-253" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Web and literature (Firecrawl) <span class="pp">|</span> <span class="in">`firecrawl`</span> (router) plus specialised skills (<span class="in">`firecrawl-scrape`</span>, <span class="in">`firecrawl-search`</span>, <span class="in">`firecrawl-research-papers`</span>, <span class="in">`firecrawl-parse`</span>, …) <span class="pp">|</span></span>
-<span id="cb3-254"><a href="#cb3-254" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Social / misc. <span class="pp">|</span> <span class="in">`instagram-carousel`</span> <span class="pp">|</span></span>
-<span id="cb3-255"><a href="#cb3-255" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-256"><a href="#cb3-256" aria-hidden="true" tabindex="-1"></a>Full inventory: @tbl-cursor-skills and</span>
-<span id="cb3-257"><a href="#cb3-257" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">`tools/data/cursor_skills_inventory.csv`</span><span class="co">](data/cursor_skills_inventory.csv)</span>.</span>
-<span id="cb3-258"><a href="#cb3-258" aria-hidden="true" tabindex="-1"></a>Built-in Cursor skills remain under <span class="in">`~/.cursor/skills-cursor/`</span> (not</span>
-<span id="cb3-259"><a href="#cb3-259" aria-hidden="true" tabindex="-1"></a>listed here).</span>
-<span id="cb3-260"><a href="#cb3-260" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-261"><a href="#cb3-261" aria-hidden="true" tabindex="-1"></a><span class="fu">### Settings and access {#sec-cursor-settings}</span></span>
-<span id="cb3-262"><a href="#cb3-262" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-263"><a href="#cb3-263" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Settings → Customize** — primary UI for **Plugins**, **MCPs**,</span>
-<span id="cb3-264"><a href="#cb3-264" aria-hidden="true" tabindex="-1"></a>   **Skills**, **Subagents**, **Rules**, **Commands**, and **Hooks**;</span>
-<span id="cb3-265"><a href="#cb3-265" aria-hidden="true" tabindex="-1"></a>   use **Browse Marketplace** to install bundles.</span>
-<span id="cb3-266"><a href="#cb3-266" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**`~/.cursor/mcp.json`** — edit directly or via Customize → MCPs;</span>
-<span id="cb3-267"><a href="#cb3-267" aria-hidden="true" tabindex="-1"></a>   set env vars (for example <span class="in">`FIRECRAWL_API_KEY`</span>) before connecting.</span>
-<span id="cb3-268"><a href="#cb3-268" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Settings → Agents / Cloud Agents** — model and agent behaviour for</span>
-<span id="cb3-269"><a href="#cb3-269" aria-hidden="true" tabindex="-1"></a>   local versus cloud workers.</span>
-<span id="cb3-270"><a href="#cb3-270" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Agent chat** — **@** for files, folders, and docs; **/** for</span>
-<span id="cb3-271"><a href="#cb3-271" aria-hidden="true" tabindex="-1"></a>   saved Commands; let skills match from their description or pick</span>
-<span id="cb3-272"><a href="#cb3-272" aria-hidden="true" tabindex="-1"></a>   them in Customize (not via <span class="in">`@`</span>).</span>
-<span id="cb3-273"><a href="#cb3-273" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Chat → Tools &amp; MCP** — toggle MCP namespaces per thread; complete</span>
-<span id="cb3-274"><a href="#cb3-274" aria-hidden="true" tabindex="-1"></a>   OAuth for Gmail, Google Drive, and similar plugins.</span>
-<span id="cb3-275"><a href="#cb3-275" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>**Command palette** (<span class="in">`Ctrl+Shift+P`</span>) — jump to MCP or skill settings.</span>
-<span id="cb3-276"><a href="#cb3-276" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-277"><a href="#cb3-277" aria-hidden="true" tabindex="-1"></a>Install skill packs with <span class="in">`npx skills add &lt;publisher/repo&gt;`</span>, then reload</span>
-<span id="cb3-278"><a href="#cb3-278" aria-hidden="true" tabindex="-1"></a>the window so folders appear under <span class="in">`~/.cursor/skills/`</span>.</span>
-<span id="cb3-279"><a href="#cb3-279" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-280"><a href="#cb3-280" aria-hidden="true" tabindex="-1"></a><span class="fu">### Hooks for biostatistics and computational biology {#sec-cursor-hooks}</span></span>
-<span id="cb3-281"><a href="#cb3-281" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-282"><a href="#cb3-282" aria-hidden="true" tabindex="-1"></a>**Hooks** run shell or prompt checks on Agent lifecycle events</span>
-<span id="cb3-283"><a href="#cb3-283" aria-hidden="true" tabindex="-1"></a>(<span class="in">`sessionStart`</span>, <span class="in">`beforeSubmitPrompt`</span>, <span class="in">`preToolUse`</span>, <span class="in">`afterFileEdit`</span>,</span>
-<span id="cb3-284"><a href="#cb3-284" aria-hidden="true" tabindex="-1"></a><span class="in">`beforeShellExecution`</span>, and others). For a wet-lab or trials-aware</span>
-<span id="cb3-285"><a href="#cb3-285" aria-hidden="true" tabindex="-1"></a>workflow, a **project** hook set in <span class="in">`.cursor/hooks.json`</span> might:</span>
-<span id="cb3-286"><a href="#cb3-286" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-287"><a href="#cb3-287" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`beforeSubmitPrompt`** — reject prompts that paste raw patient</span>
-<span id="cb3-288"><a href="#cb3-288" aria-hidden="true" tabindex="-1"></a>  identifiers, unredacted trial listings, or credentials; return a</span>
-<span id="cb3-289"><a href="#cb3-289" aria-hidden="true" tabindex="-1"></a>  short reminder to use synthetic or approved sandbox data.</span>
-<span id="cb3-290"><a href="#cb3-290" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`beforeShellExecution`** — allow <span class="in">`Rscript`</span>, <span class="in">`quarto`</span>, <span class="in">`nextflow`</span>,</span>
-<span id="cb3-291"><a href="#cb3-291" aria-hidden="true" tabindex="-1"></a>  and <span class="in">`uv run`</span>; block <span class="in">`rm -rf`</span>, writes outside the repo, or</span>
-<span id="cb3-292"><a href="#cb3-292" aria-hidden="true" tabindex="-1"></a>  <span class="in">`curl`</span> uploads to unknown hosts.</span>
-<span id="cb3-293"><a href="#cb3-293" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`afterFileEdit`** on `R/**/*.R<span class="in">` — run `</span>air format<span class="in">` or `</span>lintr` and</span>
-<span id="cb3-294"><a href="#cb3-294" aria-hidden="true" tabindex="-1"></a>  surface diagnostics in the hook response (fail open if the linter is</span>
-<span id="cb3-295"><a href="#cb3-295" aria-hidden="true" tabindex="-1"></a>  missing, so teaching laptops still work).</span>
-<span id="cb3-296"><a href="#cb3-296" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`sessionStart`** — print one line: restore <span class="in">`renv`</span>, confirm</span>
-<span id="cb3-297"><a href="#cb3-297" aria-hidden="true" tabindex="-1"></a>  <span class="in">`ANTHROPIC_API_KEY`</span> or enterprise endpoint, and point to</span>
-<span id="cb3-298"><a href="#cb3-298" aria-hidden="true" tabindex="-1"></a>  <span class="in">`data/raw/`</span> (read-only) versus <span class="in">`output/`</span>.</span>
-<span id="cb3-299"><a href="#cb3-299" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`beforeMCPExecution`** — log which external MCP ran (audit trail</span>
-<span id="cb3-300"><a href="#cb3-300" aria-hidden="true" tabindex="-1"></a>  for Firecrawl or Gmail) without blocking, unless the server is</span>
-<span id="cb3-301"><a href="#cb3-301" aria-hidden="true" tabindex="-1"></a>  disabled in Customize.</span>
-<span id="cb3-302"><a href="#cb3-302" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-303"><a href="#cb3-303" aria-hidden="true" tabindex="-1"></a>Hooks complement **rules**: rules teach the model; hooks enforce or</span>
-<span id="cb3-304"><a href="#cb3-304" aria-hidden="true" tabindex="-1"></a>audit what actually runs. See Cursor's hook schema in the built-in</span>
-<span id="cb3-305"><a href="#cb3-305" aria-hidden="true" tabindex="-1"></a><span class="in">`create-hook`</span> skill under <span class="in">`~/.cursor/skills-cursor/`</span>.</span>
-<span id="cb3-306"><a href="#cb3-306" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-307"><a href="#cb3-307" aria-hidden="true" tabindex="-1"></a><span class="fu">### Example subagent designs (text only) {#sec-cursor-subagents}</span></span>
-<span id="cb3-308"><a href="#cb3-308" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-309"><a href="#cb3-309" aria-hidden="true" tabindex="-1"></a>Subagents are not checked into this repository; the three briefs below</span>
-<span id="cb3-310"><a href="#cb3-310" aria-hidden="true" tabindex="-1"></a>are **configuration sketches** you could implement under Customize →</span>
-<span id="cb3-311"><a href="#cb3-311" aria-hidden="true" tabindex="-1"></a>Subagents or via the Task tool with tailored prompts.</span>
-<span id="cb3-312"><a href="#cb3-312" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-313"><a href="#cb3-313" aria-hidden="true" tabindex="-1"></a>**i) Single-cell and spatial atlas builder.** Objective: integrate</span>
-<span id="cb3-314"><a href="#cb3-314" aria-hidden="true" tabindex="-1"></a>scRNA-seq, spatial transcriptomics, and imaging into a reproducible</span>
-<span id="cb3-315"><a href="#cb3-315" aria-hidden="true" tabindex="-1"></a>atlas. **Tools:** read/write repo; MCP to GitHub and literature</span>
-<span id="cb3-316"><a href="#cb3-316" aria-hidden="true" tabindex="-1"></a>(Firecrawl research index); shell for **Python** (<span class="in">`scanpy`</span>, <span class="in">`squidpy`</span>),</span>
-<span id="cb3-317"><a href="#cb3-317" aria-hidden="true" tabindex="-1"></a>**R** (`Seurat`, `Banksy`), and **Nextflow** (<span class="in">`nf-core/scrnaseq`</span>,</span>
-<span id="cb3-318"><a href="#cb3-318" aria-hidden="true" tabindex="-1"></a>custom spatial modules). **Policy:** never commit raw patient matrices;</span>
-<span id="cb3-319"><a href="#cb3-319" aria-hidden="true" tabindex="-1"></a>write only under <span class="in">`data/processed/`</span> and <span class="in">`output/`</span>; pin seeds and</span>
-<span id="cb3-320"><a href="#cb3-320" aria-hidden="true" tabindex="-1"></a>software versions in a <span class="in">`samplesheet.csv`</span>. **Stop when:** QC report,</span>
-<span id="cb3-321"><a href="#cb3-321" aria-hidden="true" tabindex="-1"></a>annotated <span class="in">`AnnData`</span>/<span class="in">`Seurat`</span> objects, and a Quarto methods appendix</span>
-<span id="cb3-322"><a href="#cb3-322" aria-hidden="true" tabindex="-1"></a>exist.</span>
-<span id="cb3-323"><a href="#cb3-323" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-324"><a href="#cb3-324" aria-hidden="true" tabindex="-1"></a>**ii) Python data-science product repo.** Objective: maintain a</span>
-<span id="cb3-325"><a href="#cb3-325" aria-hidden="true" tabindex="-1"></a><span class="in">`uv`</span>-managed package with tests and CI. **Tools:** terminal, linter</span>
-<span id="cb3-326"><a href="#cb3-326" aria-hidden="true" tabindex="-1"></a>MCP optional, GitHub MCP for PRs. **Policy:** <span class="in">`ruff format`</span> after edits;</span>
-<span id="cb3-327"><a href="#cb3-327" aria-hidden="true" tabindex="-1"></a>no <span class="in">`pip install`</span> in library code; tests under <span class="in">`tests/`</span> with</span>
-<span id="cb3-328"><a href="#cb3-328" aria-hidden="true" tabindex="-1"></a><span class="in">`pytest -q`</span>. **Stop when:** feature branch passes <span class="in">`uv run pytest`</span> and</span>
-<span id="cb3-329"><a href="#cb3-329" aria-hidden="true" tabindex="-1"></a><span class="in">`ty check`</span>.</span>
-<span id="cb3-330"><a href="#cb3-330" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-331"><a href="#cb3-331" aria-hidden="true" tabindex="-1"></a>**iii) New R statistical software.** Objective: ship an CRAN-ready</span>
-<span id="cb3-332"><a href="#cb3-332" aria-hidden="true" tabindex="-1"></a>package with roxygen, testthat, and pkgdown. **Tools:** shell for</span>
-<span id="cb3-333"><a href="#cb3-333" aria-hidden="true" tabindex="-1"></a><span class="in">`devtools::check()`</span>, <span class="in">`pkgcheck::pkgcheck()`</span>, <span class="in">`quarto render`</span>; no</span>
-<span id="cb3-334"><a href="#cb3-334" aria-hidden="true" tabindex="-1"></a>network except documented dependencies. **Policy:** British English in</span>
-<span id="cb3-335"><a href="#cb3-335" aria-hidden="true" tabindex="-1"></a>docs; ASCII-only <span class="in">`R/`</span>; examples use <span class="in">`withr::local_tempdir()`</span>; follow</span>
-<span id="cb3-336"><a href="#cb3-336" aria-hidden="true" tabindex="-1"></a>house <span class="in">`.cursorrules`</span>. **Stop when:** <span class="in">`R CMD check`</span> is clean and NEWS</span>
-<span id="cb3-337"><a href="#cb3-337" aria-hidden="true" tabindex="-1"></a>documents the user-visible API.</span>
-<span id="cb3-338"><a href="#cb3-338" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-339"><a href="#cb3-339" aria-hidden="true" tabindex="-1"></a><span class="fu">### MCP and built-in skills (snapshot) {#sec-cursor-mcp-builtin}</span></span>
-<span id="cb3-340"><a href="#cb3-340" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-341"><a href="#cb3-341" aria-hidden="true" tabindex="-1"></a>September 2026 on the author's machine:</span>
-<span id="cb3-342"><a href="#cb3-342" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-343"><a href="#cb3-343" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Namespace <span class="pp">|</span> Role <span class="pp">|</span></span>
-<span id="cb3-344"><a href="#cb3-344" aria-hidden="true" tabindex="-1"></a><span class="pp">|-----------|------|</span></span>
-<span id="cb3-345"><a href="#cb3-345" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`user-firecrawl`</span> <span class="pp">|</span> Scrape, search, papers (<span class="in">`~/.cursor/mcp.json`</span>) <span class="pp">|</span></span>
-<span id="cb3-346"><a href="#cb3-346" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plugin-gmail-gmail`</span> <span class="pp">|</span> Gmail (plugin; OAuth) <span class="pp">|</span></span>
-<span id="cb3-347"><a href="#cb3-347" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plugin-google-drive-google-drive`</span> <span class="pp">|</span> Drive (plugin; OAuth) <span class="pp">|</span></span>
-<span id="cb3-348"><a href="#cb3-348" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cursor`</span> <span class="pp">|</span> Built-in Agent tools (terminal, Task, and others) <span class="pp">|</span></span>
-<span id="cb3-349"><a href="#cb3-349" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-350"><a href="#cb3-350" aria-hidden="true" tabindex="-1"></a>**Built-in skills** (<span class="in">`~/.cursor/skills-cursor/`</span>): automate, autopilot,</span>
-<span id="cb3-351"><a href="#cb3-351" aria-hidden="true" tabindex="-1"></a>canvas, create-hook, create-rule, create-skill, create-subagent,</span>
-<span id="cb3-352"><a href="#cb3-352" aria-hidden="true" tabindex="-1"></a>goal, loop, migrate-to-skills, new-repo, onboard, origin, rename-chat,</span>
-<span id="cb3-353"><a href="#cb3-353" aria-hidden="true" tabindex="-1"></a>review, review-bugbot, review-security, sdk, share, shell, split-to-prs,</span>
-<span id="cb3-354"><a href="#cb3-354" aria-hidden="true" tabindex="-1"></a>statusline, update-cli-config, update-cursor-settings.</span>
-<span id="cb3-355"><a href="#cb3-355" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-356"><a href="#cb3-356" aria-hidden="true" tabindex="-1"></a><span class="fu">### Personal skills under `~/.cursor/skills/` {#sec-cursor-inventory}</span></span>
-<span id="cb3-357"><a href="#cb3-357" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-358"><a href="#cb3-358" aria-hidden="true" tabindex="-1"></a>@tbl-cursor-skills groups **38** skills visible in Customize on this</span>
-<span id="cb3-359"><a href="#cb3-359" aria-hidden="true" tabindex="-1"></a>machine (mostly Firecrawl, plus writing/review helpers). Edit</span>
-<span id="cb3-360"><a href="#cb3-360" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">`tools/data/cursor_skills_inventory.csv`</span><span class="co">](data/cursor_skills_inventory.csv)</span></span>
-<span id="cb3-361"><a href="#cb3-361" aria-hidden="true" tabindex="-1"></a>when you add skills.</span>
-<span id="cb3-362"><a href="#cb3-362" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-365"><a href="#cb3-365" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb3-366"><a href="#cb3-366" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-cursor-skills</span></span>
-<span id="cb3-367"><a href="#cb3-367" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: true</span></span>
-<span id="cb3-368"><a href="#cb3-368" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Personal Cursor skills on the author's machine, grouped by family."</span></span>
-<span id="cb3-369"><a href="#cb3-369" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-pos: "H"</span></span>
-<span id="cb3-370"><a href="#cb3-370" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
-<span id="cb3-371"><a href="#cb3-371" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb3-372"><a href="#cb3-372" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-373"><a href="#cb3-373" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"tinytable"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
-<span id="cb3-374"><a href="#cb3-374" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(</span>
-<span id="cb3-375"><a href="#cb3-375" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Install tinytable to render this table: "</span>,</span>
-<span id="cb3-376"><a href="#cb3-376" aria-hidden="true" tabindex="-1"></a>    <span class="st">"install.packages('tinytable')."</span>,</span>
-<span id="cb3-377"><a href="#cb3-377" aria-hidden="true" tabindex="-1"></a>    <span class="at">call. =</span> <span class="cn">FALSE</span></span>
-<span id="cb3-378"><a href="#cb3-378" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb3-379"><a href="#cb3-379" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb3-380"><a href="#cb3-380" aria-hidden="true" tabindex="-1"></a>csv <span class="ot">&lt;-</span> <span class="st">"tools/data/cursor_skills_inventory.csv"</span></span>
-<span id="cb3-381"><a href="#cb3-381" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(csv)) {</span>
-<span id="cb3-382"><a href="#cb3-382" aria-hidden="true" tabindex="-1"></a>  csv <span class="ot">&lt;-</span> <span class="st">"data/cursor_skills_inventory.csv"</span></span>
-<span id="cb3-383"><a href="#cb3-383" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb3-384"><a href="#cb3-384" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(csv, <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb3-385"><a href="#cb3-385" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> d[<span class="fu">order</span>(d<span class="sc">$</span>family, d<span class="sc">$</span>skill), ]</span>
-<span id="cb3-386"><a href="#cb3-386" aria-hidden="true" tabindex="-1"></a>rle <span class="ot">&lt;-</span> <span class="fu">rle</span>(d<span class="sc">$</span>family)</span>
-<span id="cb3-387"><a href="#cb3-387" aria-hidden="true" tabindex="-1"></a>starts <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(<span class="fu">c</span>(<span class="dv">1</span>L, <span class="fu">head</span>(rle<span class="sc">$</span>lengths, <span class="sc">-</span><span class="dv">1</span>L)))</span>
-<span id="cb3-388"><a href="#cb3-388" aria-hidden="true" tabindex="-1"></a>idx <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">as.list</span>(starts), rle<span class="sc">$</span>values)</span>
-<span id="cb3-389"><a href="#cb3-389" aria-hidden="true" tabindex="-1"></a>tab <span class="ot">&lt;-</span> tinytable<span class="sc">::</span><span class="fu">tt</span>(d[, <span class="fu">c</span>(<span class="st">"skill"</span>, <span class="st">"role"</span>)])</span>
-<span id="cb3-390"><a href="#cb3-390" aria-hidden="true" tabindex="-1"></a>tinytable<span class="sc">::</span><span class="fu">group_tt</span>(tab, <span class="at">i =</span> idx)</span>
-<span id="cb3-391"><a href="#cb3-391" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-392"><a href="#cb3-392" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-393"><a href="#cb3-393" aria-hidden="true" tabindex="-1"></a><span class="fu">### Keyboard shortcuts (this machine) {#sec-cursor-keybindings}</span></span>
-<span id="cb3-394"><a href="#cb3-394" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-395"><a href="#cb3-395" aria-hidden="true" tabindex="-1"></a>Cursor inherits most **VS Code** defaults on Linux; the bindings below</span>
-<span id="cb3-396"><a href="#cb3-396" aria-hidden="true" tabindex="-1"></a>are the **custom** ones in</span>
-<span id="cb3-397"><a href="#cb3-397" aria-hidden="true" tabindex="-1"></a><span class="in">`~/.config/Cursor/User/keybindings.json`</span>, plus a few defaults every</span>
-<span id="cb3-398"><a href="#cb3-398" aria-hidden="true" tabindex="-1"></a>author uses daily. @fig-cursor-keybindings-cheatsheet is a printable</span>
-<span id="cb3-399"><a href="#cb3-399" aria-hidden="true" tabindex="-1"></a>layout (RStudio-cheatsheet style). Package-development chords</span>
-<span id="cb3-400"><a href="#cb3-400" aria-hidden="true" tabindex="-1"></a>(<span class="in">`devtools::build`</span>, <span class="in">`load_all`</span>, document/test/check tasks) are</span>
-<span id="cb3-401"><a href="#cb3-401" aria-hidden="true" tabindex="-1"></a>omitted here — they remain in the JSON file.</span>
-<span id="cb3-402"><a href="#cb3-402" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-403"><a href="#cb3-403" aria-hidden="true" tabindex="-1"></a><span class="al">![Cursor and VS Code shortcut cheatsheet: core editor, AI chat, R, Marimo, LaTeX.](images/cursor-keybindings-cheatsheet.png)</span>{#fig-cursor-keybindings-cheatsheet width="95%"}</span>
-<span id="cb3-404"><a href="#cb3-404" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-405"><a href="#cb3-405" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Area <span class="pp">|</span> Shortcut <span class="pp">|</span> Action <span class="pp">|</span></span>
-<span id="cb3-406"><a href="#cb3-406" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|----------|--------|</span></span>
-<span id="cb3-407"><a href="#cb3-407" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Core <span class="pp">|</span> <span class="in">`Ctrl+Shift+P`</span> <span class="pp">|</span> Command palette <span class="pp">|</span></span>
-<span id="cb3-408"><a href="#cb3-408" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Core <span class="pp">|</span> <span class="in">`Ctrl+P`</span> <span class="pp">|</span> Quick open file <span class="pp">|</span></span>
-<span id="cb3-409"><a href="#cb3-409" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Core <span class="pp">|</span> <span class="in">`Ctrl+Shift+F`</span> <span class="pp">|</span> Find in workspace (bound in JSON) <span class="pp">|</span></span>
-<span id="cb3-410"><a href="#cb3-410" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Core <span class="pp">|</span> `<span class="in">` Ctrl+`</span> `` <span class="pp">|</span> Toggle terminal <span class="pp">|</span></span>
-<span id="cb3-411"><a href="#cb3-411" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Core <span class="pp">|</span> <span class="in">`Ctrl+B`</span> <span class="pp">|</span> Toggle sidebar <span class="pp">|</span></span>
-<span id="cb3-412"><a href="#cb3-412" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Cursor <span class="pp">|</span> <span class="in">`Ctrl+L`</span> <span class="pp">|</span> Open chat <span class="pp">|</span></span>
-<span id="cb3-413"><a href="#cb3-413" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Cursor <span class="pp">|</span> <span class="in">`Ctrl+I`</span> <span class="pp">|</span> Agent / composer <span class="pp">|</span></span>
-<span id="cb3-414"><a href="#cb3-414" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Cursor <span class="pp">|</span> <span class="in">`@`</span> <span class="pp">|</span> Attach file, folder, or docs in chat <span class="pp">|</span></span>
-<span id="cb3-415"><a href="#cb3-415" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Cursor <span class="pp">|</span> <span class="in">`/`</span> <span class="pp">|</span> Run a saved **Command** (Customize) <span class="pp">|</span></span>
-<span id="cb3-416"><a href="#cb3-416" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> R / Quarto <span class="pp">|</span> <span class="in">`Ctrl+Shift+W`</span> <span class="pp">|</span> Insert <span class="in">`&lt;-`</span> <span class="pp">|</span></span>
-<span id="cb3-417"><a href="#cb3-417" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> R / Quarto <span class="pp">|</span> <span class="in">`Ctrl+Shift+M`</span> <span class="pp">|</span> Insert native pipe (<span class="in">`|&gt;`</span>) <span class="pp">|</span></span>
-<span id="cb3-418"><a href="#cb3-418" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> R / Quarto <span class="pp">|</span> <span class="in">`Ctrl+Shift+C`</span> <span class="pp">|</span> Toggle line comment <span class="pp">|</span></span>
-<span id="cb3-419"><a href="#cb3-419" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> R / Quarto <span class="pp">|</span> <span class="in">`Ctrl+Shift+R`</span> <span class="pp">|</span> Insert <span class="in">`# Section ----`</span> banner <span class="pp">|</span></span>
-<span id="cb3-420"><a href="#cb3-420" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> R / Quarto <span class="pp">|</span> <span class="in">`F1`</span> <span class="pp">|</span> R help for selection <span class="pp">|</span></span>
-<span id="cb3-421"><a href="#cb3-421" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> R / Quarto <span class="pp">|</span> <span class="in">`Ctrl+.`</span> <span class="pp">|</span> Document symbols (<span class="in">`.R`</span>) <span class="pp">|</span></span>
-<span id="cb3-422"><a href="#cb3-422" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> R / Quarto <span class="pp">|</span> <span class="in">`Ctrl+Alt+I`</span> <span class="pp">|</span> Insert <span class="in">`{r}`</span> chunk (<span class="in">`.Rmd`</span>) <span class="pp">|</span></span>
-<span id="cb3-423"><a href="#cb3-423" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> R / Quarto <span class="pp">|</span> <span class="in">`Ctrl+Alt+P`</span> <span class="pp">|</span> Open **httpgd** plot beside editor <span class="pp">|</span></span>
-<span id="cb3-424"><a href="#cb3-424" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Marimo <span class="pp">|</span> <span class="in">`Ctrl+Alt+M`</span> <span class="pp">|</span> Open marimo notebook (<span class="in">`.py`</span>) <span class="pp">|</span></span>
-<span id="cb3-425"><a href="#cb3-425" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Marimo <span class="pp">|</span> <span class="in">`Ctrl+Alt+Shift+M`</span> <span class="pp">|</span> <span class="in">`uvx marimo edit --sandbox`</span> in terminal <span class="pp">|</span></span>
-<span id="cb3-426"><a href="#cb3-426" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Marimo <span class="pp">|</span> <span class="in">`Ctrl+Alt+R`</span> <span class="pp">|</span> <span class="in">`uvx marimo run`</span> current <span class="in">`.py`</span> file <span class="pp">|</span></span>
-<span id="cb3-427"><a href="#cb3-427" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> LaTeX <span class="pp">|</span> <span class="in">`Ctrl+J`</span> <span class="pp">|</span> SyncTeX forward (<span class="in">`.tex`</span> → PDF viewer) <span class="pp">|</span></span>
-<span id="cb3-428"><a href="#cb3-428" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-429"><a href="#cb3-429" aria-hidden="true" tabindex="-1"></a>Copy course skills from <span class="in">`config/skills/`</span> into <span class="in">`.cursor/skills/`</span> when</span>
-<span id="cb3-430"><a href="#cb3-430" aria-hidden="true" tabindex="-1"></a>you want the same maths or marking behaviour in the IDE as in ChatGPT</span>
-<span id="cb3-431"><a href="#cb3-431" aria-hidden="true" tabindex="-1"></a>(see @sec-skills).</span>
-<span id="cb3-432"><a href="#cb3-432" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-433"><a href="#cb3-433" aria-hidden="true" tabindex="-1"></a><span class="fu">## Other options worth a mention {#sec-other}</span></span>
-<span id="cb3-434"><a href="#cb3-434" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-435"><a href="#cb3-435" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Build your own GPT** when the same lab brief repeats weekly</span>
-<span id="cb3-436"><a href="#cb3-436" aria-hidden="true" tabindex="-1"></a>  (marking rubric, package house style).</span>
-<span id="cb3-437"><a href="#cb3-437" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Elicit**, **NotebookLM**, and publisher sites: often better</span>
-<span id="cb3-438"><a href="#cb3-438" aria-hidden="true" tabindex="-1"></a>  literature workflows than a random store GPT; they are not in</span>
-<span id="cb3-439"><a href="#cb3-439" aria-hidden="true" tabindex="-1"></a>  @tbl-gpts because they are not ChatGPT GPTs.</span>
-<span id="cb3-440"><a href="#cb3-440" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Claude Projects**, **Gemini Gems**, **Copilot** in the IDE:</span>
-<span id="cb3-441"><a href="#cb3-441" aria-hidden="true" tabindex="-1"></a>  the same "sticky instructions + files" idea on another host.</span>
-<span id="cb3-442"><a href="#cb3-442" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**MCP servers** in Cursor (this site's Python lab): when the tool</span>
-<span id="cb3-443"><a href="#cb3-443" aria-hidden="true" tabindex="-1"></a>  must see *your* GitHub, Gmail, or database, not a GPT author's</span>
-<span id="cb3-444"><a href="#cb3-444" aria-hidden="true" tabindex="-1"></a>  action URL.</span>
-<span id="cb3-445"><a href="#cb3-445" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-446"><a href="#cb3-446" aria-hidden="true" tabindex="-1"></a>For anything that will be marked or published, keep the source of</span>
-<span id="cb3-447"><a href="#cb3-447" aria-hidden="true" tabindex="-1"></a>truth in Git (this site, <span class="in">`config/prompts/`</span>, package vignettes), not</span>
-<span id="cb3-448"><a href="#cb3-448" aria-hidden="true" tabindex="-1"></a>in a chat transcript.</span>
+<span id="cb3-233"><a href="#cb3-233" aria-hidden="true" tabindex="-1"></a>Full inventory: @tbl-cursor-skills and</span>
+<span id="cb3-234"><a href="#cb3-234" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">`tools/data/cursor_skills_inventory.csv`</span><span class="co">](data/cursor_skills_inventory.csv)</span>.</span>
+<span id="cb3-235"><a href="#cb3-235" aria-hidden="true" tabindex="-1"></a>Built-in Cursor skills remain under <span class="in">`~/.cursor/skills-cursor/`</span> (not</span>
+<span id="cb3-236"><a href="#cb3-236" aria-hidden="true" tabindex="-1"></a>listed here).</span>
+<span id="cb3-237"><a href="#cb3-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-238"><a href="#cb3-238" aria-hidden="true" tabindex="-1"></a><span class="fu">### MCP and built-in skills (snapshot) {#sec-cursor-mcp-builtin}</span></span>
+<span id="cb3-239"><a href="#cb3-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-240"><a href="#cb3-240" aria-hidden="true" tabindex="-1"></a>September 2026 on the author's machine:</span>
+<span id="cb3-241"><a href="#cb3-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-242"><a href="#cb3-242" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Namespace <span class="pp">|</span> Role <span class="pp">|</span></span>
+<span id="cb3-243"><a href="#cb3-243" aria-hidden="true" tabindex="-1"></a><span class="pp">|-----------|------|</span></span>
+<span id="cb3-244"><a href="#cb3-244" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`user-firecrawl`</span> <span class="pp">|</span> Scrape, search, papers (<span class="in">`~/.cursor/mcp.json`</span>) <span class="pp">|</span></span>
+<span id="cb3-245"><a href="#cb3-245" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plugin-gmail-gmail`</span> <span class="pp">|</span> Gmail (plugin; OAuth) <span class="pp">|</span></span>
+<span id="cb3-246"><a href="#cb3-246" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plugin-google-drive-google-drive`</span> <span class="pp">|</span> Drive (plugin; OAuth) <span class="pp">|</span></span>
+<span id="cb3-247"><a href="#cb3-247" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cursor`</span> <span class="pp">|</span> Built-in Agent tools (terminal, Task, and others) <span class="pp">|</span></span>
+<span id="cb3-248"><a href="#cb3-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-249"><a href="#cb3-249" aria-hidden="true" tabindex="-1"></a>**Built-in skills** (<span class="in">`~/.cursor/skills-cursor/`</span>): automate, autopilot,</span>
+<span id="cb3-250"><a href="#cb3-250" aria-hidden="true" tabindex="-1"></a>canvas, create-hook, create-rule, create-skill, create-subagent,</span>
+<span id="cb3-251"><a href="#cb3-251" aria-hidden="true" tabindex="-1"></a>goal, loop, migrate-to-skills, new-repo, onboard, origin, rename-chat,</span>
+<span id="cb3-252"><a href="#cb3-252" aria-hidden="true" tabindex="-1"></a>review, review-bugbot, review-security, sdk, share, shell, split-to-prs,</span>
+<span id="cb3-253"><a href="#cb3-253" aria-hidden="true" tabindex="-1"></a>statusline, update-cli-config, update-cursor-settings.</span>
+<span id="cb3-254"><a href="#cb3-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-255"><a href="#cb3-255" aria-hidden="true" tabindex="-1"></a><span class="fu">### Personal skills under `~/.cursor/skills/` {#sec-cursor-inventory}</span></span>
+<span id="cb3-256"><a href="#cb3-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-257"><a href="#cb3-257" aria-hidden="true" tabindex="-1"></a>@tbl-cursor-skills groups **38** skills visible in Customize on this</span>
+<span id="cb3-258"><a href="#cb3-258" aria-hidden="true" tabindex="-1"></a>machine (mostly Firecrawl, plus writing/review helpers). Edit</span>
+<span id="cb3-259"><a href="#cb3-259" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">`tools/data/cursor_skills_inventory.csv`</span><span class="co">](data/cursor_skills_inventory.csv)</span></span>
+<span id="cb3-260"><a href="#cb3-260" aria-hidden="true" tabindex="-1"></a>when you add skills.</span>
+<span id="cb3-261"><a href="#cb3-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-264"><a href="#cb3-264" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-265"><a href="#cb3-265" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-cursor-skills</span></span>
+<span id="cb3-266"><a href="#cb3-266" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: true</span></span>
+<span id="cb3-267"><a href="#cb3-267" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Personal Cursor skills on the author's machine, grouped by family."</span></span>
+<span id="cb3-268"><a href="#cb3-268" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-pos: "H"</span></span>
+<span id="cb3-269"><a href="#cb3-269" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb3-270"><a href="#cb3-270" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb3-271"><a href="#cb3-271" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-272"><a href="#cb3-272" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"tinytable"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb3-273"><a href="#cb3-273" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(</span>
+<span id="cb3-274"><a href="#cb3-274" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Install tinytable to render this table: "</span>,</span>
+<span id="cb3-275"><a href="#cb3-275" aria-hidden="true" tabindex="-1"></a>    <span class="st">"install.packages('tinytable')."</span>,</span>
+<span id="cb3-276"><a href="#cb3-276" aria-hidden="true" tabindex="-1"></a>    <span class="at">call. =</span> <span class="cn">FALSE</span></span>
+<span id="cb3-277"><a href="#cb3-277" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-278"><a href="#cb3-278" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-279"><a href="#cb3-279" aria-hidden="true" tabindex="-1"></a>csv <span class="ot">&lt;-</span> <span class="st">"tools/data/cursor_skills_inventory.csv"</span></span>
+<span id="cb3-280"><a href="#cb3-280" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(csv)) {</span>
+<span id="cb3-281"><a href="#cb3-281" aria-hidden="true" tabindex="-1"></a>  csv <span class="ot">&lt;-</span> <span class="st">"data/cursor_skills_inventory.csv"</span></span>
+<span id="cb3-282"><a href="#cb3-282" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-283"><a href="#cb3-283" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(csv, <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-284"><a href="#cb3-284" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> d[<span class="fu">order</span>(d<span class="sc">$</span>family, d<span class="sc">$</span>skill), ]</span>
+<span id="cb3-285"><a href="#cb3-285" aria-hidden="true" tabindex="-1"></a>rle <span class="ot">&lt;-</span> <span class="fu">rle</span>(d<span class="sc">$</span>family)</span>
+<span id="cb3-286"><a href="#cb3-286" aria-hidden="true" tabindex="-1"></a>starts <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(<span class="fu">c</span>(<span class="dv">1</span>L, <span class="fu">head</span>(rle<span class="sc">$</span>lengths, <span class="sc">-</span><span class="dv">1</span>L)))</span>
+<span id="cb3-287"><a href="#cb3-287" aria-hidden="true" tabindex="-1"></a>idx <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">as.list</span>(starts), rle<span class="sc">$</span>values)</span>
+<span id="cb3-288"><a href="#cb3-288" aria-hidden="true" tabindex="-1"></a>tab <span class="ot">&lt;-</span> tinytable<span class="sc">::</span><span class="fu">tt</span>(d[, <span class="fu">c</span>(<span class="st">"skill"</span>, <span class="st">"role"</span>)])</span>
+<span id="cb3-289"><a href="#cb3-289" aria-hidden="true" tabindex="-1"></a>tinytable<span class="sc">::</span><span class="fu">group_tt</span>(tab, <span class="at">i =</span> idx)</span>
+<span id="cb3-290"><a href="#cb3-290" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
